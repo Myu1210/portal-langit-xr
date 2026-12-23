@@ -608,7 +608,12 @@ window.__loadEarly=setInterval(function(){
 </script>
 <script src="assets/three.min.js"></script>
 <script>
-(function(){"use strict";
+/* Game hanya didefinisikan di sini, belum dijalankan. Skrip boot
+   di akhir halaman yang menjalankannya: langsung untuk mode normal,
+   atau sesudah emulator IWER terpasang untuk mode tes ?emulateXR=1.
+   Jadi renderer dan pemeriksaan navigator.xr selalu terjadi sesudah
+   runtime emulator siap, dan mode normal HP tidak berubah sama sekali. */
+window.__portalBoot=function(){"use strict";
 var params=new URLSearchParams(location.search);
 if(params.get('cover')==='1')document.body.classList.add('cover');
 if(params.get('demo')==='1'){document.body.classList.add('demo');document.body.classList.add('demo-cover');}
@@ -618,6 +623,11 @@ if(params.get('demo')==='1'){document.body.classList.add('demo');document.body.c
    sesudah portal tetap berjalan dengan jadwal aslinya, pulau
    menyala berurutan satu satu sampai kartu Guardian. */
 var demoMode=params.get('demo')==='1';
+/* true hanya di mode tes ?emulateXR=1 sesudah IWER terpasang.
+   Label VR dan AR menyebut emulator apa adanya, tidak pernah
+   mengaku headset fisik. Tanpa query itu nilainya false dan
+   semua label lama (no headset, no AR) tetap persis. */
+var xrEmulated=!!(window.__emulateXR&&window.__emulateXR.emulated);
 /* jalan antar rintangan dipotong hampir tiga kali kecepatan
    normal, tapi total demo tetap di kisaran 60 sampai 90 detik:
    loading 1,9 + cover 2 + lima rintangan + finale aurora dan
@@ -765,6 +775,15 @@ function registerFade(obj){
 }
 var _fadePos=new THREE.Vector3(),_camPos=new THREE.Vector3();
 function updateNearFade(){
+  /* AR miniatur: seluruh dunia menyusut jadi sekitar dua meter,
+     jarak fade dalam meter dunia tidak berlaku lagi dan semua
+     objek akan pudar. Di AR fade dekat dimatikan. */
+  if(typeof xrMode!=='undefined'&&xrMode==='immersive-ar'&&renderer.xr.isPresenting){
+    for(var j=0;j<fadeables.length;j++){
+      if(fadeables[j].mat.opacity!==fadeables[j].base){
+        fadeables[j].mat.opacity=fadeables[j].base;fadeables[j].mat.depthWrite=true;}}
+    return;
+  }
   camera.getWorldPosition(_camPos);
   for(var i=0;i<fadeables.length;i++){var f=fadeables[i];
     if(!f.pos||f.dynamic){f.obj.getWorldPosition(_fadePos);
@@ -779,6 +798,7 @@ function updateNearFade(){
   }
 }
 function haloNearFactor(obj){
+  if(typeof xrMode!=='undefined'&&xrMode==='immersive-ar'&&renderer.xr.isPresenting)return 1;
   if(!obj.userData.haloPos){obj.getWorldPosition(_fadePos);
     obj.userData.haloPos=_fadePos.clone();}
   camera.getWorldPosition(_camPos);
@@ -2711,6 +2731,16 @@ function updatePlayer(dt){
      misi. Tidak ada karakter dan tidak ada benda di antara kamera
      dan pemandangan di depan. */
   lastCamDist=0;
+  if(renderer.xr.isPresenting){
+    /* Saat session XR hidup, transform lokal camera adalah pose
+       kepala dari headset (atau emulator) dan tidak boleh ditimpa
+       koordinat dunia. Di atas, player.feet dan baseYaw tetap maju
+       mengikuti jalan, dan frame() memasang xrRig di player.feet
+       dengan rotation.y baseYaw untuk VR, origin untuk AR miniatur.
+       Menoleh di headset menggerakkan pandangan dari titik itu. */
+    if(state&&state.shake>0)state.shake=Math.max(0,state.shake-dt*1.6);
+    return;
+  }
   camera.up.set(0,1,0);
   camera.position.copy(player.feet).add(V3(0,EYE_HEIGHT+bob,0));
   if(!state.beyond){
@@ -3819,35 +3849,46 @@ var btnXRTxt=document.getElementById('btnXRTxt'),btnXRState=document.getElementB
 var btnAR=document.getElementById('btnAR');
 var btnARTxt=document.getElementById('btnARTxt'),btnARState=document.getElementById('btnARState');
 var xrSupported=false,arSupported=false,xrSession=null,xrMode=null;
-var savedFog=scene.fog;
 function updateXRUI(){
   if(xrSession){
     btnXRTxt.textContent=xrMode==='immersive-vr'?'Exit VR':'Enter VR';
-    btnXRState.textContent=xrMode==='immersive-vr'?'in VR':'headset ready';
+    btnXRState.textContent=xrMode==='immersive-vr'
+      ?(xrEmulated?'in VR emulator':'in VR')
+      :(xrEmulated?'emulator ready':'headset ready');
     btnARTxt.textContent=xrMode==='immersive-ar'?'Exit AR':'Enter AR';
-    btnARState.textContent=xrMode==='immersive-ar'?'in AR':'AR ready';
+    btnARState.textContent=xrMode==='immersive-ar'
+      ?(xrEmulated?'in AR emulator':'in AR')
+      :(xrEmulated?'emulator ready':'AR ready');
     btnXR.classList.toggle('lit',xrMode==='immersive-vr');
     btnAR.classList.toggle('lit',xrMode==='immersive-ar');
     btnXR.classList.remove('xr-off');btnAR.classList.remove('xr-off');
     return;
   }
   btnXRTxt.textContent='Enter VR';
-  btnXRState.textContent=xrSupported?'headset ready':'no headset';
+  btnXRState.textContent=xrSupported
+    ?(xrEmulated?'emulator ready':'headset ready'):'no headset';
   btnXR.classList.toggle('xr-off',!xrSupported);
   btnXR.classList.toggle('lit',xrSupported);
   btnXR.setAttribute('aria-label',xrSupported
-    ?'Enter VR with your WebXR headset. Controller trigger or gaze dwell clicks the glowing target. Squeeze or this button exits VR.'
+    ?(xrEmulated
+      ?'Enter VR in the Meta Quest 3 emulator (IWER test mode, not a physical headset). Controller trigger or gaze dwell clicks the glowing target. Squeeze or this button exits VR.'
+      :'Enter VR with your WebXR headset. Controller trigger or gaze dwell clicks the glowing target. Squeeze or this button exits VR.')
     :'Enter VR unavailable here. VR headset not detected, play on phone. Fallback is drag or phone motion. Tap for details.');
   btnARTxt.textContent='Enter AR';
-  btnARState.textContent=arSupported?'AR ready':'no AR';
+  btnARState.textContent=arSupported
+    ?(xrEmulated?'emulator ready':'AR ready'):'no AR';
   btnAR.classList.toggle('xr-off',!arSupported);
   btnAR.classList.toggle('lit',arSupported);
   btnAR.setAttribute('aria-label',arSupported
-    ?'Enter AR. The sky world appears as a miniature in your room. Gaze dwell or tap clicks the target.'
+    ?(xrEmulated
+      ?'Enter AR in the Meta Quest 3 emulator (IWER test mode, not a physical headset). The sky world appears as a miniature. Gaze dwell or tap clicks the target.'
+      :'Enter AR. The sky world appears as a miniature in your room. Gaze dwell or tap clicks the target.')
     :'Enter AR unavailable here. This browser or device has no immersive AR. Fallback is drag or phone motion. Tap for details.');
 }
 function xrFallback(kind){
-  if(kind==='ar')
+  if(xrEmulated)
+    showToast('The Meta Quest 3 emulator (IWER test mode, not a physical headset) could not start '+(kind==='ar'?'AR':'VR')+' here. Honest fallback: drag to look, or Phone motion with Recenter.',7600);
+  else if(kind==='ar')
     showToast('AR not detected on this device, play on phone. Honest fallback: drag to look, or Phone motion with Recenter. On an AR phone or headset, open this same link and tap Enter AR.',7600);
   else
     showToast('VR headset not detected, play on phone. Honest fallback: drag to look, or Phone motion with Recenter. On a Quest or other WebXR headset, open this same link and tap Enter VR. Controller trigger and gaze dwell both click, squeeze exits VR.',7600);
@@ -3870,32 +3911,56 @@ function startXRSession(mode){
   var supported=mode==='immersive-ar'?arSupported:xrSupported;
   if(!supported||!navigator.xr||!navigator.xr.requestSession){
     xrFallback(mode==='immersive-ar'?'ar':'vr');return;}
+  /* local-floor ikut diminta di AR juga: renderer meminta reference
+     space local-floor untuk kedua mode, dan session AR tanpa fitur
+     itu gagal presenting walau session-nya sendiri hidup */
   var init=mode==='immersive-ar'
-    ?{optionalFeatures:['local','dom-overlay'],
+    ?{optionalFeatures:['local','local-floor','dom-overlay'],
       domOverlay:{root:document.body}}
     :{optionalFeatures:['local-floor','bounded-floor']};
   navigator.xr.requestSession(mode,init).then(function(session){
     xrSession=session;xrMode=mode;
     document.body.classList.add('xr-presenting');
     if(mode==='immersive-ar'){
-      /* dunia mini di ruangan nyata: langit dan kabut dimatikan
-         supaya kamera AR tetap tembus pandang */
-      sky.visible=false;stars.visible=false;motes.visible=false;scene.fog=null;
+      /* dunia mini di ruangan nyata: langit dimatikan supaya kamera
+         AR tetap tembus pandang. Kabut tidak dimatikan, applyLightLevel
+         menulis warnanya tiap frame, dan jarak kabut puluhan meter
+         tidak berpengaruh pada miniatur sejauh satu meter. */
+      sky.visible=false;stars.visible=false;motes.visible=false;
     }
-    renderer.xr.setSession(session);
+    var setP=renderer.xr.setSession(session);
+    if(setP&&setP.catch)setP.catch(function(){
+      /* session hidup tapi reference space atau layer gagal:
+         akhiri session-nya dan bilang apa adanya, jangan mengaku
+         sedang di dalam VR atau AR */
+      showToast(xrEmulated
+        ?'The Meta Quest 3 emulator session started but could not present. Back on the flat screen.'
+        :'The XR session started but could not present on this headset. Back on the flat screen.',6400);
+      try{session.end();}catch(e){}
+    });
     updateXRUI();
-    showToast(mode==='immersive-ar'
-      ?'You are in AR. The sky world is a miniature in front of you. Gaze at the glowing target and hold your look to click. Squeeze or Exit AR to leave.'
-      :'You are in VR. Look around freely. Controller trigger clicks, or gaze at the glowing target and hold your look. Squeeze or Exit VR to leave.',7000);
+    showToast(xrEmulated
+      ?(mode==='immersive-ar'
+        ?'You are in AR in the Meta Quest 3 emulator (IWER test mode, not a physical headset). The sky world is a miniature in front of you. Gaze at the glowing target and hold your look to click. Squeeze or Exit AR to leave.'
+        :'You are in VR in the Meta Quest 3 emulator (IWER test mode, not a physical headset). Look around freely. Controller trigger clicks, or gaze at the glowing target and hold your look. Squeeze or Exit VR to leave.')
+      :(mode==='immersive-ar'
+        ?'You are in AR. The sky world is a miniature in front of you. Gaze at the glowing target and hold your look to click. Squeeze or Exit AR to leave.'
+        :'You are in VR. Look around freely. Controller trigger clicks, or gaze at the glowing target and hold your look. Squeeze or Exit VR to leave.'),7000);
     session.addEventListener('end',function(){
       xrSession=null;xrMode=null;
       document.body.classList.remove('xr-presenting');
-      sky.visible=true;stars.visible=true;motes.visible=true;scene.fog=savedFog;
+      sky.visible=true;stars.visible=true;motes.visible=true;
       world.scale.setScalar(1);world.position.set(0,0,0);
       xrRig.position.set(0,0,0);xrRig.rotation.set(0,0,0);
+      /* pose lokal camera dikembalikan netral, frame layar datar
+         berikutnya memasang camera di mata pemain lagi */
+      camera.position.set(0,0,0);camera.quaternion.identity();
+      camera.rotation.set(0,0,0);camera.up.set(0,1,0);camera.scale.set(1,1,1);
       gazeDwell=0;gazeCooldown=0;
       updateXRUI();checkXRSupport();
-      showToast('XR ended. You are back on the flat screen at the same checkpoint.',4200);
+      showToast(xrEmulated
+        ?'Emulator XR ended. You are back on the flat screen at the same checkpoint.'
+        :'XR ended. You are back on the flat screen at the same checkpoint.',4200);
     });
   }).catch(function(){
     if(mode==='immersive-ar')arSupported=false;else xrSupported=false;
@@ -4642,7 +4707,10 @@ function frame(){
     if(renderer.xr.isPresenting){
       updatePlayer(dt);
       if(xrMode==='immersive-ar'){
-        world.scale.setScalar(0.016);world.position.set(0,-0.25,-1.35);
+        /* miniatur setinggi meja di depan pemain: pusat dunia
+           kira-kira di x 12, jadi digeser balik supaya pulau-pulau
+           berada di tengah pandangan, bukan tenggelam di bawah */
+        world.scale.setScalar(0.014);world.position.set(-0.17,1.02,-1.55);
         xrRig.position.set(0,0,0);xrRig.rotation.set(0,0,0);
       }else{
         world.scale.setScalar(1);world.position.set(0,0,0);
@@ -4683,7 +4751,9 @@ function frame(){
       :((state.beyond)
       ?(camera.aspect<0.8?80:(camera.aspect<1.25?70:62))
       :(framing?Math.max(baseFov,camera.aspect<0.8?96:(camera.aspect<1.25?86:74)):baseFov)));
-    if(Math.abs(camera.fov-targetFov)>0.02){
+    /* saat presenting proyeksi milik headset, FOV layar datar
+       tidak diubah supaya tidak melawan pose dan lensa XR */
+    if(!renderer.xr.isPresenting&&Math.abs(camera.fov-targetFov)>0.02){
       camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*3.8);
       camera.updateProjectionMatrix();
     }
@@ -4730,13 +4800,19 @@ window.__portal={state:function(){return{elapsed:Math.round(elapsed*10)/10,stage
     musicOn:soundOn,
     subtitle:subtitleEl.classList.contains('show')?subtitleEl.textContent:''},
   bridges:bridges.map(function(b){return Math.round(b.reveal*100)/100;}),
-  player:{feet:player.feet.toArray(),eye:camera.position.toArray(),yaw:player.yaw,pitch:player.pitch,
+  player:{feet:player.feet.toArray(),
+    eye:(function(){var v=new THREE.Vector3();camera.getWorldPosition(v);return v.toArray();})(),
+    yaw:player.yaw,pitch:player.pitch,
     roll:camera.rotation.z,walking:player.walking,queue:player.queue.length,pending:player.pendingActions,
     stop:player.stop,overview:player.overview,eyeHeight:EYE_HEIGHT,
     cameraMode:'eye',cameraDist:lastCamDist,character:false,
     collision:{minDist:Math.round(minColliderDist*100)/100,last:lastCollision,radius:CAMERA_RADIUS}},
   signal:signalState(),timer:{started:!!state.startedAt,seconds:Math.round(journeySeconds()*10)/10,penalty:state.penalty||0,paused:!!state.pausedAt},
-  xr:{supported:xrSupported,arSupported:arSupported,mode:xrMode,presenting:renderer.xr.isPresenting,button:btnXRTxt.textContent+' '+btnXRState.textContent,arButton:btnARTxt.textContent+' '+btnARState.textContent,gazeDwell:Math.round(gazeDwell*100)/100},
+  xr:{supported:xrSupported,arSupported:arSupported,mode:xrMode,presenting:renderer.xr.isPresenting,
+    emulated:xrEmulated,
+    enabledFeatures:xrSession&&xrSession.enabledFeatures?xrSession.enabledFeatures.slice():[],
+    head:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray()},
+    button:btnXRTxt.textContent+' '+btnXRState.textContent,arButton:btnARTxt.textContent+' '+btnARState.textContent,gazeDwell:Math.round(gazeDwell*100)/100},
   target:(function(){var tg=currentTarget();return tg?{label:tg.label,pos:tg.pos.toArray()}:null;})(),
   errors:window.__errors};},
   action:doAction,attempt:attemptObstacle,light:lightCrystal,enter:enterPortal,reset:resetGame,view:goView,walk:walkToStop,
@@ -4910,5 +4986,50 @@ if(params.get('autotest')==='1'||params.get('demo')==='1'){
       doAction();return;}
   };
 }
+};
+</script>
+<script>
+/* Boot halaman. Tanpa ?emulateXR=1 game langsung jalan dan IWER
+   tidak dimuat sama sekali, WebXR asli tidak pernah ditimpa.
+   Dengan ?emulateXR=1 (mode tes khusus) emulator Meta IWER 2.10.0
+   dan DevUI dimuat dari unpkg lebih dulu, device Meta Quest 3
+   dipasang sebagai runtime, baru game dijalankan. Ini emulator,
+   bukan headset fisik, dan label di dalam game menyebutnya begitu. */
+(function(){
+  var q=new URLSearchParams(location.search);
+  function boot(){
+    if(window.__portalBoot){var b=window.__portalBoot;window.__portalBoot=null;b();}
+  }
+  if(q.get('emulateXR')!=='1'){boot();return;}
+  function load(src){
+    return new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src=src;s.onload=function(){resolve();};
+      s.onerror=function(){reject(new Error('failed to load '+src));};
+      document.head.appendChild(s);
+    });
+  }
+  load('https://unpkg.com/iwer@2.10.0/build/iwer.min.js')
+    .then(function(){return load('https://unpkg.com/@iwer/devui@2.10.0/build/iwer-devui.min.js');})
+    .then(function(){
+      var device=new window.IWER.XRDevice(window.IWER.metaQuest3);
+      device.stereoEnabled=true;
+      device.ipd=0.063;
+      device.installRuntime({forceInstall:true});
+      device.installDevUI(window.IWER_DevUI.DevUI);
+      /* DevUI memasang ulang ipd dari preferensinya sendiri (terbukti
+         kembali 0), jadi nilai Quest 3 dipasang lagi sesudahnya */
+      device.stereoEnabled=true;
+      device.ipd=0.063;
+      window.__emulateXR={device:device,version:'2.10.0',emulated:true};
+      window.__xrDevice=device;
+    })
+    .catch(function(e){
+      /* emulator gagal dimuat: game tetap jalan mode normal dan
+         kegagalannya tercatat jujur, halaman tidak macet */
+      window.__emulateXR={emulated:false,version:'2.10.0',
+        error:String(e&&e.message||e)};
+    })
+    .then(boot);
 })();
 </script></body></html>
