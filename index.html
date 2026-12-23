@@ -386,6 +386,12 @@ if(params.get('demo')==='1')document.body.classList.add('demo');
    menyala berurutan satu satu sampai kartu Guardian. */
 var demoMode=params.get('demo')==='1';
 var DEMO_WALK_MULT=4;
+/* langkah demo dijalankan dari frame game, bukan setInterval:
+   saat rekaman di FPS rendah atau timer browser tersendat,
+   jadwal rintangan dan klik demo tetap memakai jam game yang
+   sama, jadi klik tidak pernah tertinggal jauh di belakang
+   jadwal bahaya. Diisi di bagian demo di akhir berkas. */
+var demoTickFn=null;
 window.__errors=[];var errBox=document.getElementById('errBox');
 function showErr(m){window.__errors.push(String(m));errBox.style.display='block';
 errBox.textContent='Something got stuck: '+m+' Please reload this page.';}
@@ -1521,6 +1527,10 @@ function signalState(){
   var key=typeof obsKey==='function'?obsKey(state.stage):null;
   if(key&&state.phase==='wait'){
     var ph=obsPhase(key);
+    /* gerbang yang baru masuk merah di tengah push masih dalam
+       masa tenggang: tandanya amber, push sekarang masih sah */
+    if(key==='gate'&&ph.danger&&state.push>0&&(state.gateGraceT||0)<0.85)
+      return 'warn';
     return ph.danger?'danger':(ph.warn?'warn':'safe');
   }
   return'safe';
@@ -1538,6 +1548,8 @@ function updateSignalUI(){
     var ph=obsPhase(key),o=OBS[key],remain,span;
     if(sig==='safe'){remain=o.safeEnd-ph.frac;span=o.safeEnd;
       txt='SAFE, green. Click the glowing target now.';}
+    else if(sig==='warn'&&ph.danger){remain=Math.max(0,0.85-(state.gateGraceT||0));span=0.85;
+      txt='WARNING, amber. The gate is slamming, push now to finish the three pushes.';}
     else if(sig==='warn'){remain=o.warnEnd-ph.frac;span=o.warnEnd-o.safeEnd;
       txt='WARNING, amber. Hurry, danger in '+Math.max(0,remain).toFixed(1)+' seconds.';}
     else{remain=o.period-ph.frac;span=o.period-o.warnEnd;
@@ -2318,7 +2330,7 @@ else if(params.get('view')&&STOPS[params.get('view')])goView(params.get('view'),
 /* ---------- keadaan rintangan, perjalanan sekitar dua menit ---------- */
 var state={stage:0,lit:0,seeds:0,bell:0,lanterns:0,braziers:0,shipFollow:false,portalOn:false,entered:false,entering:0,startedAt:0,finishedAt:0,penalty:0,beyond:false,beyondT:0,cardShown:false,
   phase:'wait',passed:0,shake:0,warnMsg:false,lockBridge:false,lockStones:false,lockGate:false,promptState:'',
-  fails:0,lives:3,combo:0,bestCombo:0,comboUntil:0,score:0,fovKick:0,sub:0,push:0,shieldUntil:0,gongUntil:0,checkpoint:'gate',failKind:'',failT:0,failFrom:null,failDir:null,failDrop:0,failRespawned:false};
+  fails:0,lives:3,combo:0,bestCombo:0,comboUntil:0,score:0,fovKick:0,sub:0,push:0,gateGraceT:0,shieldUntil:0,gongUntil:0,checkpoint:'gate',failKind:'',failT:0,failFrom:null,failDir:null,failDrop:0,failRespawned:false};
 var CHECKPOINT_LABEL={gate:'Arrival island',windA:'Wind shelter one',windB:'Wind shelter two',
   bridge0Start:'Before the falling bridge',bridge0Mid:'Golden platform, bridge middle',
   stonesStart:'Before the moving stones',stonesMid:'Moving stones middle',
@@ -2330,7 +2342,7 @@ function triggerFail(kind,title,msg){
   state.fails++;state.lives=Math.max(0,state.lives-1);state.combo=0;state.fovKick=7;
   state.penalty=(state.penalty||0)+5;state.score=Math.max(0,state.score-150);
   state.phase='fail';state.failKind=kind;state.failT=0;
-  state.failRespawned=false;state.sub=0;state.push=0;
+  state.failRespawned=false;state.sub=0;state.push=0;state.gateGraceT=0;
   state.shieldUntil=0;state.gongUntil=0;state.lockStones=false;state.lockGate=false;
   state.shake=1.5;state.warnMsg=true;
   state.failFrom=player.feet.clone();state.failDrop=0;
@@ -2400,7 +2412,11 @@ var OBS={
   wind:{period:9,safeEnd:5.0,warnEnd:6.4},
   bridge:{period:11,safeEnd:6.5,warnEnd:8.0},
   stones:{period:9,safeEnd:4.8,warnEnd:6.2},
-  gate:{period:10,safeEnd:5.4,warnEnd:6.8}};
+  /* gerbang: hijau aman 6,8 detik, amber waspada 1,8 detik,
+     merah bahaya 3,4 detik. Tiga push punya ruang yang jelas
+     terbaca, termasuk di HP lambat, tapi diam saja tetap
+     membuat gerbang membanting. */
+  gate:{period:12,safeEnd:6.8,warnEnd:8.6}};
 var obsOffset={wind:0,bridge:0,stones:0,gate:0};
 function obsKey(stage){
   if(stage===1||stage===2)return'wind';
@@ -2409,7 +2425,16 @@ function obsKey(stage){
   if(stage===7)return'gate';
   return null;}
 function obsPhase(key){
-  var o=OBS[key],frac=((elapsed+obsOffset[key])%o.period+o.period)%o.period;
+  var o=OBS[key];
+  /* mode demo: sesudah push pertama yang sah di waktu aman,
+     jadwal gerbang ditahan di keadaan aman sampai push ketiga
+     selesai. Rekaman yang tersendat tidak bisa membuat gerbang
+     membanting di tengah tiga push. Permainan normal tidak
+     ditahan, hanya diberi masa tenggang singkat di bawah. */
+  if(key==='gate'&&demoMode&&typeof state!=='undefined'&&state&&
+     state.stage===7&&state.phase==='wait'&&state.push>0&&state.push<3)
+    return {frac:2.0,period:o.period,safe:true,warn:false,danger:false,held:true};
+  var frac=((elapsed+obsOffset[key])%o.period+o.period)%o.period;
   return {frac:frac,period:o.period,safe:frac<o.warnEnd,warn:frac>=o.safeEnd&&frac<o.warnEnd,
     danger:frac>=o.warnEnd};
 }
@@ -2449,6 +2474,7 @@ function stageCopy(){
     return['Obstacle 3, the moving stones','The stones drift near the bridge. Click to strike the gamelan gong. Its note levels the stones for a few seconds, then you click again to cross.','Strike the gamelan gong'];
   }
   if(s===7){
+    if(ph.danger&&state.push>0)return['The gate is slamming','You have pushed '+state.push+' of 3 and the shards are meeting. Push now, inside the grace moment, to finish before they slam.','Push now, '+state.push+' of 3'];
     if(ph.danger)return['Obstacle 4, the crystal gate','The shards are slamming shut. Pushing now will knock you back to the checkpoint. Wait for them to slide apart, then push three times, fast.','Push into the slamming gate'];
     if(ph.warn)return['The gate is closing','Hurry. Push the crystal shards apart, three clicks before they meet. You have pushed '+state.push+' of 3.','Push the shards, '+state.push+' of 3'];
     return['Obstacle 4, the crystal gate','The crystal shards block the bridge. Click three times to push them apart, one push at a time, before the gate slams shut again. You have pushed '+state.push+' of 3.','Push the shards, '+state.push+' of 3'];
@@ -2629,6 +2655,10 @@ function goObstacle(nextStage,stopName,passedAfter){
        sebelum naik ke ruas itu. */
     if(nextStage===3||nextStage===4)
       obsOffset.bridge=9.55-elapsed;
+    /* tiba di gerbang kristal: jadwal dimulai dari bukaan aman
+       yang jelas, pemain selalu melihat hijau penuh dulu sebelum
+       amber dan merah, tidak pernah tiba tepat saat membanting */
+    if(nextStage===7){obsOffset.gate=1.0-elapsed;state.gateGraceT=0;}
     if(passedAfter!=null)state.passed=Math.max(state.passed,passedAfter);
     setStage();
     /* sampai di rintangan baru: narasi menjelaskan rintangan itu.
@@ -2682,14 +2712,21 @@ function attemptObstacle(){
     return;
   }
   if(state.stage===7){
-    if(ph.danger){triggerFail('gate','The gate slammed you back!',
+    /* push yang mendarat sesaat sesudah tanda berubah merah,
+       di tengah rangkaian tiga push, masih sah dalam masa
+       tenggang 0,85 detik. Di FPS rendah klik pemain bisa
+       terlambat satu frame panjang, dan itu tidak adil kalau
+       langsung dihukum. Push pertama di waktu merah tetap gagal. */
+    var gateGrace=ph.danger&&state.push>0&&(state.gateGraceT||0)<0.85;
+    if(ph.danger&&!gateGrace){triggerFail('gate','The gate slammed you back!',
       'The crystal shards slammed shut on your hands and knocked you back. Push three times while the gap is opening, and finish before it closes.');return;}
-    state.push++;
-    /* tiap push menahan gerbang tetap membuka. Di mode demo
-       tahanannya lebih lama supaya rekaman di HP yang sempat
-       tersendat tidak gagal ekstra di tengah tiga push.
-       Permainan normal tetap 0,5 detik seperti sebelumnya. */
-    obsOffset.gate-=demoMode?1.4:0.5;
+    state.push++;state.gateGraceT=0;
+    /* tiap push menahan gerbang tetap membuka lebih lama dari
+       jeda klik manusia biasa, jadi tiga push yang tekun selalu
+       menang. Diam di tengah push tetap kalah saat merah lewat
+       masa tenggangnya. */
+    if(gateGrace)obsOffset.gate=(OBS.gate.warnEnd-0.6)-elapsed;
+    else obsOffset.gate-=demoMode?2.2:1.15;
     tone(440+state.push*110,0.8,0.11,'triangle');state.shake=Math.max(state.shake,0.3);state.fovKick=2+state.push;
     if(state.push>=3){
       state.warnMsg=false;state.lockGate=true;portalChord();
@@ -2864,7 +2901,7 @@ function resetGame(){
   gatePaused=false;stopNarration();introPlayed=false;outroPlayed=false;obstacleNarrated={};
   state={stage:0,lit:0,seeds:0,bell:0,lanterns:0,braziers:0,shipFollow:false,portalOn:false,entered:false,entering:0,startedAt:0,finishedAt:0,penalty:0,beyond:false,beyondT:0,cardShown:false,
   phase:'wait',passed:0,shake:0,warnMsg:false,lockBridge:false,lockStones:false,lockGate:false,promptState:'',
-  fails:0,lives:3,combo:0,bestCombo:0,comboUntil:0,score:0,fovKick:0,sub:0,push:0,shieldUntil:0,gongUntil:0,checkpoint:'gate',failKind:'',failT:0,failFrom:null,failDir:null,failDrop:0,failRespawned:false};
+  fails:0,lives:3,combo:0,bestCombo:0,comboUntil:0,score:0,fovKick:0,sub:0,push:0,gateGraceT:0,shieldUntil:0,gongUntil:0,checkpoint:'gate',failKind:'',failT:0,failFrom:null,failDir:null,failDrop:0,failRespawned:false};
   obsOffset={wind:0,bridge:0,stones:0,gate:0};bridgeFall=0;
   beyondGroup.visible=false;btnAchieve.hidden=true;subtitleSuppressed=false;
   document.body.classList.remove('demo-card');
@@ -3486,9 +3523,14 @@ function updateObstacles(dt,t){
     state.sub=0;updatePrompt();showMissionToast();}
   if(state.phase==='wait'&&(state.stage===5||state.stage===6)&&state.sub===1&&elapsed>state.gongUntil){
     state.sub=0;state.lockStones=false;updatePrompt();showMissionToast();}
-  if(state.phase==='wait'&&state.stage===7&&state.push>0&&state.push<3&&obsPhase('gate').danger){
-    triggerFail('gate','The gate slammed you back!',
-      'You pushed too slowly and the crystal shards slammed shut, knocking you back. Push three times, fast, while the gap is opening.');}
+  if(state.phase==='wait'&&state.stage===7&&state.push>0&&state.push<3){
+    if(obsPhase('gate').danger){
+      state.gateGraceT=(state.gateGraceT||0)+dt;
+      if(state.gateGraceT>=0.85)
+        triggerFail('gate','The gate slammed you back!',
+          'You pushed too slowly and the crystal shards slammed shut, knocking you back. Push three times, fast, while the gap is opening.');
+    }else state.gateGraceT=0;
+  }
   /* petunjuk tombol mengikuti jadwal rintangan yang sedang ditunggu */
   if(state.phase==='wait'&&state.stage>=1&&state.stage<=7&&!state.entered){
     var key=obsKey(state.stage),ph=obsPhase(key);
@@ -3503,6 +3545,8 @@ function frame(){
      tidak jadi gerak lambat yang terasa delay */
   var dt=Math.min(rawDt,0.2);elapsed+=dt;var t=elapsed;
   governQuality(rawDt);
+  try{if(demoTickFn)demoTickFn();}
+  catch(e){demoTickFn=null;showErr(e.message||'demo step failed.');}
   try{
     sky.material.uniforms.uTime.value=t;
     portalSurfMat.uniforms.uTime.value=t;
@@ -3728,6 +3772,7 @@ window.__portal={state:function(){return{stage:state.stage,lit:state.lit,seeds:s
     safe:(function(){var k=obsKey(state.stage);return k?obsPhase(k).safe:null;})(),
     gust:Math.round(gustStrength()*100)/100,bridgeFall:Math.round(bridgeFall*100)/100,
     bridgeFrac:Math.round(obsPhase('bridge').frac*100)/100,
+    gateFrac:Math.round(obsPhase('gate').frac*100)/100,gateGrace:Math.round((state.gateGraceT||0)*100)/100,
     bridgeFallSection:state.stage<=3?[0.15,0.39]:[0.61,0.85],
     bridgeSafePlatform:true,lockBridge:state.lockBridge,
     stonesDrift:Math.round(stonesDrift()*100)/100,gateOpen:Math.round(gateOpenFactor()*100)/100},
@@ -3788,64 +3833,73 @@ if(litParam>0||actionsParam>0){
 if(params.get('autotest')==='1'||params.get('demo')==='1'){
   demoMode=params.get('demo')==='1';
   var demoCaption=document.getElementById('demoCaption');
-  var demoFailed=false,demoStartedAt=0;
+  var demoFailed=false,demoReadyAt=-1,nextDemoAt=0,demoDone=false;
   function caption(txt){if(demoMode)demoCaption.textContent=txt;}
   if(demoMode)setSpeedIndex(2);
-  var waitAuto=setInterval(function(){
+  /* Demo digerakkan dari frame game dengan jam game (elapsed),
+     bukan setInterval. Di rekaman FPS rendah timer browser bisa
+     tersendat atau dijeda lama sementara frame dan jadwal
+     rintangan tetap jalan, dan itulah yang membuat demo dulu
+     gagal berulang di gerbang kristal. Sekarang klik demo dan
+     jadwal bahaya selalu memakai jam yang sama: satu langkah
+     demo tiap 0,55 detik game, gagal yang ditunjukkan hanya
+     satu kali di jembatan, lalu menang sampai kartu Guardian. */
+  demoTickFn=function(){
+    if(demoDone||elapsed<nextDemoAt)return;
+    nextDemoAt=elapsed+(demoMode?0.55:0.42);
     if(!(loadState.portalReady&&loadState.pavilionReady))return;
-    clearInterval(waitAuto);
-    demoStartedAt=performance.now();
-    caption('Portal Langit, playable XR. Goal: cross five obstacles and enter the Sky Portal. Controls: drag to look, click once per action, never hold.');
-    var tries=0;
-    var autoTimer=setInterval(function(){
-      tries++;
-      if(state.beyond){caption('You win. Every island shines bright again. Guardian of the Sky Portal.');
-        if(tries>900)clearInterval(autoTimer);return;}
-      if(tries>900){clearInterval(autoTimer);return;}
-      if(state.phase==='walk'||state.phase==='fail'||player.walking)return;
-      if(state.stage===0){
-        if(demoMode&&performance.now()-demoStartedAt<3200)return;
-        caption('Click to begin. First obstacle: raise the batik wind shield, then dash when the gust calms.');
-        doAction();return;}
-      var key=obsKey(state.stage),ph=key?obsPhase(key):null;
-      if(state.stage===1||state.stage===2){
-        if(state.sub===0){caption('Obstacle 1, sky wind. Click: raise the wind shield.');doAction();}
-        else if(ph&&!ph.danger){caption('Air is calm. Click: dash to the next shelter.');doAction();}
-        else caption('Gust howling. Dashing now would blow you back, so wait behind the shield.');
-        return;}
-      if(state.stage===3||state.stage===4){
-        if(state.sub===0){caption('Obstacle 2, falling bridge. Click: knock the planks to test them.');doAction();}
-        else if(demoMode&&state.stage===3&&!demoFailed){
-          if(ph&&ph.danger){demoFailed=true;
-            caption('Wrong timing on purpose: crossing fallen planks. You fall and restart from the checkpoint.');
-            doAction();}
-          else caption('Waiting to show the fail state when the planks fall.');
-        }
-        else if(ph&&!ph.danger){caption('Knock sounded firm. Click: cross the bridge.');doAction();}
-        else caption('Planks have fallen. Wait for the bridge to rebuild.');
-        return;}
-      if(state.stage===5||state.stage===6){
-        if(state.sub===0){
-          if(ph&&!ph.danger){caption('Obstacle 3, moving stones. Click: strike the gamelan gong to level them.');doAction();}
-          else caption('Stones are clashing. Striking the gong now would shake you off.');
-        }else{caption('Gong note ringing, stones level. Click: cross.');doAction();}
-        return;}
-      if(state.stage===7){
-        /* push pertama hanya dimulai kalau waktu aman masih cukup
-           untuk tiga push berurutan. Mulai mepet bahaya membuat
-           gerbang membanting di tengah push dan demo gagal ekstra,
-           padahal gagal yang ditunjukkan cukup di jembatan. */
-        if(ph&&!ph.danger&&(state.push>0||ph.frac<4.2)){
-          caption('Obstacle 4, crystal gate. Click three times: push the shards apart. Push '+(state.push+1)+' of 3.');doAction();}
-        else if(ph&&!ph.danger)caption('Gate is closing soon. Waiting for a full opening, then three fast pushes.');
-        else caption('Gate slamming shut. Pushing now would knock you back.');
-        return;}
-      if(state.stage===8){
-        if(state.braziers<3)caption('Obstacle 5, dawn braziers. Click the glowing brazier. Lighting '+(state.braziers+1)+' of 3.');
-        else caption('All five obstacles crossed. Click: enter the Sky Portal.');
-        doAction();return;}
-    },demoMode?520:420);
-  },200);}
-
+    if(demoReadyAt<0){
+      demoReadyAt=elapsed;
+      caption('Portal Langit, playable XR. Goal: cross five obstacles and enter the Sky Portal. Controls: drag to look, click once per action, never hold.');
+      return;}
+    if(state.beyond){
+      caption('You win. Every island shines bright again. Guardian of the Sky Portal.');
+      if(state.cardShown)demoDone=true;
+      return;}
+    if(state.entered){caption('Stepping through the Sky Portal. Dawn returns to every island.');return;}
+    if(state.phase==='walk'||state.phase==='fail'||player.walking)return;
+    if(state.stage===0){
+      if(demoMode&&elapsed-demoReadyAt<3.2)return;
+      caption('Click to begin. First obstacle: raise the batik wind shield, then dash when the gust calms.');
+      doAction();return;}
+    var key=obsKey(state.stage),ph=key?obsPhase(key):null;
+    if(state.stage===1||state.stage===2){
+      if(state.sub===0){caption('Obstacle 1, sky wind. Click: raise the wind shield.');doAction();}
+      else if(ph&&!ph.danger){caption('Air is calm. Click: dash to the next shelter.');doAction();}
+      else caption('Gust howling. Dashing now would blow you back, so wait behind the shield.');
+      return;}
+    if(state.stage===3||state.stage===4){
+      if(state.sub===0){caption('Obstacle 2, falling bridge. Click: knock the planks to test them.');doAction();}
+      else if(demoMode&&state.stage===3&&!demoFailed){
+        if(ph&&ph.danger){demoFailed=true;
+          caption('Wrong timing on purpose: crossing fallen planks. You fall and restart from the checkpoint.');
+          doAction();}
+        else caption('Waiting to show the fail state when the planks fall.');
+      }
+      else if(ph&&!ph.danger){caption('Knock sounded firm. Click: cross the bridge.');doAction();}
+      else caption('Planks have fallen. Wait for the bridge to rebuild.');
+      return;}
+    if(state.stage===5||state.stage===6){
+      if(state.sub===0){
+        if(ph&&!ph.danger){caption('Obstacle 3, moving stones. Click: strike the gamelan gong to level them.');doAction();}
+        else caption('Stones are clashing. Striking the gong now would shake you off.');
+      }else{caption('Gong note ringing, stones level. Click: cross.');doAction();}
+      return;}
+    if(state.stage===7){
+      /* push pertama dimulai di hijau aman yang masih lebar.
+         Sesudah itu jadwal gerbang ditahan aman di mode demo
+         (lihat obsPhase), jadi push kedua dan ketiga selalu
+         berhasil walau frame rekaman tersendat. */
+      if(ph&&!ph.danger&&(state.push>0||ph.frac<5.6)){
+        caption('Obstacle 4, crystal gate. Click three times: push the shards apart. Push '+(state.push+1)+' of 3.');doAction();}
+      else if(ph&&!ph.danger)caption('Gate is closing soon. Waiting for a full opening, then three fast pushes.');
+      else caption('Gate slamming shut. Pushing now would knock you back.');
+      return;}
+    if(state.stage===8){
+      if(state.braziers<3)caption('Obstacle 5, dawn braziers. Click the glowing brazier. Lighting '+(state.braziers+1)+' of 3.');
+      else caption('All five obstacles crossed. Click: enter the Sky Portal.');
+      doAction();return;}
+  };
+}
 })();
 </script></body></html>
