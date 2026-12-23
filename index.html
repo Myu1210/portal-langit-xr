@@ -94,6 +94,9 @@ width:min(620px,calc(100% - 24px));text-align:center;pointer-events:none;display
 background:rgba(16,8,28,.82);border:1px solid rgba(255,214,160,.55);border-radius:14px;padding:10px 16px;
 font-size:clamp(15px,2.4vw,19px);font-weight:800;line-height:1.35;color:#fff7ea;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 body.demo #demoCaption{display:block}
+/* kartu Guardian tampil: caption demo minggir total supaya
+   tombol Play again tidak tertutup apa pun di rekaman */
+body.demo-card #demoCaption{display:none!important}
 #coverTitle{display:none;position:fixed;z-index:18;left:0;right:0;top:7%;text-align:center;pointer-events:none;padding:0 16px}
 body.cover #coverTitle{display:block}
 #coverTitle h2{margin:0;font-size:clamp(52px,11vw,124px);line-height:.95;font-weight:900;letter-spacing:-.03em;
@@ -376,6 +379,13 @@ border-radius:24px;padding:22px 22px 18px;box-shadow:0 24px 70px rgba(10,2,20,.6
 var params=new URLSearchParams(location.search);
 if(params.get('cover')==='1')document.body.classList.add('cover');
 if(params.get('demo')==='1')document.body.classList.add('demo');
+/* mode demo (?demo=1) khusus rekaman: jalan antar rintangan
+   empat kali lebih cepat dari mode demo sebelumnya. Permainan
+   normal tanpa ?demo=1 tidak berubah sama sekali, dan finale
+   sesudah portal tetap berjalan dengan jadwal aslinya, pulau
+   menyala berurutan satu satu sampai kartu Guardian. */
+var demoMode=params.get('demo')==='1';
+var DEMO_WALK_MULT=4;
 window.__errors=[];var errBox=document.getElementById('errBox');
 function showErr(m){window.__errors.push(String(m));errBox.style.display='block';
 errBox.textContent='Something got stuck: '+m+' Please reload this page.';}
@@ -2114,13 +2124,17 @@ function walkSpeedNow(){
   var base=parseFloat(params.get('walkspeed')||'2.35');
   if(!(base>0))base=2.35;
   base=Math.min(4.6,Math.max(1.2,base));
-  return Math.min(5.5,Math.max(0.7,base*SPEED_LEVELS[speedIndex].mult));
+  var speed=Math.min(5.5,Math.max(0.7,base*SPEED_LEVELS[speedIndex].mult));
+  /* hanya mode demo yang dipercepat empat kali lipat */
+  return demoMode?speed*DEMO_WALK_MULT:speed;
 }
 function setSpeedIndex(i){
   speedIndex=((i%SPEED_LEVELS.length)+SPEED_LEVELS.length)%SPEED_LEVELS.length;
   var lvl=SPEED_LEVELS[speedIndex];
-  btnSpeedTxt.textContent='Walk '+lvl.name;
-  btnSpeed.setAttribute('aria-label','Walking speed '+lvl.name+'. Tap to switch between slow, medium, and fast.');
+  btnSpeedTxt.textContent='Walk '+lvl.name+(demoMode?' x'+DEMO_WALK_MULT:'');
+  btnSpeed.setAttribute('aria-label','Walking speed '+lvl.name+
+    (demoMode?', demo mode four times faster':'')+
+    '. Tap to switch between slow, medium, and fast.');
   btnSpeed.classList.toggle('lit',lvl.name==='fast');
   btnSpeed.dataset.speed=lvl.name;
 }
@@ -2161,18 +2175,28 @@ function processPendingActions(){
 }
 function updatePlayer(dt){
   var walkName=player.current?player.current.name:'';
+  /* di mode demo belokan kamera ikut empat kali lebih cepat,
+     jadi arah pandang tetap mengikuti jalan pada jarak yang
+     sama seperti sebelumnya, tidak menyamping tertinggal */
+  var turnMult=demoMode?DEMO_WALK_MULT:1;
   if(player.current){
     var pts=player.current.points;
-    var remaining=walkSpeedNow()*dt;
+    var walkRate=walkSpeedNow();
+    var remaining=walkRate*dt;
     while(remaining>0&&player.current){
       var target=pts[player.current.index];
       if(!target){finishWalk();break;}
       var delta=target.clone().sub(player.feet),dist=delta.length();
       if(dist<0.001){player.current.index++;continue;}
-      var step=Math.min(dist,remaining);
+      /* langkah demo dipotong kecil kecil: di HP lambat pemain
+         tidak melompati kristal, lentera, atau lingkaran tabrakan
+         pilar dalam satu frame, dan koleksi otomatis tetap kena */
+      var step=Math.min(dist,remaining,demoMode?0.35:1e9);
+      var stepDt=demoMode?step/walkRate:dt;
       var dir=delta.multiplyScalar(1/dist);
       player.feet.add(dir.clone().multiplyScalar(step));
       player.stepDist+=step;remaining-=step;
+      if(demoMode)checkAutoEvents();
       /* saat mendekati gerbang dan portal, kamera menatap titik tengah
          bangunannya, bukan menunduk ke jalan, supaya bagian atasnya
          tidak terpotong dan bangunannya terlihat utuh */
@@ -2202,19 +2226,19 @@ function updatePlayer(dt){
       else if(walkName==='enter')focus=V3(32,3.55,-40.6);
       if(focus){
         var yp=yawPitchTo(eyePos(),focus);
-        player.baseYaw=angleLerp(player.baseYaw,yp.yaw,Math.min(1,dt*3.4));
+        player.baseYaw=angleLerp(player.baseYaw,yp.yaw,Math.min(1,stepDt*turnMult*3.4));
         /* di gerbang awal dongakan dibatasi sekitar 11 derajat,
            cukup untuk membingkai gerbang utuh dari jauh, tidak pernah
            menengadah saat masuk melewatinya */
         var pitchCap=(walkName==='gateFront'||walkName==='seed0')?0.20:0.95;
-        player.basePitch+=(THREE.MathUtils.clamp(yp.pitch,-0.62,pitchCap)-player.basePitch)*Math.min(1,dt*3.4);
+        player.basePitch+=(THREE.MathUtils.clamp(yp.pitch,-0.62,pitchCap)-player.basePitch)*Math.min(1,stepDt*turnMult*3.4);
       }else{
         var flat=Math.hypot(dir.x,dir.z);
         if(flat>0.05){
           var targetYaw=Math.atan2(-dir.x,-dir.z);
-          player.baseYaw=angleLerp(player.baseYaw,targetYaw,Math.min(1,dt*4.2));
+          player.baseYaw=angleLerp(player.baseYaw,targetYaw,Math.min(1,stepDt*turnMult*4.2));
         }
-        player.basePitch+=(-0.15-player.basePitch)*Math.min(1,dt*2.6);
+        player.basePitch+=(-0.15-player.basePitch)*Math.min(1,stepDt*turnMult*2.6);
       }
       if(step>=dist-0.0001)player.current.index++;
       if(player.current&&player.current.index>=pts.length)finishWalk();
@@ -2223,12 +2247,14 @@ function updatePlayer(dt){
   if(cam.gyro){var gEase=Math.min(1,dt*5.5);
     player.yawOff+=(cam.gyroYaw-player.yawOff)*gEase;
     player.pitchOff+=(cam.gyroPitch-player.pitchOff)*gEase;}
-  player.yaw=angleLerp(player.yaw,player.baseYaw+player.yawOff,Math.min(1,dt*7));
+  player.yaw=angleLerp(player.yaw,player.baseYaw+player.yawOff,Math.min(1,dt*turnMult*7));
   player.yaw=Math.atan2(Math.sin(player.yaw),Math.cos(player.yaw));
   player.baseYaw=Math.atan2(Math.sin(player.baseYaw),Math.cos(player.baseYaw));
-  player.pitch+=(THREE.MathUtils.clamp(player.basePitch+player.pitchOff,-0.72,0.98)-player.pitch)*Math.min(1,dt*7);
+  player.pitch+=(THREE.MathUtils.clamp(player.basePitch+player.pitchOff,-0.72,0.98)-player.pitch)*Math.min(1,dt*turnMult*7);
   resolveCameraCollision();
-  var bob=player.walking&&!reduced?Math.sin(player.stepDist*3.4)*0.035:0;
+  /* goyangan langkah diredam di mode demo supaya rekaman cepat
+     tidak bergetar, kecepatan jalannya saja yang naik */
+  var bob=player.walking&&!reduced?Math.sin(player.stepDist*3.4)*0.035*(demoMode?0.4:1):0;
   /* kamera persis di mata pemain, menghadap arah jalan atau objek
      misi. Tidak ada karakter dan tidak ada benda di antara kamera
      dan pemandangan di depan. */
@@ -2242,8 +2268,8 @@ function updatePlayer(dt){
   var sway=reduced?0:1;
   var breatheY=Math.sin(elapsed*1.35)*0.012*sway;
   camera.position.y+=breatheY;
-  var swayYaw=Math.sin(elapsed*0.55)*0.007*sway+(player.walking?Math.sin(player.stepDist*1.7)*0.006*sway:0);
-  var swayRoll=Math.sin(elapsed*0.8)*0.0045*sway+(player.walking?Math.sin(player.stepDist*3.4)*0.006*sway:0);
+  var swayYaw=Math.sin(elapsed*0.55)*0.007*sway+(player.walking?Math.sin(player.stepDist*1.7)*0.006*sway*(demoMode?0.4:1):0);
+  var swayRoll=Math.sin(elapsed*0.8)*0.0045*sway+(player.walking?Math.sin(player.stepDist*3.4)*0.006*sway*(demoMode?0.4:1):0);
   camera.rotation.set(player.pitch+shakePitch,player.yaw+shakeYaw+swayYaw,swayRoll);
 }
 /* panorama hanya bila pemain menekan Lihat dunia, bukan kamera utama */
@@ -2658,7 +2684,12 @@ function attemptObstacle(){
   if(state.stage===7){
     if(ph.danger){triggerFail('gate','The gate slammed you back!',
       'The crystal shards slammed shut on your hands and knocked you back. Push three times while the gap is opening, and finish before it closes.');return;}
-    state.push++;obsOffset.gate-=0.5;
+    state.push++;
+    /* tiap push menahan gerbang tetap membuka. Di mode demo
+       tahanannya lebih lama supaya rekaman di HP yang sempat
+       tersendat tidak gagal ekstra di tengah tiga push.
+       Permainan normal tetap 0,5 detik seperti sebelumnya. */
+    obsOffset.gate-=demoMode?1.4:0.5;
     tone(440+state.push*110,0.8,0.11,'triangle');state.shake=Math.max(state.shake,0.3);state.fovKick=2+state.push;
     if(state.push>=3){
       state.warnMsg=false;state.lockGate=true;portalChord();
@@ -2807,6 +2838,8 @@ function showAchievement(force){
   if(state.beyondT<gate){
     setTimeout(function(){showAchievement(force);},350);return;}
   state.cardShown=true;btnAchieve.hidden=true;
+  /* caption demo dan subtitle minggir, Play again bebas terlihat */
+  document.body.classList.add('demo-card');
   document.getElementById('auroraVeil').style.opacity='0.30';
   document.getElementById('flash').style.opacity='0';
   /* subtitle minggir supaya tidak menutup tombol kartu, suara tetap jalan */
@@ -2834,6 +2867,7 @@ function resetGame(){
   fails:0,lives:3,combo:0,bestCombo:0,comboUntil:0,score:0,fovKick:0,sub:0,push:0,shieldUntil:0,gongUntil:0,checkpoint:'gate',failKind:'',failT:0,failFrom:null,failDir:null,failDrop:0,failRespawned:false};
   obsOffset={wind:0,bridge:0,stones:0,gate:0};bridgeFall=0;
   beyondGroup.visible=false;btnAchieve.hidden=true;subtitleSuppressed=false;
+  document.body.classList.remove('demo-card');
   document.getElementById('auroraVeil').classList.remove('on');
   document.getElementById('auroraVeil').style.opacity='';
   var flR=document.getElementById('flash');
@@ -3686,7 +3720,8 @@ setStage();
 window.__portal={state:function(){return{stage:state.stage,lit:state.lit,seeds:state.seeds,bell:state.bell,
   lanterns:state.lanterns,braziers:state.braziers,shipFollow:state.shipFollow,portalOn:state.portalOn,entered:state.entered,
   portalReady:loadState.portalReady,pavilionReady:loadState.pavilionReady,
-  speed:{name:SPEED_LEVELS[speedIndex].name,mult:SPEED_LEVELS[speedIndex].mult,value:walkSpeedNow()},
+  speed:{name:SPEED_LEVELS[speedIndex].name,mult:SPEED_LEVELS[speedIndex].mult,value:walkSpeedNow(),
+    demo:demoMode,demoMult:demoMode?DEMO_WALK_MULT:1},
   gatePaused:gatePaused,framing:isFraming(),fov:Math.round(camera.fov*10)/10,
   obstacle:{phase:state.phase,passed:state.passed,fails:state.fails,lives:state.lives,combo:state.combo,bestCombo:state.bestCombo,score:state.score,sub:state.sub,push:state.push,checkpoint:state.checkpoint,key:obsKey(state.stage),
     prompt:state.promptState,
@@ -3751,7 +3786,7 @@ if(litParam>0||actionsParam>0){
       goView(params.get('view')||'overview',true);
     }},200);}
 if(params.get('autotest')==='1'||params.get('demo')==='1'){
-  var demoMode=params.get('demo')==='1';
+  demoMode=params.get('demo')==='1';
   var demoCaption=document.getElementById('demoCaption');
   var demoFailed=false,demoStartedAt=0;
   function caption(txt){if(demoMode)demoCaption.textContent=txt;}
@@ -3796,7 +3831,13 @@ if(params.get('autotest')==='1'||params.get('demo')==='1'){
         }else{caption('Gong note ringing, stones level. Click: cross.');doAction();}
         return;}
       if(state.stage===7){
-        if(ph&&!ph.danger){caption('Obstacle 4, crystal gate. Click three times: push the shards apart. Push '+(state.push+1)+' of 3.');doAction();}
+        /* push pertama hanya dimulai kalau waktu aman masih cukup
+           untuk tiga push berurutan. Mulai mepet bahaya membuat
+           gerbang membanting di tengah push dan demo gagal ekstra,
+           padahal gagal yang ditunjukkan cukup di jembatan. */
+        if(ph&&!ph.danger&&(state.push>0||ph.frac<4.2)){
+          caption('Obstacle 4, crystal gate. Click three times: push the shards apart. Push '+(state.push+1)+' of 3.');doAction();}
+        else if(ph&&!ph.danger)caption('Gate is closing soon. Waiting for a full opening, then three fast pushes.');
         else caption('Gate slamming shut. Pushing now would knock you back.');
         return;}
       if(state.stage===8){
