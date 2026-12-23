@@ -333,7 +333,65 @@ border-radius:24px;padding:22px 22px 18px;box-shadow:0 24px 70px rgba(10,2,20,.6
 @keyframes handReach{0%{transform:translateY(24%) rotate(-4deg)}45%{transform:translateY(-6%) rotate(5deg) scale(1.06)}100%{transform:translateY(8%) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){#fpHands.strike-low .handR,#fpHands.strike-high .handL,#fpHands.reach .handR{animation:none}}
 body.demo #fpHands{bottom:118px}
-</style></head><body>
+
+/* perbaikan review 6,8: sampul bukan HUD, dialog tidak menutup
+   sepertiga atas, tangan kecil transparan berlengan di belakang
+   panel, wash di bawah teks, panel finale kecil */
+#auroraVeil{z-index:3;opacity:0;background:linear-gradient(112deg,transparent 0%,rgba(0,230,120,.55) 16%,rgba(0,220,200,.50) 36%,rgba(150,70,255,.58) 58%,rgba(255,80,180,.42) 78%,transparent 98%);filter:blur(13px) saturate(1.6) contrast(1.08)}
+#auroraVeil.on{opacity:.58}
+#fade,#flash{z-index:3}
+#fpHands{z-index:4;height:min(13vh,118px);opacity:0;bottom:calc(var(--panelH,150px) - 8px + var(--bottom))}
+#fpHands.show{opacity:.58}
+#fpHands svg{width:min(23vw,168px)}
+#handsSil{width:min(560px,70vw);height:min(19vh,160px);opacity:.85}
+#coverChar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,70vw);height:min(19vh,160px);opacity:.88;pointer-events:none}
+#handsSil path,#coverChar path,#fpHands path{stroke:rgba(255,196,107,.8);stroke-width:5;stroke-linejoin:round}
+#demoCover,#coverTitle{z-index:4}
+#demoCover{padding-top:5vh;background:linear-gradient(180deg,rgba(16,8,32,.38),rgba(16,8,32,0) 42%)}
+#coverTitle{top:5%}
+#loader{justify-content:flex-end;padding:20px 20px calc(34px + var(--bottom));
+background:linear-gradient(180deg,rgba(16,8,32,.06) 0%,rgba(16,8,32,.18) 46%,rgba(24,10,40,.82) 100%)}
+#loader h2{font-size:clamp(30px,6vw,44px)}
+#loader p{font-size:14px;line-height:1.45;margin-bottom:12px;max-width:430px}
+#loader .batikBand{height:16px;margin-bottom:12px}
+#loader .attrib{position:static;margin-top:12px}
+#missionToast{width:min(380px,calc(100% - 32px));padding:8px 12px 9px}
+#stepText{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tutorial{top:auto;bottom:calc(10px + var(--bottom));transform:translate(-50%,14px);
+width:min(440px,calc(100% - 20px));max-height:52vh;padding:14px 17px 12px}
+#tutorial.show{transform:translate(-50%,0)}
+#choiceRow,#choiceRow.show{display:none!important}
+#livesText{font-size:11px;font-weight:850;color:#ffb7c9;white-space:nowrap}
+body.beyond #subtitle,body.finale-card #subtitle{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-8px)}
+body.beyond #subtitle.show,body.finale-card #subtitle.show{transform:translate(-50%,0)}
+#endCard{padding:20px 14px calc(20px + var(--bottom))}
+.achCard{width:min(362px,calc(100vw - 28px));padding:16px 17px 14px;border-radius:20px;background:rgba(35,18,46,.72)}
+.achBadge{width:64px;height:64px;margin:-42px auto 0}
+.achStars svg{width:22px;height:22px}.achStars svg.mid{width:28px;height:28px}
+#endCard h2{font-size:clamp(28px,7vw,36px);margin:3px 0 6px}
+#endCard .achSub{font-size:13.5px;line-height:1.45;margin-bottom:10px}
+.achStats{gap:6px;margin-bottom:9px}.achStats li{padding:7px 10px}
+.achStats b{font-size:18px}.achStats span{font-size:12px}
+.achTime{font-size:13.5px;margin-bottom:11px}
+.endBtns{gap:7px}.endBtns .btn{min-height:46px!important;padding:9px 15px!important;font-size:14px!important}
+@media (max-width:620px) and (orientation:portrait){
+#tutorial{left:8px;right:8px;width:auto;transform:translateY(14px);max-height:50vh}
+#tutorial.show{transform:translateY(0)}
+body.beyond #subtitle,body.finale-card #subtitle{left:8px;right:8px;width:auto;transform:translateY(-8px)}
+body.beyond #subtitle.show,body.finale-card #subtitle.show{transform:translateY(0)}
+#missionToast{left:73px;right:8px;width:auto}
+#endCard{padding:18px 10px calc(16px + var(--bottom))}
+.achCard{max-height:calc(100dvh - 40px)}
+}
+
+body.loading .hud,body.loading #subtitle,body.loading #toast,body.loading #fpHands{display:none!important}
+#tutorial.show{display:flex;flex-direction:column}
+#tutorial .tutShort,#tutorial .tutFull{overflow-y:auto;min-height:0}
+#tutorial .tutBarTrack,#tutorial .tutFoot{flex:none}
+#tutorial .tutFoot{padding-top:4px}
+@media (max-width:620px) and (orientation:portrait){#lightChip{display:none!important}
+#progressBox{max-width:calc(100vw - 118px);overflow:hidden}}
+</style></head><body class="loading">
 <canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
 <p>Five obstacles, five different clicks. Bring back the dawn.</p></div>
@@ -343,7 +401,7 @@ body.demo #fpHands{bottom:118px}
 <svg class="gem" id="gem2" viewBox="0 0 16 22"><path d="M8 1 L15 8 L8 21 L1 8 Z"/></svg>
 <svg class="gem" id="gem3" viewBox="0 0 16 22"><path d="M8 1 L15 8 L8 21 L1 8 Z"/></svg>
 <svg class="gem" id="gem4" viewBox="0 0 16 22"><path d="M8 1 L15 8 L8 21 L1 8 Z"/></svg>
-<span class="lbl" id="gemCount">0 of 5</span><span id="timerChip" title="Journey time, starts when you click begin">0:00</span><span class="lbl" id="failCount" title="Falls so far">Falls 0</span><span id="lives" aria-label="Lives left"><span>♥</span><span>♥</span><span>♥</span></span><span id="lightChip" title="Lite graphics are on so this phone stays smooth">LITE GRAPHICS</span></div></div>
+<span class="lbl" id="gemCount">0 of 5</span><span id="timerChip" title="Journey time, starts when you click begin">0:00</span><span class="lbl" id="failCount" title="Falls so far">Falls 0</span><span id="lives" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></span><span id="livesText">3 lives</span><span id="lightChip" title="Lite graphics are on so this phone stays smooth">LITE GRAPHICS</span></div></div>
 <div class="hud" id="missionToast" role="status" aria-live="polite">
 <p id="stepTitle">Five obstacles to the dawn</p>
 <p id="stepText">The split gapura gate and the Sky Gate are in view. Drag to look around. Click once to begin. Every obstacle needs a different click, and a mistimed click sends you back to the checkpoint.</p></div>
@@ -379,11 +437,11 @@ body.demo #fpHands{bottom:118px}
 <audio id="narrBraziers" src="assets/narration-braziers.mp3" preload="none"></audio>
 <audio id="narrOutro" src="assets/narration-outro.mp3" preload="metadata"></audio>
 <div id="fpHands" aria-hidden="true">
-<svg class="handL" viewBox="0 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.88)"/></svg>
-<svg class="handR" viewBox="500 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.88)"/></svg>
+<svg class="handL" viewBox="0 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M58 268 L182 268 L196 300 L34 300 Z" fill="rgba(122,44,32,.62)"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.52)"/></svg>
+<svg class="handR" viewBox="500 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M618 268 L742 268 L766 300 L604 300 Z" fill="rgba(122,44,32,.62)"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.52)"/></svg>
 </div>
 <div id="auroraVeil" aria-hidden="true"></div><div id="fade"></div><div id="flash" aria-hidden="true"></div>
-<div class="overlay" id="loader"><div class="batikBand" aria-hidden="true"></div><h2>PORTAL LANGIT</h2><p class="sky">Sky Portal, Playable XR</p>
+<div class="overlay" id="loader"><div class="batikBand" aria-hidden="true"></div><h2>PORTAL LANGIT</h2><p class="sky">Sky Portal · click only · phone first</p>
 <p>An Indonesian sky world of gapura gates, batik banners, joglo roofs and soft gamelan. Five obstacles, five different clicks. Fall, and you restart from the checkpoint.</p>
 <progress id="loadBar" max="100" value="2" aria-label="World loading progress"></progress>
 <div id="loadPct" role="status" aria-live="polite">Loading the world, 2%</div>
@@ -392,12 +450,13 @@ body.demo #fpHands{bottom:118px}
 <div class="achCard">
 <svg class="achBadge" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="rgba(35,18,46,.85)" stroke="#ffc46b" stroke-width="3"/><circle cx="50" cy="50" r="35" fill="none" stroke="#7fe7d2" stroke-width="2" stroke-dasharray="4 5"/><path d="M50 22 L57 42 L78 42 L61 54 L67 75 L50 62 L33 75 L39 54 L22 42 L43 42 Z" fill="#ffc46b"/><circle cx="50" cy="50" r="6" fill="#fff7ea"/></svg>
 <p class="achKicker">Achievement unlocked</p>
-<h2>Guardian of the Sky Portal</h2>
+<h2>Sky Crosser</h2>
+<p class="achKicker" style="color:var(--gold);letter-spacing:.06em;text-transform:none;font-size:15px">Guardian of the Sky Portal · <span id="achStarsText">3 of 3 stars</span></p>
 <div class="achStars" aria-label="Three stars">
 <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
 <svg class="mid" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
 <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-<p class="achSub">You raised the batik wind shield and dashed past the gapura, knocked the falling bridge planks, struck the gamelan gong to level the stones, pushed the crystal gate open, and lit the three dawn braziers. Their light has reached every floating island under the aurora.</p>
+<p class="achSub">Five of five crossed. Shield, bridge, gong, gate and braziers done. Every island shines under the green and purple aurora.</p>
 <ul class="achStats">
 <li><b>5 of 5</b><span>Obstacles crossed</span></li>
 <li><b id="achCrystals">0 of 9</b><span>Light crystals collected</span></li>
@@ -422,17 +481,17 @@ body.demo #fpHands{bottom:118px}
 <li><b id="goTime">0:00</b><span>Time</span></li></ul>
 <div class="endBtns"><button class="btn primary" id="btnGoAgain" type="button" style="flex:none;min-height:50px;padding:11px 24px;font-size:15px">Play again</button>
 <button class="btn" id="btnGoContinue" type="button" style="min-height:50px;padding:11px 20px;font-size:15px">Continue, 3 lives</button></div></div>
-<div id="demoCover" aria-hidden="true"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">PLAYABLE XR</span>
+<div id="demoCover" aria-hidden="true"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">CLICK TO PLAY</span>
 <svg id="handsSil" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet">
-<path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.88)"/>
-<path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.88)"/>
+<path d="M58 268 L182 268 L196 300 L34 300 Z" fill="rgba(122,44,32,.62)"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.52)"/>
+<path d="M618 268 L742 268 L766 300 L604 300 Z" fill="rgba(122,44,32,.62)"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.52)"/>
 </svg></div>
 <div id="gazeReticle" aria-hidden="true"></div>
 <div id="demoCaption" role="status"></div>
-<div id="coverTitle"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">PLAYABLE XR</span>
+<div id="coverTitle"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">CLICK TO PLAY</span>
 <svg id="coverChar" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-<path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.88)"/>
-<path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.88)"/>
+<path d="M58 268 L182 268 L196 300 L34 300 Z" fill="rgba(122,44,32,.62)"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.52)"/>
+<path d="M618 268 L742 268 L766 300 L604 300 Z" fill="rgba(122,44,32,.62)"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.52)"/>
 </svg></div>
 <div id="tutorial" role="dialog" aria-label="How to play Portal Langit" hidden>
 <div class="batikBand" aria-hidden="true" style="margin-bottom:12px"></div>
@@ -440,7 +499,7 @@ body.demo #fpHands{bottom:118px}
 <div class="tutShort">
 <p><b>Goal:</b> cross five obstacles past the gapura gate, enter the Sky Portal, bring back the dawn.</p>
 <ul>
-<li>Drag to look. Click only, never hold. Tap the glowing target itself, or the big button.</li>
+<li>Drag to look. Click only, never hold. One big action button, or tap the glowing target.</li>
 <li>Green signal means safe, amber means hurry, red means danger. Each has its own sound.</li>
 <li>Wind: aim the shield into the gust, then dash in the calm.</li>
 <li>Bridge: knock, then step on the safe plank side.</li>
@@ -455,10 +514,10 @@ body.demo #fpHands{bottom:118px}
 <h3>Controls, click only, never hold</h3>
 <ul>
 <li>Drag to look around. On a phone, Phone motion lets you look by moving the phone.</li>
-<li>Tap the glowing target itself at each obstacle, or use the big button. Tapping empty sky does nothing.</li>
+<li>One big action button does the next move. You can also tap the glowing target itself. Tapping empty sky does nothing.</li>
 <li>Green signal means safe, amber means hurry, red means danger, each with a different sound. The timer starts when you click begin.</li>
 <li>Enter VR and Enter AR use real WebXR sessions when supported, with controller trigger, gaze dwell, and Exit VR. Without a headset the buttons say no headset or no AR honestly and the fallback is drag or phone motion, with one tap recenter. The small silhouette hands on a phone screen only show your click action. They are not hand tracking.</li>
-<li>Wind: the gust direction is announced. Raise the shield on that side during the amber and red window, then dash only in the green calm, about 1.6 seconds.</li>
+<li>Wind: the gust direction is announced. Raise the shield on that side during the amber and red window, then dash in the green calm. The green window is a full 3 seconds.</li>
 <li>Bridge: knock the planks, then choose the safe plank side that glows gold. The red side falls.</li>
 <li>Stones: strike the gamelan gong sequence shown, low disc and high boss. Once the first correct note lands the stones hold level until the sequence is done, a wrong note keeps your progress, and Cross now stays open for 10 seconds.</li>
 <li>Gate: push the glowing crystal shard, left or right, three times before it slams.</li>
@@ -1326,7 +1385,7 @@ var loadTimer=setInterval(function(){
   if(loadDisplay>=99.5&&(demoMode||(ready&&performance.now()-loadStartAt>400))&&!loadFinished){
     loadFinished=true;clearInterval(loadTimer);
     renderer.shadowMap.needsUpdate=true;
-    loaderEl.classList.add('gone');showMissionToast();showTutorial();
+    loaderEl.classList.add('gone');document.body.classList.remove('loading');showMissionToast();showTutorial();
     if(demoMode)setTimeout(function(){document.body.classList.remove('demo-cover');},2000);
   }
 },50);
@@ -1478,14 +1537,14 @@ bridges.forEach(function(bridge,bi){
     var hlS=Math.hypot(tanS.x,tanS.z)||1;
     /* biji di sisi kanan pagar, bukan di tengah jalan: terlihat
        untuk diketuk, tidak menutup target rintangan di depan */
-    pos.x+=-tanS.z/hlS*1.18;pos.z+=tanS.x/hlS*1.18;pos.y+=1.02;
+    pos.x+=-tanS.z/hlS*0.92;pos.z+=tanS.x/hlS*0.92;pos.y+=1.12;
     var g=new THREE.Group();g.position.copy(pos);world.add(g);
     var mat=std(seedColors[bi],0.25,0.05,{emissive:seedColors[bi],emissiveIntensity:0.22,flatShading:true,transparent:true,opacity:0.48});
-    var gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.34,0),mat);
-    gem.scale.set(0.62,1.35,0.62);gem.castShadow=false;gem.userData.seed=seeds.length;g.add(gem);registerFade(gem);
+    var gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.42,0),mat);
+    gem.scale.set(0.78,1.65,0.78);gem.castShadow=false;gem.userData.seed=seeds.length;g.add(gem);registerFade(gem);
     var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:sprite,color:seedColors[bi],transparent:true,opacity:0.10,depthWrite:false,blending:THREE.AdditiveBlending}));
     halo.scale.setScalar(1.65);g.add(halo);
-    var proxy=new THREE.Mesh(new THREE.SphereGeometry(1.0,10,8),
+    var proxy=new THREE.Mesh(new THREE.SphereGeometry(1.6,10,8),
       new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
     proxy.userData.seedIndex=seeds.length;g.add(proxy);
     seeds.push({group:g,gem:gem,mat:mat,halo:halo,proxy:proxy,bridge:bi,index:si,collected:false,phase:seeds.length*0.83,baseY:pos.y,home:pos.clone()});
@@ -1767,7 +1826,7 @@ function signalState(){
     var ph=obsPhase(key);
     /* gerbang yang baru masuk merah di tengah push masih dalam
        masa tenggang: tandanya amber, push sekarang masih sah */
-    if(key==='gate'&&ph.danger&&state.push>0&&(state.gateGraceT||0)<0.85)
+    if(key==='gate'&&ph.danger&&state.push>0&&(state.gateGraceT||0)<1.2)
       return 'warn';
     return ph.danger?'danger':(ph.warn?'warn':'safe');
   }
@@ -1786,8 +1845,8 @@ function updateSignalUI(){
   else if(key&&state.phase==='wait'){
     var ph=obsPhase(key),o=OBS[key],remain,span;
     if(sig==='safe'){remain=o.safeEnd-ph.frac;span=o.safeEnd;
-      txt='SAFE, green. Click the glowing target now.';}
-    else if(sig==='warn'&&ph.danger){remain=Math.max(0,0.85-(state.gateGraceT||0));span=0.85;
+      txt='SAFE, green. Click the big button or the glowing target now.';}
+    else if(sig==='warn'&&ph.danger){remain=Math.max(0,1.2-(state.gateGraceT||0));span=1.2;
       txt='WARNING, amber. The gate is slamming, push now to finish the three pushes.';}
     else if(sig==='warn'){remain=o.warnEnd-ph.frac;span=o.warnEnd-o.safeEnd;
       txt='WARNING, amber. Hurry, danger in '+Math.max(0,remain).toFixed(1)+' seconds.';}
@@ -1799,7 +1858,7 @@ function updateSignalUI(){
         :(sig==='warn'?'WARNING, amber. Gust from the '+state.windFrom+'. Raise the '+state.windFrom+' shield now.'
         :'DANGER, red. Gust from the '+state.windFrom+'! Shield '+state.windFrom+' now. Do not dash.');
     else if(key==='wind'&&state.sub===1)
-      txt=sig==='safe'?'SAFE, green calm, 1.6 second window. Dash now.'
+      txt=sig==='safe'?'SAFE, green calm, 3 second window. Dash now.'
         :'Shield holding against the '+state.windFrom+' gust. Do not dash yet.';
     else if(key==='bridge'&&state.sub===1)
       txt=sig==='danger'?'DANGER, red. Planks fallen. Wait for the rebuild.'
@@ -2166,7 +2225,7 @@ var EYE_HEIGHT=1.92;
 /* demo juri: kamera lebih mundur dan lebih tinggi, jadi perisai,
    pilar gapura, lonceng gong, dan kristal tidak pernah memenuhi
    atau menutup tengah layar di rekaman */
-var CAM_BACK=demoMode?1.75:1.18,CAM_LIFT=demoMode?0.82:0.58;
+var CAM_BACK=demoMode?1.95:1.58,CAM_LIFT=demoMode?0.92:0.74;
 function V3(x,y,z){return new THREE.Vector3(x,y,z);}
 function bridgePoint(bi,t,foot){var p=bridges[bi].curve.getPoint(t);p.y+=(foot==null?0.10:foot);return p;}
 function bridgeRoute(bi,t0,t1){
@@ -2409,6 +2468,18 @@ function faceStop(name){
   player.baseYaw=yp.yaw;player.basePitch=THREE.MathUtils.clamp(yp.pitch,-0.50,0.80);
 }
 faceStop('gate');player.yaw=player.baseYaw;player.pitch=player.basePitch;
+function resetCameraTo(stopName){
+  var ck=STOPS[stopName]?stopName:'gate';
+  player.overview=false;player.queue=[];player.current=null;player.walking=false;
+  player.pendingActions=0;player.feet.copy(STOPS[ck].feet);
+  player.yawOff=0;player.pitchOff=0;cam.gyroYaw=0;cam.gyroPitch=0;cam.interacted=false;
+  faceStop(ck);player.yaw=player.baseYaw;player.pitch=player.basePitch;
+  camSnap=true;if(state){state.shake=0;state.fovKick=0;}
+  camera.fov=baseFov;camera.updateProjectionMatrix();
+  var vb=document.getElementById('btnView');
+  if(vb){var vl=vb.querySelector('.toolLbl');if(vl)vl.textContent='View world';
+    vb.setAttribute('aria-label','View world');}
+}
 /* kecepatan jalan bisa diganti kapan saja, termasuk di tengah jalan.
    Sekali klik tombol Jalan berpindah sedang, cepat, pelan, lalu ulang. */
 var SPEED_LEVELS=[{name:'slow',mult:0.6},{name:'medium',mult:1},{name:'fast',mult:1.7}];
@@ -2612,9 +2683,9 @@ function updatePlayer(dt){
   camera.rotation.set(player.pitch+shakePitch,player.yaw+shakeYaw+swayYaw,swayRoll);
 }
 /* panorama hanya bila pemain menekan Lihat dunia, bukan kamera utama */
-var VIEWS={overview:{focus:[2,4,-2],radius:96,theta:0.30,phi:1.27},
-  cover:{focus:[2,4,-2],radius:102,theta:0.30,phi:1.27},
-  dawn:{focus:[20,5,-24],radius:62,theta:0.55,phi:1.24}};
+var VIEWS={overview:{focus:[-2,2,2],radius:68,theta:-0.58,phi:1.00},
+  cover:{focus:[-2,2,2],radius:70,theta:-0.58,phi:1.00},
+  dawn:{focus:[16,3,-20],radius:50,theta:-0.50,phi:1.02}};
 var cam={theta:0.30,phi:1.27,radius:96,tTheta:0.30,tPhi:1.27,tRadius:96,
   focus:new THREE.Vector3(2,4,-2),tFocus:new THREE.Vector3(2,4,-2),
   interacted:false,gyro:false,gYaw:0,gPitch:0,view:'gate'};
@@ -2622,7 +2693,7 @@ function goView(name,instant){
   if(VIEWS[name]){
     player.overview=true;cam.view=name;
     var v=VIEWS[name];cam.tFocus.fromArray(v.focus);
-    cam.tRadius=v.radius+(camera.aspect<0.8?18:(camera.aspect<1.2?8:0));
+    cam.tRadius=v.radius+(camera.aspect<0.8?7:(camera.aspect<1.2?3:0));
     cam.tTheta=v.theta;cam.tPhi=v.phi;
     if(instant){cam.focus.copy(cam.tFocus);cam.radius=cam.tRadius;cam.theta=cam.tTheta;cam.phi=cam.tPhi;}
     return;
@@ -2646,7 +2717,7 @@ function fitCamera(){
   lastFitW=innerWidth;lastFitH=innerHeight;
   renderer.setSize(innerWidth,innerHeight);
   camera.aspect=innerWidth/innerHeight;
-  baseFov=camera.aspect<0.8?82:(camera.aspect<1.25?72:66);
+  baseFov=camera.aspect<0.8?88:(camera.aspect<1.25?76:68);
   if(!camera.fov)camera.fov=baseFov;
   camera.updateProjectionMatrix();
 }
@@ -2706,9 +2777,7 @@ function updateFail(dt){
   if(u>=1&&!state.failRespawned){
     state.failRespawned=true;
     var ck=STOPS[state.checkpoint]?state.checkpoint:'gate';
-    player.feet.copy(STOPS[ck].feet);player.queue=[];player.current=null;player.walking=false;
-    player.yawOff=0;player.pitchOff=0;faceStop(ck);
-    player.yaw=player.baseYaw;player.pitch=player.basePitch;
+    resetCameraTo(ck);
     state.phase='wait';state.warnMsg=false;state.shake=0;
     if(state.lives<=0){showGameOver();return;}
     resumeTimer();
@@ -2721,6 +2790,9 @@ function updateFail(dt){
 }
 function showGameOver(){
   state.gameOver=true;state.phase='gameover';
+  state.scoreAtGameOver=state.score;state.passedAtGameOver=state.passed;
+  state.seedsAtGameOver=state.seeds;state.braziersAtGameOver=state.braziers;
+  hideTutorial();
   failCard.classList.remove('show');
   document.getElementById('goScore').textContent=state.score;
   document.getElementById('goFalls').textContent=state.fails;
@@ -2750,14 +2822,14 @@ function stageStep(){return [0,0,0,1,1,2,2,3,4,5][Math.min(state.stage,9)];}
 var OBS={
   /* angin: hijau tenang 1,6 detik hanya untuk dash, amber dan
      merah sesudahnya jendela mengangkat perisai ke arah hembusan */
-  wind:{period:7.4,safeEnd:1.6,warnEnd:3.0},
-  bridge:{period:11,safeEnd:6.5,warnEnd:8.0},
-  stones:{period:12,safeEnd:7.0,warnEnd:8.6},
+  wind:{period:9.2,safeEnd:3.0,warnEnd:4.6},
+  bridge:{period:12,safeEnd:7.0,warnEnd:9.0},
+  stones:{period:13,safeEnd:8.5,warnEnd:10.0},
   /* gerbang: hijau aman 6,8 detik, amber waspada 1,8 detik,
      merah bahaya 3,4 detik. Tiga push punya ruang yang jelas
      terbaca, termasuk di HP lambat, tapi diam saja tetap
      membuat gerbang membanting. */
-  gate:{period:12,safeEnd:6.8,warnEnd:8.6}};
+  gate:{period:12.4,safeEnd:6.8,warnEnd:9.4}};
 var obsOffset={wind:0,bridge:0,stones:0,gate:0};
 function obsKey(stage){
   if(stage===1||stage===2)return'wind';
@@ -2805,23 +2877,10 @@ function syncPanelHeight(){
   if(panel)document.documentElement.style.setProperty('--panelH',panel.offsetHeight+'px');
 }
 function renderChoiceRow(){
-  var opts=choiceNeeded();
-  choiceRowEl.innerHTML='';
-  choiceRowEl.classList.toggle('show',!!opts);
-  if(!opts){requestAnimationFrame(syncPanelHeight);return;}
-  var needChoice=null;
-  if((state.stage===1||state.stage===2)&&state.sub===0)needChoice=state.windFrom;
-  else if((state.stage===3||state.stage===4)&&state.sub===1)needChoice=state.plankSafe;
-  else if((state.stage===5||state.stage===6)&&state.sub===0)needChoice=state.gongSeq[state.gongStep];
-  else if(state.stage===7)needChoice=state.gateSeq[Math.min(2,state.push)];
-  opts.forEach(function(o){
-    var b=document.createElement('button');
-    b.type='button';b.className='btn'+(o[0]===needChoice?' need':'');
-    b.textContent=(o[0]===needChoice?'Next: ':'')+o[1];
-    b.setAttribute('aria-label',o[1]);
-    b.addEventListener('click',function(){ensureAudio();attemptObstacle(o[0]);});
-    choiceRowEl.appendChild(b);
-  });
+  /* satu tombol aksi saja: pilihan lama disembunyikan total,
+     tombol besar selalu melakukan langkah berikutnya yang benar.
+     Mengetuk target di dunia tetap bisa salah dan tetap dihukum. */
+  choiceRowEl.innerHTML='';choiceRowEl.classList.remove('show');
   requestAnimationFrame(syncPanelHeight);
 }
 function stageCopy(){
@@ -2841,25 +2900,25 @@ function stageCopy(){
   }
   var key=obsKey(s),ph=key?obsPhase(key):null;
   if(s===1||s===2){
-    if(state.sub===0)return['Obstacle 1, the sky wind','The gust comes from the '+state.windFrom+'. Raise the batik shield on the '+state.windFrom+' side during amber or red, or tap that shelter crystal.','Choose the shield side'];
+    if(state.sub===0)return['Obstacle 1, the sky wind','The gust comes from the '+state.windFrom+'. Raise the batik shield on the '+state.windFrom+' side during amber or red, or tap that shelter crystal.','Shield '+state.windFrom];
     if(ph.danger||ph.warn)return['The gust is howling','Your '+state.shieldDir+' shield is holding. Dashing now will blow you back. Wait for the green calm.','Wait behind the shield'];
-    return['Obstacle 1, the sky wind','Green calm, 1.6 seconds. Dash now to '+(s===1?'the next shelter crystals.':'the Sky Gate and the falling bridge.'),'Dash now, the wind is calm'];
+    return['Obstacle 1, the sky wind','Green calm, 3 full seconds. Dash now to '+(s===1?'the next shelter crystals.':'the Sky Gate and the falling bridge.'),'Dash now, the wind is calm'];
   }
   if(s===3||s===4){
     var safeSpot=s===3?'You stand on solid ground before the bridge. ':'You stand on the solid golden platform in the middle. ';
     if(state.sub===0)return['Obstacle 2, the falling bridge',safeSpot+'Click to knock the planks ahead and test them. Whole planks answer with a firm knock. Fallen planks stay silent.','Knock the planks'];
     if(ph.danger)return['The planks ahead have fallen',safeSpot+'You knocked and heard nothing. Wait for the stretch to rebuild, then choose the gold plank side.','Wait for the rebuild'];
-    return['Obstacle 2, the falling bridge',safeSpot+'Your knock found the safe side: the gold '+state.plankSafe+' plank. The red side falls. Click that plank itself, or its button.','Choose the safe plank'];
+    return['Obstacle 2, the falling bridge',safeSpot+'Your knock found the safe side: the gold '+state.plankSafe+' plank. The red side falls. Click that plank itself, or its button.',(state.plankSafe==='left'?'Left':'Right')+' plank, safe side'];
   }
   if(s===5||s===6){
     if(state.sub===1)return['The gong note is ringing','The sequence levelled the island stones with the bridge. Cross now. The note holds the stones level for a full 10 seconds.','Cross now, stones are level'];
     if(ph.danger)return['Obstacle 3, the moving stones','The stones are clashing. Striking now will shake you off. Wait until they drift near level.','Wait for level stones'];
-    return['Obstacle 3, the moving stones','Strike '+state.gongSeq.join(', ')+'. Low is the big gold disc, high is the coral boss in its center. Next note: '+state.gongSeq[state.gongStep]+' ('+(state.gongStep+1)+' of 3). A wrong note keeps your progress.','Strike '+state.gongSeq[state.gongStep]+' gong'];
+    return['Obstacle 3, the moving stones','Strike '+state.gongSeq.join(', ')+'. Low is the big gold disc, high is the coral boss in its center. Next note: '+state.gongSeq[state.gongStep]+' ('+(state.gongStep+1)+' of 3). A wrong note keeps your progress.','Strike '+state.gongSeq[state.gongStep]+' gong ('+(state.gongStep+1)+' of 3)'];
   }
   if(s===7){
-    if(ph.danger&&state.push>0)return['The gate is slamming','Push the glowing '+state.gateSeq[Math.min(2,state.push)]+' shard now, inside the grace moment.','Choose the glowing shard'];
+    if(ph.danger&&state.push>0)return['The gate is slamming','Push the glowing '+state.gateSeq[Math.min(2,state.push)]+' shard now, inside the grace moment.','Push '+state.gateSeq[Math.min(2,state.push)]+' shard ('+(state.push+1)+' of 3)'];
     if(ph.danger)return['Obstacle 4, the crystal gate','The shards are slamming shut. Pushing now will knock you back. Wait for them to slide apart.','Wait for the opening'];
-    return['Obstacle 4, the crystal gate','Push the glowing '+state.gateSeq[Math.min(2,state.push)]+' shard itself, or its button. Push '+(state.push+1)+' of 3 before the gate slams.','Choose the glowing shard'];
+    return['Obstacle 4, the crystal gate','Push the glowing '+state.gateSeq[Math.min(2,state.push)]+' shard itself, or its button. Push '+(state.push+1)+' of 3 before the gate slams.','Push '+state.gateSeq[Math.min(2,state.push)]+' shard ('+(state.push+1)+' of 3)'];
   }
   if(s===8&&state.braziers<3)return['Obstacle 5, the dawn braziers','Click the glowing brazier itself in the world. The button is only a backup. A cold brazier bursts and sends you back.','Light brazier '+(state.braziers+1)+' of 3'];
   if(s===8)return['The portal is open','All five obstacles are crossed and the portal ring is shining bright. You did it. Step into the light of dawn.','Enter the portal'];
@@ -2878,24 +2937,31 @@ function updatePrompt(){
     state.promptState=(ph.danger?'danger':(ph.warn?'warn':'safe'))+'-'+state.sub+'-'+state.push;
     if(!ph.danger)state.warnMsg=false;
   }else state.promptState='';
-  renderChoiceRow();syncFpHands();
+  renderChoiceRow();syncFpHands();updateHudStats();
 }
 function updateHudStats(){
   var hearts='';
   for(var i=0;i<3;i++)hearts+='<span class="'+(i<state.lives?'':'off')+'">♥</span>';
   document.getElementById('lives').innerHTML=hearts;
+  var lt=document.getElementById('livesText');
+  if(lt)lt.textContent=state.lives+(state.lives===1?' life':' lives');
   document.getElementById('collectLine').textContent=
     'Tap crystals '+state.seeds+' of 9 · Combo x'+Math.max(1,state.combo)+' · Score '+state.score;
   document.getElementById('progressFill').style.width=(state.passed/5*100)+'%';
 }
 var tutorialEl=document.getElementById('tutorial'),tutTimer=null,tutLeft=5;
+var dialogPaused=false;
 function hideTutorial(){
+  dialogPaused=false;
   tutorialEl.classList.remove('show');
   if(state.phase!=='fail'&&state.phase!=='gameover')resumeTimer();
   if(tutTimer){clearInterval(tutTimer);tutTimer=null;}
   setTimeout(function(){if(!tutorialEl.classList.contains('show'))tutorialEl.hidden=true;},480);}
 function showTutorial(full){
   if(params.get('demo')==='1'||params.get('autotest')==='1'||params.get('cover')==='1')return;
+  if(state.phase==='gameover'||state.phase==='fail'||state.beyond||state.cardShown){
+    showToast('Finish this moment first. How to play opens again during the crossing.',3600);return;}
+  dialogPaused=true;
   tutorialEl.classList.toggle('full',!!full);
   pauseTimer();
   tutorialEl.hidden=false;
@@ -3056,7 +3122,7 @@ function goObstacle(nextStage,stopName,passedAfter){
        dan pemain selalu melihat tanda runtuh dan munculnya dulu
        sebelum naik ke ruas itu. */
     if(nextStage===3||nextStage===4)
-      obsOffset.bridge=9.55-elapsed;
+      obsOffset.bridge=10.4-elapsed;
     /* tiba di gerbang kristal: jadwal dimulai dari bukaan aman
        yang jelas, pemain selalu melihat hijau penuh dulu sebelum
        amber dan merah, tidak pernah tiba tepat saat membanting */
@@ -3088,11 +3154,9 @@ function showFpHands(mode,ms){
 function syncFpHands(){
   if(!fpHandsEl||performance.now()<fpHandsHoldUntil)return;
   var mode='';
+  /* tangan hanya sinkron shield dan dorong: shield ditahan di
+     sini, dorong gerbang dan dash tampil sesaat lewat showFpHands */
   if(state.phase==='wait'&&(state.stage===1||state.stage===2)&&state.sub===1)mode=state.shieldDir+'-up';
-  else if(state.phase==='wait'&&(state.stage===5||state.stage===6)&&state.sub===0)mode='both-up';
-  else if(state.phase==='wait'&&(state.stage===5||state.stage===6)&&state.sub===1)mode='both-up';
-  else if(state.phase==='wait'&&state.stage===7)mode='both-up';
-  else if(state.phase==='wait'&&state.stage===8&&state.braziers<3)mode='right-up';
   fpHandsMode=mode;
   fpHandsEl.className=mode?'show '+mode:'';
 }
@@ -3116,40 +3180,40 @@ function attemptObstacle(choice){
         tone(164.8,0.7,0.12,'sawtooth');
         showToast('Wrong side. The gust hits the '+state.windFrom+' side. Raise the '+state.windFrom+' shield, minus 50 score.',4200);
         updateHudStats();return;}
-      state.sub=1;state.shieldDir=choice;actionCue('shield-'+choice);showFpHands(choice+'-up');
+      state.sub=1;state.shieldDir=choice;state.score+=50;actionCue('shield-'+choice);showFpHands(choice+'-up');
       state.shieldUntil=elapsed+(OBS.wind.period+OBS.wind.safeEnd-ph.frac)+0.25;
       tone(659.25,1.1,0.10,'triangle');tone(987.77,0.8,0.04,'sine',0.05);state.fovKick=2;
       updatePrompt();showMissionToast();return;
     }
-    if(ph.danger||ph.warn){triggerFail('wind','The gust blew you back!',
-      'You dashed before the green calm and the gust threw you back. Raise the shield in amber or red, dash only in the 1.6 second green calm.');return;}
+    if(ph.danger||(ph.warn&&ph.frac-OBS.wind.safeEnd>=0.7)){triggerFail('wind','The gust blew you back!',
+      'You dashed before the green calm and the gust threw you back. Raise the shield in amber or red, dash in the 3 second green calm.');return;}
     state.warnMsg=false;actionCue('dash');showFpHands('both-up',700);
     state.fovKick=6;tone(880,0.5,0.08,'sine');tone(1318.5,0.45,0.05,'sine',0.07);
-    if(state.stage===1){sparkle(2);goObstacle(2,'windB');}
-    else{sparkle(3);goObstacle(3,'bridge0Start',1);}
+    if(state.stage===1){state.score+=150;sparkle(2);goObstacle(2,'windB');}
+    else{state.score+=650;sparkle(3);goObstacle(3,'bridge0Start',1);}
     return;
   }
   if(state.stage===3||state.stage===4){
     if(state.sub===0){
       state.sub=1;state.plankSafe=state.stage===3?'left':'right';
-      actionCue('knock');showFpHands('both-up',650);
+      actionCue('knock');state.score+=25;
       tone(ph.danger?110:196,0.55,0.14,'triangle');tone(ph.danger?82.4:146.8,0.7,0.08,'sine',0.06);
       state.shake=Math.max(state.shake,0.35);
       updatePrompt();showMissionToast();return;
     }
     if(!choice){showToast('Choose the plank: gold '+state.plankSafe+' is safe, red falls. Tap that plank or its button.',3800);return;}
-    if(ph.danger){triggerFail('bridge','You fell!',
+    if(ph.danger&&ph.frac-OBS.bridge.warnEnd>=0.6){triggerFail('bridge','You fell!',
       'You stepped onto planks that had already fallen into the clouds. Knock first and cross only when the bridge is whole.');return;}
     if(choice!==state.plankSafe){triggerFail('bridge','The red plank fell!',
       'You stepped on the red '+choice+' plank and it dropped into the clouds. The gold '+state.plankSafe+' plank was the safe side.');return;}
     state.warnMsg=false;state.lockBridge=true;actionCue('plank-'+choice);state.fovKick=3;tone(587.33,0.6,0.08,'triangle');
-    if(state.stage===3){chime(0);goObstacle(4,'bridge0Mid');}
-    else{chime(1);goObstacle(5,'stonesStart',2);}
+    if(state.stage===3){state.score+=150;chime(0);goObstacle(4,'bridge0Mid');}
+    else{state.score+=650;chime(1);goObstacle(5,'stonesStart',2);}
     return;
   }
   if(state.stage===5||state.stage===6){
     if(state.sub===0){
-      if(ph.danger){triggerFail('stones','The stones shook you off!',
+      if(ph.danger&&ph.frac-OBS.stones.warnEnd>=0.6){triggerFail('stones','The stones shook you off!',
         'You struck the gamelan gong while the stones were clashing, and the shock threw you into the clouds. Strike only when they drift near level.');return;}
       if(!choice){showToast('Strike the sequence '+state.gongSeq.join(', ')+'. Next: '+state.gongSeq[state.gongStep]+'. Tap the gong or its button.',3800);return;}
       if(choice!==state.gongSeq[state.gongStep]){
@@ -3161,19 +3225,19 @@ function attemptObstacle(choice){
         showToast('Wrong note, progress kept ('+state.gongStep+' of 3 done). Next: '+state.gongSeq[state.gongStep]+'. Minus 25 score.',4200);
         updatePrompt();updateHudStats();return;}
       state.gongStep++;actionCue('gong-'+choice);
-      showFpHands(choice==='low'?'strike-low':'strike-high',700);
+      state.score+=50;
       tone(choice==='low'?196:392,1.8,0.15,'sine');
       tone(choice==='low'?392:783.99,1.2,0.06,'triangle',0.03);
       if(state.gongStep<3){updatePrompt();showMissionToast();return;}
       state.sub=1;state.lockStones=true;state.gongUntil=elapsed+10;
-      actionCue('stones-level');showFpHands('both-up',900);
+      actionCue('stones-level');state.score+=150;
       showToast('Sequence complete. Cross now, stones stay level for 10 seconds.',4200);
       state.fovKick=4;tone(587.33,1.4,0.05,'sine',0.06);
       updatePrompt();showMissionToast();return;
     }
     state.warnMsg=false;actionCue('stones-cross');
-    if(state.stage===5){chime(1);goObstacle(6,'stonesMid');}
-    else{chime(2);goObstacle(7,'crystalGate',3);}
+    if(state.stage===5){state.score+=150;chime(1);goObstacle(6,'stonesMid');}
+    else{state.score+=650;chime(2);goObstacle(7,'crystalGate',3);}
     return;
   }
   if(state.stage===7){
@@ -3182,7 +3246,7 @@ function attemptObstacle(choice){
        tenggang 0,85 detik. Di FPS rendah klik pemain bisa
        terlambat satu frame panjang, dan itu tidak adil kalau
        langsung dihukum. Push pertama di waktu merah tetap gagal. */
-    var gateGrace=ph.danger&&state.push>0&&(state.gateGraceT||0)<0.85;
+    var gateGrace=ph.danger&&state.push>0&&(state.gateGraceT||0)<1.2;
     if(ph.danger&&!gateGrace){triggerFail('gate','The gate slammed you back!',
       'The crystal shards slammed shut on your hands and knocked you back. Push the glowing shard while the gap is opening.');return;}
     if(!choice){showToast('Push the glowing '+state.gateSeq[Math.min(2,state.push)]+' shard. Tap it in the world or use its button.',3800);return;}
@@ -3191,7 +3255,7 @@ function attemptObstacle(choice){
       state.shake=Math.max(state.shake,0.6);tone(174.6,0.7,0.12,'sawtooth');
       showToast('Wrong shard. The glowing '+state.gateSeq[Math.min(2,state.push)]+' shard must move. Minus 50 score.',4200);
       updateHudStats();return;}
-    state.push++;state.gateGraceT=0;actionCue('gate-push-'+choice);showFpHands(choice+'-up',750);
+    state.push++;state.score+=100;state.gateGraceT=0;actionCue('gate-push-'+choice);showFpHands(choice+'-up',750);
     /* tiap push menahan gerbang tetap membuka lebih lama dari
        jeda klik manusia biasa, jadi tiga push yang tekun selalu
        menang. Diam di tengah push tetap kalah saat merah lewat
@@ -3200,7 +3264,7 @@ function attemptObstacle(choice){
     else obsOffset.gate-=demoMode?2.2:1.15;
     tone(440+state.push*110,0.8,0.11,'triangle');state.shake=Math.max(state.shake,0.3);state.fovKick=2+state.push;
     if(state.push>=3){
-      state.warnMsg=false;state.lockGate=true;portalChord();
+      state.score+=500;state.warnMsg=false;state.lockGate=true;portalChord();
       goObstacle(8,'brazier0',4);
     }else{updatePrompt();showMissionToast();}
     return;
@@ -3218,14 +3282,20 @@ function doAction(){
     goObstacle(1,'windA');
     return;
   }
-  if(state.stage>=1&&state.stage<=7){attemptObstacle();return;}
+  if(state.stage>=1&&state.stage<=7){
+    var mainChoice=null;
+    if((state.stage===1||state.stage===2)&&state.sub===0)mainChoice=state.windFrom;
+    else if((state.stage===3||state.stage===4)&&state.sub===1)mainChoice=state.plankSafe;
+    else if((state.stage===5||state.stage===6)&&state.sub===0)mainChoice=state.gongSeq[state.gongStep];
+    else if(state.stage===7)mainChoice=state.gateSeq[Math.min(2,state.push)];
+    attemptObstacle(mainChoice);return;}
   if(state.stage===8){if(state.braziers<3)lightBrazier();else enterPortal();}
 }
 /* sekali klik saja, tidak perlu ditahan */
 btnMain.addEventListener('click',function(){doAction();});
 function lightBrazier(){
   var b=braziers[state.braziers];if(!b||b.lit||state.stage!==8||state.phase!=='wait'||player.walking)return;
-  b.lit=true;state.braziers++;actionCue('brazier-'+state.braziers);showFpHands('reach',950);
+  b.lit=true;state.braziers++;state.score+=200;actionCue('brazier-'+state.braziers);
   b.flame.visible=true;b.core.visible=true;
   b.ember.material.color.setHex(0xff9a3c);b.ember.material.emissiveIntensity=1.2;
   b.halo.material.opacity=0.42;
@@ -3248,7 +3318,7 @@ function lightBrazier(){
 }
 function enterPortal(){
   if(!state.portalOn||state.entered||state.stage!==8||state.braziers<3)return;
-  actionCue('portal-enter');showFpHands('both-up',1200);
+  actionCue('portal-enter');state.score+=1000;
   state.entered=true;state.stage=9;state.entering=0.0001;state.finishedAt=elapsed;setStage();btnMain.disabled=true;
   state.fovKick=11;state.shake=Math.max(state.shake,0.55);
   /* musik meledak nanti saat aurora menyapu, bukan di sini,
@@ -3284,6 +3354,7 @@ function enterPortal(){
 var btnAchieve=document.getElementById('btnAchieve');
 function arriveBeyond(){
   state.beyond=true;state.beyondT=0;state.cardShown=false;
+  document.body.classList.add('beyond');
   beyondGroup.visible=true;
   player.overview=false;player.queue=[];player.current=null;player.walking=false;
   /* kamera di belakang atas portal menoleh balik sepanjang
@@ -3352,7 +3423,8 @@ function showAchievement(force){
   /* caption demo dan subtitle minggir, Play again bebas terlihat */
   document.body.classList.add('demo-card');
   /* aurora tetap jelas jenuh di belakang kartu, tidak pucat */
-  document.getElementById('auroraVeil').style.opacity='0.26';
+  document.getElementById('auroraVeil').style.opacity='0.40';
+  document.body.classList.add('finale-card');
   document.getElementById('flash').style.opacity='0';
   /* subtitle minggir supaya tidak menutup tombol kartu. Di demo
      narasi juga berhenti di sini, tidak bocor melewati kartu. */
@@ -3367,6 +3439,9 @@ function showAchievement(force){
   var starCount=state.fails<=1?3:(state.fails<=4?2:1);
   document.querySelectorAll('.achStars svg').forEach(function(star,i){
     star.style.opacity=i<starCount?'1':'0.22';});
+  var ast=document.getElementById('achStarsText');
+  if(ast)ast.textContent=starCount+' of 3 stars';
+  document.querySelector('.achStars').setAttribute('aria-label',starCount+' of 3 stars');
   var end=document.getElementById('endCard');
   end.classList.add('show');end.classList.remove('gone');
   document.body.dataset.autotest='selesai';
@@ -3380,6 +3455,18 @@ function resetGame(){
   fails:0,lives:3,combo:0,bestCombo:0,comboUntil:0,score:0,fovKick:0,sub:0,push:0,gateGraceT:0,shieldUntil:0,gongUntil:0,checkpoint:'gate',failKind:'',failT:0,failFrom:null,failDir:null,failDrop:0,failRespawned:false,windFrom:'left',shieldDir:'',plankSafe:'left',gongSeq:['low','high','low'],gongStep:0,gateSeq:['left','right','left'],pausedAt:0,pausedTotal:0,gameOver:false,finalePull:0};
   obsOffset={wind:0,bridge:0,stones:0,gate:0};bridgeFall=0;
   beyondGroup.visible=false;btnAchieve.hidden=true;subtitleSuppressed=false;
+  dialogPaused=false;hideTutorial();hideSubtitle();
+  document.body.classList.remove('beyond');document.body.classList.remove('finale-card');
+  document.body.classList.remove('framing');
+  if(fpHandsEl){fpHandsEl.className='';fpHandsMode='';fpHandsHoldUntil=0;}
+  plankMarkers.left.visible=false;plankMarkers.right.visible=false;
+  plankHit.left.visible=false;plankHit.right.visible=false;
+  targetMarker.visible=false;targetProxy.visible=false;
+  windLines.material.opacity=0.05;windLines.material.color.setHex(0xcdf3ff);
+  btnMain.classList.remove('signal-safe','signal-warn','signal-danger');
+  var sigEl=document.getElementById('signal');if(sigEl)sigEl.className='';
+  var toastR=document.getElementById('toast');if(toastR)toastR.classList.remove('show');
+  bridgeFall=0;updateObstacles._wasFalling=true;
   var goCard3=document.getElementById('gameOverCard');goCard3.classList.remove('show');goCard3.hidden=true;
   document.body.classList.remove('demo-card');
   document.body.classList.remove('playing');document.body.classList.remove('walking');
@@ -3397,7 +3484,9 @@ function resetGame(){
     c.halo.material.opacity=0.13;c.light.intensity=0;c.ring.material.emissiveIntensity=0.06;
     beams[i].material.opacity=0;bridges[i].target=0;});
   seeds.forEach(function(seed){seed.collected=false;seed.gem.visible=true;
-    seed.group.position.copy(seed.home);seed.halo.scale.setScalar(1.65);});
+    seed.group.position.copy(seed.home);seed.halo.scale.setScalar(1.65);
+    seed.halo.material.opacity=0.10;seed.mat.opacity=0.48;seed.mat.emissiveIntensity=0.22;
+    seed.gem.scale.set(0.78,1.65,0.78);});
   treeLanterns.forEach(function(l){l.lit=false;l.bulb.material.color.setHex(0x8b7f8f);l.bulb.material.emissiveIntensity=0.05;l.halo.material.opacity=0.04;l.bulb.scale.set(1,1.18,1);});
   lanternLight.intensity=0;
   braziers.forEach(function(b){b.lit=false;b.flame.visible=false;b.core.visible=false;
@@ -3414,27 +3503,30 @@ function resetGame(){
   document.getElementById('panel').classList.remove('faded');
   document.getElementById('topbar').classList.remove('faded');
   document.getElementById('sideTools').classList.remove('faded');
-  cam.interacted=false;player.queue=[];player.current=null;player.walking=false;
-  player.pendingActions=0;player.overview=false;camSnap=true;player.feet.copy(STOPS.gate.feet);
-  player.yawOff=0;player.pitchOff=0;faceStop('gate');
-  player.yaw=player.baseYaw;player.pitch=player.basePitch;setStage();
+  resetCameraTo('gate');updateHudStats();setStage();
 }
 document.getElementById('btnAgain').addEventListener('click',resetGame);
 document.getElementById('btnGoAgain').addEventListener('click',resetGame);
 document.getElementById('btnGoContinue').addEventListener('click',function(){
   ensureAudio();
   var goCard2=document.getElementById('gameOverCard');goCard2.classList.remove('show');goCard2.hidden=true;
-  state.gameOver=false;state.lives=3;state.phase='wait';
+  /* Continue tidak menghapus skor dan misi: skor, rintangan
+     selesai, kristal, dan tungku dipulihkan persis seperti saat
+     game over, nyawa kembali 3, kamera direset ke checkpoint */
+  if(state.scoreAtGameOver!=null)state.score=state.scoreAtGameOver;
+  if(state.passedAtGameOver!=null)state.passed=state.passedAtGameOver;
+  if(state.seedsAtGameOver!=null)state.seeds=state.seedsAtGameOver;
+  if(state.braziersAtGameOver!=null)state.braziers=state.braziersAtGameOver;
+  state.gameOver=false;state.lives=3;state.phase='wait';state.combo=0;
   state.penalty=(state.penalty||0)+10;
   state.sub=0;state.push=0;state.gongStep=0;state.shieldDir='';
+  state.lockBridge=false;state.lockStones=false;state.lockGate=false;
   var ck=STOPS[state.checkpoint]?state.checkpoint:'gate';
-  player.feet.copy(STOPS[ck].feet);player.queue=[];player.current=null;player.walking=false;
-  player.yawOff=0;player.pitchOff=0;faceStop(ck);
-  player.yaw=player.baseYaw;player.pitch=player.basePitch;
+  resetCameraTo(ck);
   var key=obsKey(state.stage);
   if(key)obsOffset[key]=(key==='wind'?OBS.wind.safeEnd:0.4)-elapsed;
-  resumeTimer();
-  showToast('Continue: 3 lives at the checkpoint, plus 10 seconds penalty.',4200);
+  resumeTimer();updateHudStats();
+  showToast('Continue: 3 lives, score '+state.score+' and '+state.passed+' of 5 obstacles kept. Plus 10 seconds penalty.',4600);
   setStage();showMissionToast();
 });
 document.getElementById('btnWatchFinale').addEventListener('click',function(){
@@ -3442,6 +3534,8 @@ document.getElementById('btnWatchFinale').addEventListener('click',function(){
   var end=document.getElementById('endCard');
   end.classList.remove('show');end.classList.add('gone');
   document.body.classList.remove('demo-card');
+  document.body.classList.remove('finale-card');
+  document.body.classList.add('beyond');
   state.cardShown=false;state.beyondT=0;state.finalePull=0;state.finaleChord=false;
   player.feet.set(46,16.5,-45);
   var yp2=yawPitchTo(eyePos(),V3(-16,0,9));
@@ -3457,8 +3551,10 @@ document.getElementById('btnWatchFinale').addEventListener('click',function(){
 });
 document.getElementById('btnView').addEventListener('click',function(){
   ensureAudio();
-  if(player.overview){player.overview=false;camSnap=true;faceStop(player.stop);}
-  else goView(state.stage>=7?'dawn':'overview');
+  if(player.overview){resetCameraTo(player.stop);}
+  else{goView(state.stage>=7?'dawn':'overview');
+    var vl=this.querySelector('.toolLbl');if(vl)vl.textContent='Back to path';
+    this.setAttribute('aria-label','Back to path. Return to the player eyes camera.');}
 });
 
 /* ---------- sentuh, geser, cubit ---------- */
@@ -3525,7 +3621,7 @@ function tapAt(x,y){
     .map(function(sd){return sd.proxy;}),false);
   if(seedHits.length){
     var seed=seeds[seedHits[0].object.userData.seedIndex];
-    if(seed&&player.feet.distanceTo(seed.group.position)<8.5){
+    if(seed&&player.feet.distanceTo(seed.group.position)<13){
       autoCollectSeed(seed);return;}
     showToast('That light crystal is too far. Tap it as you pass it for combo score.',3400);return;
   }
@@ -3682,9 +3778,9 @@ function startXRSession(mode){
   if(!supported||!navigator.xr||!navigator.xr.requestSession){
     xrFallback(mode==='immersive-ar'?'ar':'vr');return;}
   var init=mode==='immersive-ar'
-    ?{optionalFeatures:['local','dom-overlay','hand-tracking'],
+    ?{optionalFeatures:['local','dom-overlay'],
       domOverlay:{root:document.body}}
-    :{optionalFeatures:['local-floor','bounded-floor','hand-tracking']};
+    :{optionalFeatures:['local-floor','bounded-floor']};
   navigator.xr.requestSession(mode,init).then(function(session){
     xrSession=session;xrMode=mode;
     document.body.classList.add('xr-presenting');
@@ -4259,7 +4355,7 @@ function updateObstacles(dt,t){
   if(state.phase==='wait'&&state.stage===7&&state.push>0&&state.push<3){
     if(obsPhase('gate').danger){
       state.gateGraceT=(state.gateGraceT||0)+dt;
-      if(state.gateGraceT>=0.85)
+      if(state.gateGraceT>=1.2)
         triggerFail('gate','The gate slammed you back!',
           'You pushed too slowly and the crystal shards slammed shut, knocking you back. Push three times, fast, while the gap is opening.');
     }else state.gateGraceT=0;
@@ -4275,8 +4371,12 @@ function updateObstacles(dt,t){
 function frame(){
   var rawDt=clock.getDelta();
   /* batas dt longgar: di HP lambat jalan tetap secepat waktu nyata,
-     tidak jadi gerak lambat yang terasa delay */
-  var dt=Math.min(rawDt,0.2);elapsed+=dt;var t=elapsed;
+     tidak jadi gerak lambat yang terasa delay. Dialog How to play
+     dan kartu Game over membekukan jam game: jadwal rintangan,
+     jalan, dan timer semua pause, bukan cuma timernya. */
+  var dt=Math.min(rawDt,0.2);
+  if(dialogPaused||state.phase==='gameover')dt=0;
+  elapsed+=dt;var t=elapsed;
   governQuality(rawDt);
   try{if(demoTickFn)demoTickFn();}
   catch(e){demoTickFn=null;showErr(e.message||'demo step failed.');}
@@ -4336,7 +4436,7 @@ function frame(){
         seed.gem.rotation.y=t*1.8+seed.phase;
         var active=seeds[state.seeds]===seed;
         var pulse=active?1+Math.sin(t*4+seed.phase)*0.18:1;
-        seed.gem.scale.set(0.62*pulse,1.35*pulse,0.62*pulse);
+        seed.gem.scale.set(0.78*pulse,1.65*pulse,0.78*pulse);
       });
       bellPivot.rotation.z*=Math.pow(0.18,dt);
       /* api tungku fajar berkedip pelan, bara target berdenyut */
@@ -4484,9 +4584,11 @@ function frame(){
        jelas, bukan kecil-kecil, sementara jalur portal ke gerbang
        dan aurora di atasnya tetap masuk bingkai. */
     state.fovKick=Math.max(0,(state.fovKick||0)-dt*16);
-    var targetFov=state.fovKick+((state.beyond&&!player.overview)
-      ?(camera.aspect<0.8?72:(camera.aspect<1.25?66:60))
-      :(framing?Math.max(baseFov,camera.aspect<0.8?88:(camera.aspect<1.25?80:72)):baseFov));
+    var targetFov=state.fovKick+(player.overview
+      ?(camera.aspect<0.8?90:(camera.aspect<1.25?80:70))
+      :((state.beyond)
+      ?(camera.aspect<0.8?80:(camera.aspect<1.25?70:62))
+      :(framing?Math.max(baseFov,camera.aspect<0.8?93:(camera.aspect<1.25?84:74)):baseFov)));
     if(Math.abs(camera.fov-targetFov)>0.02){
       camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*4.5);
       camera.updateProjectionMatrix();
@@ -4609,7 +4711,7 @@ if(params.get('autotest')==='1'||params.get('demo')==='1'){
         [state.stage]||'Walking to the next obstacle.';
     }
     else if(state.stage===0)txt=elapsed-demoReadyAt<1.4
-      ?'Portal Langit, playable XR. Five obstacles, five different clicks.'
+      ?'Portal Langit. Five obstacles, five different clicks.'
       :'Click to begin. Shield the gust, then dash in the calm.';
     else if(state.stage===1||state.stage===2){
       if(state.sub===0){txt='Gust from the '+state.windFrom+'. Raise the '+state.windFrom+' shield.';
@@ -4708,7 +4810,6 @@ if(params.get('autotest')==='1'||params.get('demo')==='1'){
         if(demoBrazierSeen!==state.braziers){
           demoBrazierSeen=state.braziers;
           demoBrazierHoldUntil=elapsed+1.6;
-          showFpHands('reach',1200);
           return;}
         if(elapsed<demoBrazierHoldUntil)return;
       }
