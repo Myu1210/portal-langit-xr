@@ -478,8 +478,38 @@ body.cover #fpHands .fg-pinky,body.demo-cover #fpHands .fg-pinky{transform:rotat
 body.cover #fpHands .fg-index,body.demo-cover #fpHands .fg-index{transform:rotate(5deg)}
 body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotate(-8deg)}
 @media (prefers-reduced-motion:reduce){#fpHands .fg{transition:none}}
+
+/* ===== sarung tangan 24 Des: kiri kristal fajar, kanan obor cahaya.
+   Muncul sekali waktu tekan memegang, lalu turun lagi. Tidak ada
+   telapak kulit terbuka, tidak selalu kelihatan di gameplay. ===== */
+#fpHands{z-index:14;height:min(40vh,350px);bottom:calc(6vh + var(--bottom))}
+#fpHands svg{width:min(38vw,335px);height:100%;bottom:0;opacity:0;transition:transform .4s ease,opacity .32s ease}
+#fpHands .handL{left:-16px;transform:translateY(62%) rotate(7deg)}
+#fpHands .handR{right:-16px;transform:translateY(62%) rotate(-7deg)}
+#fpHands.show.left-up .handL,#fpHands.show.push-left .handL,#fpHands.show.strike-high .handL,#fpHands.show.both-up .handL{opacity:1;transform:translateY(1%) rotate(-2deg)}
+#fpHands.show.right-up .handR,#fpHands.show.push-right .handR,#fpHands.show.strike-low .handR,#fpHands.show.reach .handR,#fpHands.show.both-up .handR{opacity:1;transform:translateY(1%) rotate(2deg)}
+#fpHands.show.push-left .handL,#fpHands.show.strike-high .handL{animation:gloveThrustL .88s ease}
+#fpHands.show.push-right .handR,#fpHands.show.strike-low .handR,#fpHands.show.reach .handR{animation:gloveThrustR .88s ease}
+@keyframes gloveThrustL{0%{transform:translateY(34%) rotate(3deg) scale(.96)}42%{transform:translateY(-3%) rotate(-4deg) scale(1.05)}100%{transform:translateY(7%) rotate(-2deg) scale(1)}}
+@keyframes gloveThrustR{0%{transform:translateY(34%) rotate(-3deg) scale(.96)}42%{transform:translateY(-3%) rotate(4deg) scale(1.05)}100%{transform:translateY(7%) rotate(2deg) scale(1)}}
+#fpHands .flame{transform-box:fill-box;transform-origin:50% 96%;animation:flameFlicker .55s ease-in-out infinite alternate}
+@keyframes flameFlicker{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(1.05,1.09) skewX(2.5deg)}}
+#fpHands .crystalGlow{transform-box:fill-box;transform-origin:50% 50%;animation:crystalPulse 1.6s ease-in-out infinite alternate}
+@keyframes crystalPulse{from{opacity:.55;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
+body.cover #fpHands,body.demo-cover #fpHands{bottom:0;height:min(54vh,410px);z-index:19}
+body.cover #fpHands svg,body.demo-cover #fpHands svg{width:min(45vw,400px);opacity:1}
+body.cover #fpHands .handL,body.demo-cover #fpHands .handL{transform:translateY(2%) rotate(-2deg)}
+body.cover #fpHands .handR,body.demo-cover #fpHands .handR{transform:translateY(2%) rotate(2deg)}
+body.demo #fpHands{bottom:104px}
+@media (max-width:620px) and (orientation:portrait){
+#fpHands{height:min(38vh,330px);bottom:calc(5vh + var(--bottom))}
+#fpHands svg{width:47vw}
+body.cover #fpHands,body.demo-cover #fpHands{height:min(48vh,390px)}
+body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
+@media (prefers-reduced-motion:reduce){
+#fpHands.show.push-left .handL,#fpHands.show.strike-high .handL,#fpHands.show.push-right .handR,#fpHands.show.strike-low .handR,#fpHands.show.reach .handR,#fpHands .flame,#fpHands .crystalGlow{animation:none}}
 </style></head><body class="loading">
-<canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
+<canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Leather gloves appear once per press, left holding the dawn crystal, right holding a light torch. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
 <p>Five obstacles, five different clicks. Bring back the dawn.</p></div>
 <div id="progressBox" aria-label="Obstacle progress"><span class="lbl">Obstacles</span>
@@ -524,8 +554,84 @@ body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotat
 <audio id="narrBraziers" src="assets/narration-braziers.mp3" preload="none"></audio>
 <audio id="narrOutro" src="assets/narration-outro.mp3" preload="metadata"></audio>
 <div id="fpHands" aria-hidden="true">
-<svg class="handL" viewBox="0 30 320 332" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d29a5b"/><stop offset=".55" stop-color="#b5793f"/><stop offset="1" stop-color="#8f5a2a"/></linearGradient><linearGradient id="cuffGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#128077"/><stop offset=".55" stop-color="#0f6f6a"/><stop offset="1" stop-color="#0a4f4a"/></linearGradient></defs><g id="handArtL"><g class="fg fg-pinky"><g transform="rotate(-7 78 212)"><path d="M66 212 L66 124 Q66 104 78 104 Q90 104 90 124 L90 212 Q78 224 66 212 Z" fill="url(#skinGrad)"/><path d="M70 204 L72 130" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M70 143 Q78 148 86 143" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M70 175 Q78 180 86 175" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="78" cy="121" rx="8" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M70 128 Q78 133 86 128" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-ring"><g transform="rotate(-2.5 112 212)"><path d="M98 212 L98 84 Q98 64 112 64 Q126 64 126 84 L126 212 Q112 224 98 212 Z" fill="url(#skinGrad)"/><path d="M102 204 L104 90" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M102 117 Q112 122 122 117" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M102 162 Q112 167 122 162" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="112" cy="81" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M103 88 Q112 93 121 88" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-middle"><g transform="rotate(0.5 148 212)"><path d="M133 212 L134 66 Q133 46 148 46 Q163 46 162 66 L163 212 Q148 224 133 212 Z" fill="url(#skinGrad)"/><path d="M138 204 L139 72" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M137 106 Q148 111 159 106" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M137 156 Q148 161 159 156" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="148" cy="63" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M139 70 Q148 75 157 70" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-index"><g transform="rotate(4 184 212)"><path d="M170 212 L170 90 Q170 70 184 70 Q198 70 198 90 L198 212 Q184 224 170 212 Z" fill="url(#skinGrad)"/><path d="M174 204 L176 96" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M174 121 Q184 126 194 121" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M174 164 Q184 169 194 164" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="184" cy="87" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M175 94 Q184 99 193 94" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><path d="M92 362 L78 256 Q70 206 88 191 Q100 181 113 190 Q125 178 140 187 Q154 176 168 187 Q184 178 197 193 Q213 206 211 250 L199 362 Z" fill="url(#skinGrad)"/><ellipse cx="138" cy="238" rx="50" ry="60" fill="rgba(255,208,152,.20)"/><path d="M96 214 Q112 224 128 216 M132 208 Q148 218 164 210 M168 214 Q184 222 198 214" fill="none" stroke="rgba(96,52,22,.38)" stroke-width="2.6" stroke-linecap="round"/><path d="M104 252 Q128 236 152 246 M112 282 Q140 268 168 278" fill="none" stroke="rgba(120,70,35,.28)" stroke-width="2.4" stroke-linecap="round"/><g class="fg fg-thumb"><path d="M194 268 Q184 214 216 168 Q237 138 256 143 Q273 147 267 174 Q257 218 238 252 Q222 278 194 268 Z" fill="url(#skinGrad)"/><path d="M214 196 Q232 190 248 198 M204 232 Q224 224 242 234" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="253" cy="160" rx="10" ry="14" transform="rotate(24 253 160)" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/></g><ellipse cx="202" cy="242" rx="30" ry="44" transform="rotate(-16 202 242)" fill="rgba(255,208,152,.28)"/><path d="M76 362 L86 300 L205 300 L216 362 Z" fill="url(#cuffGrad)"/><path d="M84 313 L207 313 L209 328 L82 328 Z" fill="#d9a441"/><circle cx="112" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="146" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="180" cy="320" r="3.4" fill="#0b4f4a"/><path d="M104 334 L100 360 M146 334 L146 360 M188 334 L192 360" fill="none" stroke="rgba(4,40,38,.45)" stroke-width="3" stroke-linecap="round"/></g></svg>
-<svg class="handR" viewBox="0 30 320 332" preserveAspectRatio="xMidYMax meet"><g transform="translate(320 0) scale(-1 1)"><g class="fg fg-pinky"><g transform="rotate(-7 78 212)"><path d="M66 212 L66 124 Q66 104 78 104 Q90 104 90 124 L90 212 Q78 224 66 212 Z" fill="url(#skinGrad)"/><path d="M70 204 L72 130" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M70 143 Q78 148 86 143" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M70 175 Q78 180 86 175" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="78" cy="121" rx="8" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M70 128 Q78 133 86 128" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-ring"><g transform="rotate(-2.5 112 212)"><path d="M98 212 L98 84 Q98 64 112 64 Q126 64 126 84 L126 212 Q112 224 98 212 Z" fill="url(#skinGrad)"/><path d="M102 204 L104 90" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M102 117 Q112 122 122 117" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M102 162 Q112 167 122 162" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="112" cy="81" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M103 88 Q112 93 121 88" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-middle"><g transform="rotate(0.5 148 212)"><path d="M133 212 L134 66 Q133 46 148 46 Q163 46 162 66 L163 212 Q148 224 133 212 Z" fill="url(#skinGrad)"/><path d="M138 204 L139 72" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M137 106 Q148 111 159 106" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M137 156 Q148 161 159 156" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="148" cy="63" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M139 70 Q148 75 157 70" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-index"><g transform="rotate(4 184 212)"><path d="M170 212 L170 90 Q170 70 184 70 Q198 70 198 90 L198 212 Q184 224 170 212 Z" fill="url(#skinGrad)"/><path d="M174 204 L176 96" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M174 121 Q184 126 194 121" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M174 164 Q184 169 194 164" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="184" cy="87" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M175 94 Q184 99 193 94" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><path d="M92 362 L78 256 Q70 206 88 191 Q100 181 113 190 Q125 178 140 187 Q154 176 168 187 Q184 178 197 193 Q213 206 211 250 L199 362 Z" fill="url(#skinGrad)"/><ellipse cx="138" cy="238" rx="50" ry="60" fill="rgba(255,208,152,.20)"/><path d="M96 214 Q112 224 128 216 M132 208 Q148 218 164 210 M168 214 Q184 222 198 214" fill="none" stroke="rgba(96,52,22,.38)" stroke-width="2.6" stroke-linecap="round"/><path d="M104 252 Q128 236 152 246 M112 282 Q140 268 168 278" fill="none" stroke="rgba(120,70,35,.28)" stroke-width="2.4" stroke-linecap="round"/><g class="fg fg-thumb"><path d="M194 268 Q184 214 216 168 Q237 138 256 143 Q273 147 267 174 Q257 218 238 252 Q222 278 194 268 Z" fill="url(#skinGrad)"/><path d="M214 196 Q232 190 248 198 M204 232 Q224 224 242 234" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="253" cy="160" rx="10" ry="14" transform="rotate(24 253 160)" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/></g><ellipse cx="202" cy="242" rx="30" ry="44" transform="rotate(-16 202 242)" fill="rgba(255,208,152,.28)"/><path d="M76 362 L86 300 L205 300 L216 362 Z" fill="url(#cuffGrad)"/><path d="M84 313 L207 313 L209 328 L82 328 Z" fill="#d9a441"/><circle cx="112" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="146" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="180" cy="320" r="3.4" fill="#0b4f4a"/><path d="M104 334 L100 360 M146 334 L146 360 M188 334 L192 360" fill="none" stroke="rgba(4,40,38,.45)" stroke-width="3" stroke-linecap="round"/></g></svg>
+<svg class="handL" viewBox="0 0 320 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Left leather glove holding the dawn crystal"><defs>
+<linearGradient id="gloveGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9743f"/><stop offset=".48" stop-color="#7c4c24"/><stop offset="1" stop-color="#4c2b12"/></linearGradient>
+<linearGradient id="gloveDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f421f"/><stop offset="1" stop-color="#3c2110"/></linearGradient>
+<linearGradient id="sleeveGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#177a70"/><stop offset=".55" stop-color="#0d5752"/><stop offset="1" stop-color="#073936"/></linearGradient>
+<linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#9a6a1e"/></linearGradient>
+<radialGradient id="crystalHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b8fff0" stop-opacity=".85"/><stop offset=".45" stop-color="#7fe7d2" stop-opacity=".34"/><stop offset="1" stop-color="#7fe7d2" stop-opacity="0"/></radialGradient>
+<radialGradient id="torchHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c2" stop-opacity=".9"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".36"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
+<linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a2a"/><stop offset=".55" stop-color="#ffa63c"/><stop offset="1" stop-color="#ffe89a"/></linearGradient>
+</defs><g id="handArtL">
+<circle class="crystalGlow" cx="188" cy="122" r="112" fill="url(#crystalHalo)"/>
+<path d="M74 92 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z" fill="#ffe2a0"/><path d="M282 64 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" fill="#7fe7d2"/><circle cx="96" cy="168" r="4" fill="#ffc46b"/><circle cx="276" cy="150" r="3.4" fill="#fff3d6"/>
+<path d="M-18 360 L52 274 Q70 244 112 248 L178 262 L160 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
+<path d="M40 300 L182 282 L188 314 L34 336 Z" fill="#0d5752" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="76" cy="306" r="4" fill="#0b4f4a"/><circle cx="114" cy="301" r="4" fill="#0b4f4a"/><circle cx="150" cy="297" r="4" fill="#0b4f4a"/>
+<path d="M100 254 Q94 198 138 176 L238 176 Q274 200 264 254 Q254 296 182 298 Q112 296 100 254 Z" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="182" cy="252" rx="58" ry="34" fill="rgba(40,18,6,.28)"/>
+<g stroke="#8a5a18" stroke-width="2.6" stroke-linejoin="round">
+<polygon points="188,20 138,108 162,216 188,236" fill="#63dcc8"/>
+<polygon points="188,20 188,236 214,216 238,108" fill="#ffd98a"/>
+<polygon points="188,20 238,108 188,132 138,108" fill="#eafff8" opacity=".82"/>
+<polygon points="138,108 188,132 162,216" fill="#2fbfae" opacity=".78"/>
+<polygon points="238,108 214,216 188,132" fill="#ffab4a" opacity=".8"/>
+<polygon points="162,216 188,132 214,216 188,236" fill="#fff3d6" opacity=".9"/>
+</g>
+<path d="M166 52 L150 104 M210 52 L226 104" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3">
+<rect x="106" y="206" width="40" height="72" rx="20" transform="rotate(-14 126 242)"/>
+<rect x="145" y="196" width="41" height="82" rx="20" transform="rotate(-6 165 237)"/>
+<rect x="185" y="193" width="41" height="85" rx="20" transform="rotate(3 205 235)"/>
+<rect x="222" y="202" width="39" height="76" rx="19" transform="rotate(13 241 240)"/>
+<rect x="242" y="164" width="36" height="84" rx="18" transform="rotate(38 260 206)"/>
+</g>
+<g fill="rgba(42,20,7,.38)"><ellipse cx="121" cy="222" rx="11" ry="8" transform="rotate(-13 121 222)"/><ellipse cx="161" cy="212" rx="11" ry="8"/><ellipse cx="202" cy="208" rx="11" ry="8"/><ellipse cx="241" cy="216" rx="10" ry="8" transform="rotate(12 241 216)"/><ellipse cx="269" cy="176" rx="10" ry="8" transform="rotate(29 269 176)"/></g>
+<g fill="none" stroke="rgba(255,226,170,.82)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round">
+<path d="M116 206 Q126 214 138 208"/><path d="M154 194 Q165 202 177 196"/><path d="M193 190 Q204 198 216 192"/><path d="M230 200 Q240 208 252 202"/><path d="M258 158 Q270 164 280 156"/>
+<path d="M112 238 Q122 246 134 240"/><path d="M150 228 Q161 236 173 230"/><path d="M189 224 Q200 232 212 226"/>
+</g>
+<path d="M118 258 Q150 244 182 254 M196 254 Q226 244 250 258" fill="none" stroke="rgba(42,20,7,.45)" stroke-width="3" stroke-linecap="round"/>
+<path d="M104 282 L258 282 L262 308 L100 308 Z" fill="url(#gloveDark)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="166" y="284" width="34" height="22" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="5"/>
+<path d="M112 294 L154 294 M212 294 L250 294" stroke="rgba(255,226,170,.75)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+</g></svg>
+<svg class="handR" viewBox="0 0 320 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Right leather glove holding a light torch"><g id="gloveTorch">
+<circle class="crystalGlow" cx="142" cy="92" r="112" fill="url(#torchHalo)"/>
+<path d="M48 70 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 Z" fill="#ffe2a0"/><circle cx="226" cy="62" r="4" fill="#ffc46b"/><circle cx="66" cy="156" r="3.4" fill="#fff3d6"/>
+<path d="M338 360 L270 274 Q252 244 212 248 L146 262 L164 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
+<path d="M282 300 L140 282 L134 314 L288 336 Z" fill="#0d5752" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="246" cy="306" r="4" fill="#0b4f4a"/><circle cx="208" cy="301" r="4" fill="#0b4f4a"/><circle cx="172" cy="297" r="4" fill="#0b4f4a"/>
+<path d="M216 330 L142 126" stroke="#5a3418" stroke-width="31" stroke-linecap="round"/>
+<path d="M207 318 L138 132" stroke="#96602e" stroke-width="9" stroke-linecap="round"/>
+<path d="M222 306 L196 292 M208 268 L182 254 M194 230 L168 216" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(0 12)"><g class="flame">
+<path d="M142 4 Q180 54 170 96 Q164 128 142 130 Q118 128 112 94 Q104 50 142 4 Z" fill="url(#flameGrad)" stroke="#c65316" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M142 42 Q164 72 158 100 Q154 120 142 121 Q128 119 125 98 Q122 70 142 42 Z" fill="#ffd166"/>
+<path d="M142 76 Q154 94 150 110 Q147 121 142 121 Q135 120 134 108 Q133 92 142 76 Z" fill="#fff7ea"/>
+</g></g>
+<polygon points="102,164 182,164 166,116 118,116" fill="url(#goldGrad)" stroke="#6e4a12" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="142" cy="116" rx="43" ry="13" fill="#8a5a18" stroke="#5e3c0d" stroke-width="2.6"/>
+<ellipse cx="142" cy="114" rx="31" ry="8" fill="#3a1c02"/>
+<path d="M118 140 L166 140" stroke="rgba(255,243,214,.8)" stroke-width="4" stroke-linecap="round"/>
+<path d="M178 212 L148 138" stroke="#3c2110" stroke-width="34" stroke-linecap="round"/><path d="M178 212 L148 138" stroke="#a9743f" stroke-width="26" stroke-linecap="round"/><path d="M168 202 L146 146" stroke="#e0aa68" stroke-width="8" stroke-linecap="round"/><path d="M186 196 L160 182" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="190" cy="222" rx="74" ry="64" transform="rotate(-13 190 242)" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3"/>
+<g fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3">
+<rect x="128" y="160" width="108" height="31" rx="15" transform="rotate(-10 182 175)"/>
+<rect x="124" y="192" width="114" height="32" rx="16" transform="rotate(-9 181 208)"/>
+<rect x="128" y="225" width="108" height="31" rx="15" transform="rotate(-8 182 240)"/>
+<rect x="140" y="256" width="92" height="29" rx="14" transform="rotate(-7 186 270)"/>
+<rect x="104" y="172" width="36" height="92" rx="18" transform="rotate(25 122 218)"/>
+</g>
+<g fill="rgba(42,20,7,.38)"><ellipse cx="158" cy="192" rx="12" ry="8" transform="rotate(-10 158 192)"/><ellipse cx="154" cy="225" rx="12" ry="8"/><ellipse cx="158" cy="257" rx="12" ry="8"/><ellipse cx="166" cy="287" rx="11" ry="7"/><ellipse cx="116" cy="222" rx="10" ry="8" transform="rotate(25 116 222)"/></g>
+<g fill="none" stroke="rgba(255,226,170,.82)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round">
+<path d="M188 180 L184 210 M188 212 L184 244 M188 245 L184 276"/>
+<path d="M140 190 Q182 180 224 188 M136 222 Q181 212 228 220 M140 255 Q182 246 224 253"/>
+<path d="M112 206 Q124 212 134 204"/>
+</g>
+<path d="M62 282 L218 282 L222 308 L58 308 Z" fill="url(#gloveDark)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round" transform="translate(44 0)"/>
+<rect x="166" y="284" width="34" height="22" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="5" transform="translate(44 0)"/>
+</g></svg>
 </div>
 <div id="auroraVeil" aria-hidden="true"></div><div id="fade"></div><div id="flash" aria-hidden="true"></div>
 <div class="overlay" id="loader"><div class="batikBand" aria-hidden="true"></div><h2>PORTAL LANGIT</h2><p class="sky">Sky Portal · click only · phone first</p>
@@ -570,11 +676,11 @@ body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotat
 <div class="endBtns"><button class="btn primary" id="btnGoAgain" type="button" style="flex:none;min-height:50px;padding:11px 24px;font-size:15px">Play again</button>
 <button class="btn" id="btnGoContinue" type="button" style="min-height:50px;padding:11px 20px;font-size:15px">Continue, 3 lives</button></div></div>
 <div id="demoCover" aria-hidden="true"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">CLICK TO PLAY</span>
-<svg id="handsSil" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet"><use href="#handArtL" transform="translate(30 0)"/><use href="#handArtL" transform="translate(770 0) scale(-1 1)"/></svg></div>
+<svg id="handsSil" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet"><use href="#handArtL" transform="translate(30 0)"/><use href="#gloveTorch" transform="translate(470 0)"/></svg></div>
 <div id="gazeReticle" aria-hidden="true"></div>
 <div id="demoCaption" role="status"></div>
 <div id="coverTitle"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">CLICK TO PLAY</span>
-<svg id="coverChar" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#handArtL" transform="translate(30 0)"/><use href="#handArtL" transform="translate(770 0) scale(-1 1)"/></svg></div>
+<svg id="coverChar" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#handArtL" transform="translate(30 0)"/><use href="#gloveTorch" transform="translate(470 0)"/></svg></div>
 <div id="tutorial" role="dialog" aria-label="How to play Portal Langit" hidden>
 <div class="batikBand" aria-hidden="true" style="margin-bottom:12px"></div>
 <h2>How to play, in 5 seconds</h2>
@@ -598,7 +704,7 @@ body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotat
 <li>Drag to look around. On a phone, Phone motion lets you look by moving the phone.</li>
 <li>One big action button does the next move. You can also tap the glowing target itself. Tapping empty sky does nothing.</li>
 <li>Green signal means safe, amber means hurry, red means danger, each with a different sound. The timer starts when you click begin.</li>
-<li>Enter VR and Enter AR use real WebXR sessions when supported, with controller trigger, gaze dwell, and Exit VR. Without a headset the buttons say no headset or no AR honestly and the fallback is drag or phone motion, with one tap recenter. Human hands near your eyes show every action. In VR they sit on your controllers and move with your trigger. They are not camera hand tracking.</li>
+<li>Enter VR and Enter AR use real WebXR sessions when supported, with controller trigger, gaze dwell, and Exit VR. Without a headset the buttons say no headset or no AR honestly and the fallback is drag or phone motion, with one tap recenter. Leather gloves appear once each time you press: the left glove holds the dawn crystal that opens the gate, the right glove holds a light torch for the braziers. They lower again after the press, so they never block the path. In VR the same gloves sit on your controllers and grip the crystal and torch when you pull the trigger. They are not camera hand tracking.</li>
 <li>Wind: the gust direction is announced. Push the shield up on that side during the amber and red window, then dash in the green calm. Every green window is at least 3 full seconds, with a countdown warning before danger.</li>
 <li>Bridge: knock the planks, then choose the safe plank side that glows gold. The red side falls.</li>
 <li>Stones: strike the gamelan gong sequence shown, low disc and high boss. Once the first correct note lands the stones hold level until the sequence is done, a wrong note keeps your progress, and Cross now stays open for 10 seconds.</li>
@@ -3187,7 +3293,7 @@ function lightCrystal(i){
   addScore('crystal',250*state.combo);
   c.mat.color.setHex(c.def.color);c.mat.emissiveIntensity=0.85;
   c.halo.material.opacity=0.48;c.light.intensity=24;c.ring.material.emissiveIntensity=0.75;
-  beams[i].material.opacity=0.18;bridges[i].target=1;chime(i);
+  beams[i].material.opacity=0.18;bridges[i].target=1;chime(i);showFpHands('push-left',900);
   if(i===2){
     state.portalOn=true;portalMat.emissiveIntensity=0.95;ringInner.material.emissiveIntensity=1.5;
     runeMat.emissiveIntensity=1.5;portalLight.intensity=75;portalChord();
@@ -3203,7 +3309,7 @@ function autoCollectSeed(seed){
   seed.collected=true;state.seeds++;
   state.combo=elapsed<state.comboUntil?state.combo+1:1;
   state.comboUntil=elapsed+8;state.bestCombo=Math.max(state.bestCombo,state.combo);
-  addScore('crystal',100*state.combo);state.fovKick=Math.max(state.fovKick,2.5);
+  addScore('crystal',100*state.combo);state.fovKick=Math.max(state.fovKick,2.5);showFpHands('push-left',900);
   tone(740+state.combo*90,0.8,0.10,'triangle');
   seed.gem.visible=false;seed.halo.material.opacity=0.55;seed.halo.scale.setScalar(3.6);
   sparkle(state.seeds);
@@ -3299,9 +3405,9 @@ function showFpHands(mode,ms){
 function syncFpHands(){
   if(!fpHandsEl||performance.now()<fpHandsHoldUntil)return;
   var mode='';
-  /* tangan hanya sinkron shield dan dorong: shield ditahan di
-     sini, dorong gerbang dan dash tampil sesaat lewat showFpHands */
-  if(state.phase==='wait'&&(state.stage===1||state.stage===2)&&state.sub===1)mode=state.shieldDir+'-up';
+  /* sarung tangan hanya muncul sekali waktu tekan memegang:
+     kiri kristal fajar, kanan obor cahaya, lalu turun lagi.
+     Shield di dunia tetap terlihat, tangan tidak ditahan. */
   fpHandsMode=mode;
   fpHandsEl.className=mode?'show '+mode:'';
 }
@@ -3325,14 +3431,14 @@ function attemptObstacle(choice){
         tone(164.8,0.7,0.12,'sawtooth');
         showToast('Wrong side. The gust hits the '+state.windFrom+' side. Raise the '+state.windFrom+' shield, minus 50 score.',4200);
         updateHudStats();return;}
-      state.sub=1;state.shieldDir=choice;addScore('shield',50,'shield'+state.stage);actionCue('shield-'+choice);showFpHands('push-'+choice,720);
+      state.sub=1;state.shieldDir=choice;addScore('shield',50,'shield'+state.stage);actionCue('shield-'+choice);showFpHands('push-'+choice,980);
       state.shieldUntil=elapsed+(OBS.wind.period+OBS.wind.safeEnd-ph.frac)+0.25;
       tone(659.25,1.1,0.10,'triangle');tone(987.77,0.8,0.04,'sine',0.05);state.fovKick=2;
       updatePrompt();showMissionToast();return;
     }
     if(ph.danger||(ph.warn&&ph.frac-OBS.wind.safeEnd>=0.7)){triggerFail('wind','The gust blew you back!',
       'You dashed before the green calm and the gust threw you back. Raise the shield in amber or red, dash in the 3.4 second green calm.');return;}
-    state.warnMsg=false;actionCue('dash');showFpHands('both-up',700);
+    state.warnMsg=false;actionCue('dash');showFpHands('both-up',950);
     state.fovKick=6;tone(880,0.5,0.08,'sine');tone(1318.5,0.45,0.05,'sine',0.07);
     if(state.stage===1){addScore('mission',150,'dash1');sparkle(2);goObstacle(2,'windB');}
     else{addScore('mission',650,'dash2');sparkle(3);goObstacle(3,'bridge0Start',1);}
@@ -3341,7 +3447,7 @@ function attemptObstacle(choice){
   if(state.stage===3||state.stage===4){
     if(state.sub===0){
       state.sub=1;state.plankSafe=state.stage===3?'left':'right';
-      actionCue('knock');addScore('plank',25,'knock'+state.stage);showFpHands('strike-low',650);
+      actionCue('knock');addScore('plank',25,'knock'+state.stage);showFpHands('strike-low',900);
       tone(ph.danger?110:196,0.55,0.14,'triangle');tone(ph.danger?82.4:146.8,0.7,0.08,'sine',0.06);
       state.shake=Math.max(state.shake,0.35);
       updatePrompt();showMissionToast();return;
@@ -3351,7 +3457,7 @@ function attemptObstacle(choice){
       'You stepped onto planks that had already fallen into the clouds. Knock first and cross only when the bridge is whole.');return;}
     if(choice!==state.plankSafe){triggerFail('bridge','The red plank fell!',
       'You stepped on the red '+choice+' plank and it dropped into the clouds. The gold '+state.plankSafe+' plank was the safe side.');return;}
-    state.warnMsg=false;state.lockBridge=true;actionCue('plank-'+choice);showFpHands(choice+'-up',750);state.fovKick=3;tone(587.33,0.6,0.08,'triangle');
+    state.warnMsg=false;state.lockBridge=true;actionCue('plank-'+choice);showFpHands(choice+'-up',950);state.fovKick=3;tone(587.33,0.6,0.08,'triangle');
     if(state.stage===3){addScore('mission',150,'plankCross3');chime(0);goObstacle(4,'bridge0Mid');}
     else{addScore('mission',650,'plankCross4');chime(1);goObstacle(5,'stonesStart',2);}
     return;
@@ -3364,13 +3470,13 @@ function attemptObstacle(choice){
       if(choice!==state.gongSeq[state.gongStep]){
         /* nada salah tidak menghapus urutan: progres tetap, pemain
            cukup menekan nada berikutnya yang ditandai Next */
-        state.combo=0;addScore('penalty',-25);showFpHands(choice==='low'?'strike-low':'strike-high',650);
+        state.combo=0;addScore('penalty',-25);showFpHands(choice==='low'?'strike-low':'strike-high',900);
         state.shake=Math.max(state.shake,0.45);tone(155.6,0.8,0.12,'sawtooth');
         actionCue('gong-wrong');
         showToast('Wrong note, progress kept ('+state.gongStep+' of 3 done). Next: '+state.gongSeq[state.gongStep]+'. Minus 25 score.',4200);
         updatePrompt();updateHudStats();return;}
       addScore('gong',50,'gong'+state.stage+'-'+state.gongStep);
-      state.gongStep++;actionCue('gong-'+choice);showFpHands(choice==='low'?'strike-low':'strike-high',650);
+      state.gongStep++;actionCue('gong-'+choice);showFpHands(choice==='low'?'strike-low':'strike-high',900);
       tone(choice==='low'?196:392,1.8,0.15,'sine');
       tone(choice==='low'?392:783.99,1.2,0.06,'triangle',0.03);
       if(state.gongStep<3){updatePrompt();showMissionToast();return;}
@@ -3400,7 +3506,7 @@ function attemptObstacle(choice){
       state.shake=Math.max(state.shake,0.6);tone(174.6,0.7,0.12,'sawtooth');
       showToast('Wrong shard. The glowing '+state.gateSeq[Math.min(2,state.push)]+' shard must move. Minus 50 score.',4200);
       updateHudStats();return;}
-    addScore('shard',100,'push'+state.push);state.push++;state.gateGraceT=0;actionCue('gate-push-'+choice);showFpHands('push-'+choice,720);
+    addScore('shard',100,'push'+state.push);state.push++;state.gateGraceT=0;actionCue('gate-push-'+choice);showFpHands('push-'+choice,980);
     /* tiap push menahan gerbang tetap membuka lebih lama dari
        jeda klik manusia biasa, jadi tiga push yang tekun selalu
        menang. Diam di tengah push tetap kalah saat merah lewat
@@ -3422,7 +3528,7 @@ function doAction(){
   if(state.entered)return;
   if(state.stage===0){
     if(!state.startedAt)state.startedAt=elapsed;
-    hideTutorial();showFpHands('both-up',650);tone(523.25,0.9,0.10,'triangle');tone(783.99,0.9,0.07,'sine',0.1);
+    hideTutorial();showFpHands('both-up',950);tone(523.25,0.9,0.10,'triangle');tone(783.99,0.9,0.07,'sine',0.1);
     playNarration('intro');
     goObstacle(1,'windA');
     return;
@@ -3440,7 +3546,7 @@ function doAction(){
 btnMain.addEventListener('click',function(){doAction();});
 function lightBrazier(){
   var b=braziers[state.braziers];if(!b||b.lit||state.stage!==8||state.phase!=='wait'||player.walking)return;
-  b.lit=true;state.braziers++;addScore('brazier',200,'brazier'+state.braziers);actionCue('brazier-'+state.braziers);showFpHands('reach',900);
+  b.lit=true;state.braziers++;addScore('brazier',200,'brazier'+state.braziers);actionCue('brazier-'+state.braziers);showFpHands('reach',1050);
   b.flame.visible=true;b.core.visible=true;
   b.ember.material.color.setHex(0xff9a3c);b.ember.material.emissiveIntensity=1.2;
   b.halo.material.opacity=0.42;
@@ -3463,7 +3569,7 @@ function lightBrazier(){
 }
 function enterPortal(){
   if(!state.portalOn||state.entered||state.stage!==8||state.braziers<3)return;
-  actionCue('portal-enter');addScore('portal',1000,'portal');showFpHands('both-up',900);
+  actionCue('portal-enter');addScore('portal',1000,'portal');showFpHands('both-up',1050);
   state.entered=true;state.stage=9;state.entering=0.0001;state.finishedAt=elapsed;setStage();btnMain.disabled=true;
   state.fovKick=11;state.shake=Math.max(state.shake,0.55);
   /* musik meledak nanti saat aurora menyapu, bukan di sini,
@@ -4106,37 +4212,37 @@ function updateInWorld(){
   if(show)iwDraw();
   if(iwFlash.visible&&iwFlash.material.opacity>0.01)
     iwFlash.material.opacity*=0.965;else iwFlash.visible=false;
-  /* tangan 3D sinkron aksi yang sama dengan tangan layar:
-     shield dan dorong shard telapak terbuka maju, gong telunjuk
-     poke jari lain menekuk, tungku pinch telunjuk jempol */
+  /* sarung tangan 3D sinkron aksi layar: kiri menggenggam kristal
+   fajar, kanan menggenggam obor cahaya. Hanya tampil sekali
+   waktu tekan atau trigger, lalu hilang lagi. */
   xrHands.forEach(function(h,i){
     var m=fpHandsMode||'';
     var active=m==='both-up'||(i===0&&(m==='left-up'||m==='push-left'||m==='strike-high'))
       ||(i===1&&(m==='right-up'||m==='push-right'||m==='strike-low'||m==='reach'));
-    var poke=(i===0&&m==='strike-high')||(i===1&&m==='strike-low');
-    var pinch=i===1&&m==='reach';
     h.userData.squeeze*=0.90;
     var sq=h.userData.squeeze;
-    var targets=poke?[0,1,1,1]:(pinch?[0.45,0.55,0.65,0.75]:[0.08,0.08,0.1,0.12]);
-    if(sq>0.03)targets=targets.map(function(t){return Math.max(t,sq);});
+    var grip=active||sq>0.25?1:0.82;
+    var targets=[grip,grip,grip,grip];
     h.userData.curl=h.userData.curl.map(function(c,j){return c+(targets[j]-c)*0.30;});
-    var tTarget=pinch?0.75:(poke?0.55:Math.max(0.1,sq*0.8));
-    h.userData.thumbCurl+=(tTarget-h.userData.thumbCurl)*0.30;
-    h.userData.pinch=pinch?Math.min(1,h.userData.pinch+0.2):Math.max(0,h.userData.pinch-0.2);
+    h.userData.thumbCurl+=(0.78-h.userData.thumbCurl)*0.30;
+    h.userData.pinch+=(0.35-h.userData.pinch)*0.30;
     applyHandPose(h);
+    h.visible=!!(active||sq>0.18||performance.now()<(h.userData.showUntil||0));
+    if(h.userData.flame)h.userData.flame.scale.set(1,1+Math.sin(elapsed*13+i)*0.10,1);
+    if(h.userData.crystal)h.userData.crystal.rotation.y+=0.012;
     h.position.z+=(((active)?-0.17:-0.03)-h.position.z)*0.25;
     h.rotation.x+=(((active)?-0.42:-0.12)-h.rotation.x)*0.25;});
 }
-/* tangan manusia 3D di pengendali: lima jari terpisah, tiap jari
-   tiga ruas berengsel yang bisa menekuk, kuku di tiap ujung jari,
-   telapak dengan bantalan jempol, kulit cokelat, manset teal
-   berlis emas. thumbSide +1 tangan kiri (jempol sisi dalam +x),
-   -1 tangan kanan. Bukan gizmo controller, bukan hand tracking. */
+/* sarung tangan kulit 3D di pengendali: lima jari terpisah tiga
+   ruas menekuk menggenggam, tanpa kuku dan tanpa kulit terbuka,
+   manset teal berlis emas. Kiri memegang kristal fajar, kanan
+   memegang obor cahaya. thumbSide +1 kiri, -1 kanan. Bukan
+   gizmo controller, bukan hand tracking. */
 function makeHumanHand(thumbSide){
   var g=new THREE.Group();
-  var skin=new THREE.MeshStandardMaterial({color:0xb5793f,roughness:0.62});
-  var skinDark=new THREE.MeshStandardMaterial({color:0x96602e,roughness:0.7});
-  var nailMat=new THREE.MeshStandardMaterial({color:0xeecda6,roughness:0.35});
+  var skin=new THREE.MeshStandardMaterial({color:0x7c4c24,roughness:0.78});
+  var skinDark=new THREE.MeshStandardMaterial({color:0x4c2b12,roughness:0.85});
+  var nailMat=new THREE.MeshStandardMaterial({color:0x5e3a1c,roughness:0.8});
   var sleeve=new THREE.MeshStandardMaterial({color:0x0f6f6a,roughness:0.82});
   var gold=new THREE.MeshStandardMaterial({color:0xd9a441,roughness:0.45,metalness:0.35});
   var palm=new THREE.Mesh(new THREE.SphereGeometry(0.054,22,16),skin);
@@ -4163,7 +4269,7 @@ function makeHumanHand(thumbSide){
       knuckle.position.z=0;parent.add(knuckle);
       if(i===segs-1){
         var nail=new THREE.Mesh(new THREE.SphereGeometry(r*0.82,12,8),nailMat);
-        nail.scale.set(0.88,0.34,1.3);nail.position.set(0,r*0.80,-segLen*0.60);
+        nail.scale.set(0.92,0.30,1.15);nail.position.set(0,r*0.72,-segLen*0.60);
         parent.add(nail);
       }else{
         var next=new THREE.Group();next.position.z=-segLen;parent.add(next);
@@ -4196,7 +4302,8 @@ function makeHumanHand(thumbSide){
   g.add(thumb.root);
   g.position.set(0,-0.02,-0.03);g.rotation.x=-0.12;g.scale.setScalar(1.5);
   g.userData={fingers:fingers,thumb:thumb,thumbSide:thumbSide,
-    curl:[0.08,0.08,0.1,0.12],thumbCurl:0.1,pinch:0,squeeze:0};
+    curl:[0.82,0.82,0.82,0.82],thumbCurl:0.78,pinch:0.35,squeeze:0,showUntil:0};
+  g.visible=false;
   applyHandPose(g);
   return g;
 }
@@ -4216,6 +4323,39 @@ function applyHandPose(h){
   u.fingers[0].root.rotation.y=u.thumbSide*(-0.07-0.30*u.pinch);
 }
 var xrHands=[makeHumanHand(1),makeHumanHand(-1)];
+/* benda yang dipegang sarung tangan: kristal fajar di kiri untuk
+   membuka gerbang, obor cahaya di kanan untuk tungku fajar */
+(function(){
+  var goldM=new THREE.MeshStandardMaterial({color:0xd9a441,roughness:0.4,metalness:0.45});
+  var woodM=new THREE.MeshStandardMaterial({color:0x5a3418,roughness:0.85});
+  var crystal=new THREE.Mesh(new THREE.OctahedronGeometry(0.052,0),
+    new THREE.MeshStandardMaterial({color:0x7fe7d2,emissive:0x2fbfae,emissiveIntensity:1.15,roughness:0.2,transparent:true,opacity:0.94}));
+  crystal.scale.set(0.72,1.65,0.72);crystal.position.set(0,0.045,-0.105);
+  var crystalCore=new THREE.Mesh(new THREE.OctahedronGeometry(0.026,0),
+    new THREE.MeshBasicMaterial({color:0xfff3d6}));
+  crystalCore.scale.set(0.7,1.6,0.7);crystal.add(crystalCore);
+  var cHalo=new THREE.Mesh(new THREE.SphereGeometry(0.085,16,12),
+    new THREE.MeshBasicMaterial({color:0x7fe7d2,transparent:true,opacity:0.16,depthWrite:false}));
+  cHalo.position.copy(crystal.position);xrHands[0].add(cHalo);xrHands[0].add(crystal);
+  xrHands[0].userData.crystal=crystal;
+  var torch=new THREE.Group();
+  var handle=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.019,0.24,14),woodM);
+  handle.rotation.x=Math.PI/2.35;handle.position.set(0,0.01,-0.07);torch.add(handle);
+  var cup=new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.024,0.055,16),goldM);
+  cup.rotation.x=Math.PI/2.35;cup.position.set(0,0.055,-0.165);torch.add(cup);
+  var flame=new THREE.Group();
+  var flameOuter=new THREE.Mesh(new THREE.ConeGeometry(0.034,0.115,16),
+    new THREE.MeshBasicMaterial({color:0xff8a3c,transparent:true,opacity:0.92}));
+  flameOuter.position.y=0.045;flame.add(flameOuter);
+  var flameCore=new THREE.Mesh(new THREE.ConeGeometry(0.018,0.075,14),
+    new THREE.MeshBasicMaterial({color:0xfff3d6}));
+  flameCore.position.y=0.035;flame.add(flameCore);
+  flame.position.set(0,0.075,-0.185);flame.rotation.x=-0.35;torch.add(flame);
+  var tHalo=new THREE.Mesh(new THREE.SphereGeometry(0.085,16,12),
+    new THREE.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:0.15,depthWrite:false}));
+  tHalo.position.copy(flame.position);torch.add(tHalo);
+  xrHands[1].add(torch);xrHands[1].userData.flame=flame;
+})();
 function resetPose(){
   player.yawOff=0;player.pitchOff=0;cam.gyroYaw=0;cam.gyroPitch=0;
   if(STOPS[player.stop])resetCameraTo(player.stop);
@@ -4234,7 +4374,7 @@ function resetPose(){
     showToast('Controller connected. Aim the ray and pull the trigger to click. Squeeze exits XR.',5200);});
   ctrl.addEventListener('disconnected',function(){line.visible=false;});
   ctrl.addEventListener('selectstart',function(){
-    xrHands[ci].userData.squeeze=1;
+    xrHands[ci].userData.squeeze=1;xrHands[ci].userData.showUntil=performance.now()+1050;xrHands[ci].visible=true;
     ensureAudio();
     if(state.entered||state.beyond)return;
     var m=new THREE.Matrix4().identity().extractRotation(ctrl.matrixWorld);
@@ -4247,7 +4387,7 @@ function resetPose(){
     else doAction();
   });
   ctrl.addEventListener('squeezestart',function(){
-    xrHands[ci].userData.squeeze=1;
+    xrHands[ci].userData.squeeze=1;xrHands[ci].userData.showUntil=performance.now()+1050;xrHands[ci].visible=true;
     var now=performance.now();
     if(now-xrLastSqueeze<650){if(xrSession)xrSession.end();return;}
     xrLastSqueeze=now;resetPose();});
