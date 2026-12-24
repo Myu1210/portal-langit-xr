@@ -482,7 +482,7 @@ body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotat
 /* ===== sarung tangan 24 Des arah dibetulkan: punggung tangan ke kamera, jempol di depan melintasi benda ujung sisi dalam, ujung jari mengintip sisi dalam. Kiri kristal fajar, kanan obor cahaya.
    Muncul sekali waktu tekan memegang, lalu turun lagi. Tidak ada
    telapak kulit terbuka, tidak selalu kelihatan di gameplay. ===== */
-#fpHands{z-index:14;height:min(46vh,400px);bottom:calc(4vh + var(--bottom))}
+#fpHands{z-index:14;height:min(46vh,400px);bottom:calc(var(--panelH,170px) - 34px + var(--bottom))}
 #fpHands svg{width:min(42vw,375px);height:100%;bottom:0;opacity:0;transition:transform .4s ease,opacity .32s ease}
 #fpHands .handL{left:2px;transform:translateY(62%) rotate(7deg)}
 #fpHands .handR{right:2px;transform:translateY(62%) rotate(-7deg)}
