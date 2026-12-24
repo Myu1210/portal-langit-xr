@@ -318,9 +318,9 @@ border-radius:24px;padding:22px 22px 18px;box-shadow:0 24px 70px rgba(10,2,20,.6
 /* tangan siluet kecil sudut pandang pemain: hanya penanda aksi klik
    di layar HP, bukan hand tracking. Muncul saat shield, gong,
    gerbang, dan tungku, lalu turun lagi. */
-#fpHands{position:fixed;z-index:14;left:0;right:0;bottom:calc(var(--panelH,150px) - 34px + var(--bottom));height:min(19vh,168px);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
-#fpHands.show{opacity:.9;visibility:visible}
-#fpHands svg{position:absolute;bottom:0;width:min(34vw,250px);height:100%;overflow:visible}
+#fpHands{position:fixed;z-index:14;left:0;right:0;bottom:calc(var(--panelH,150px) - 58px + var(--bottom));height:min(30vh,270px);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+#fpHands.show{opacity:.97;visibility:visible}
+#fpHands svg{position:absolute;bottom:0;width:min(44vw,340px);height:100%;overflow:visible}
 #fpHands .handL{left:-8px;transform:translateY(46%) rotate(7deg);transition:transform .38s ease}
 #fpHands .handR{right:-8px;transform:translateY(46%) rotate(-7deg);transition:transform .38s ease}
 #fpHands.left-up .handL{transform:translateY(4%) rotate(-4deg)}
@@ -341,12 +341,12 @@ body.demo #fpHands{bottom:118px}
 #auroraVeil{z-index:3;opacity:0;background:linear-gradient(112deg,transparent 0%,rgba(0,230,120,.55) 16%,rgba(0,220,200,.50) 36%,rgba(150,70,255,.58) 58%,rgba(255,80,180,.42) 78%,transparent 98%);filter:blur(13px) saturate(1.6) contrast(1.08)}
 #auroraVeil.on{opacity:.58}
 #fade,#flash{z-index:3}
-#fpHands{z-index:4;height:min(13vh,118px);opacity:0;bottom:calc(var(--panelH,150px) - 8px + var(--bottom))}
-#fpHands.show{opacity:.58}
-#fpHands svg{width:min(23vw,168px)}
+#fpHands{z-index:14;height:min(27vh,240px);opacity:0;bottom:calc(var(--panelH,150px) - 52px + var(--bottom))}
+#fpHands.show{opacity:.97}
+#fpHands svg{width:min(40vw,300px)}
 #handsSil{width:min(440px,56vw);height:min(14vh,118px);opacity:.62}
 #coverChar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(440px,56vw);height:min(14vh,118px);opacity:.62;pointer-events:none}
-#handsSil path,#coverChar path,#fpHands path{stroke:rgba(255,196,107,.8);stroke-width:5;stroke-linejoin:round}
+#handsSil path,#coverChar path,#fpHands path{stroke:rgba(90,48,20,.55);stroke-width:3;stroke-linejoin:round}
 #demoCover,#coverTitle{z-index:4}
 #demoCover{padding-top:5vh;background:linear-gradient(180deg,rgba(16,8,32,.38),rgba(16,8,32,0) 42%)}
 #coverTitle{top:5%}
@@ -401,9 +401,9 @@ body.loading .hud,body.loading #subtitle,body.loading #toast,body.loading #fpHan
 #signal.danger{animation:signalPulse .45s ease-in-out infinite alternate}
 @keyframes signalPulse{from{box-shadow:0 0 0 0 rgba(255,176,32,0)}to{box-shadow:0 0 0 4px rgba(255,176,32,.35)}}
 @media (prefers-reduced-motion:reduce){#signal.warn,#signal.danger{animation:none}}
-#fpHands{height:min(14vh,120px);bottom:calc(var(--panelH,150px) - 2px + var(--bottom))}
-#fpHands.show{opacity:.62}
-#fpHands svg{width:min(28vw,230px);height:170%;bottom:-22px}
+#fpHands{height:min(28vh,250px);bottom:calc(var(--panelH,150px) - 54px + var(--bottom))}
+#fpHands.show{opacity:.97}
+#fpHands svg{width:min(42vw,320px);height:170%;bottom:-22px}
 #fpHands.push-left .handL{animation:handPush .7s ease}
 #fpHands.push-right .handR{animation:handPush .7s ease}
 #fpHands.push-left .handR{transform:translateY(18%) rotate(-4deg)}
@@ -413,7 +413,7 @@ body.loading .hud,body.loading #subtitle,body.loading #toast,body.loading #fpHan
 /* sampul memakai elemen tangan gameplay yang persis sama:
    kecil, transparan, berlengan, di sudut bawah layar */
 #coverChar,#handsSil{display:none!important}
-body.cover #fpHands,body.demo-cover #fpHands{display:block!important;opacity:.62;visibility:visible;bottom:0;z-index:19}
+body.cover #fpHands,body.demo-cover #fpHands{display:block!important;opacity:.97;visibility:visible;bottom:0;z-index:19}
 body.cover #fpHands .handL,body.demo-cover #fpHands .handL{transform:translateY(0) rotate(-3deg)}
 body.cover #fpHands .handR,body.demo-cover #fpHands .handR{transform:translateY(0) rotate(3deg)}
 .scoreBreak{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:0 0 11px;
@@ -467,7 +467,7 @@ body.framing #sideTools{right:auto}
 <button class="btn" id="btnHow" type="button" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor"/></svg><span class="toolLbl">How to play</span></button>
 <button class="btn" id="btnView" type="button" aria-label="View world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="toolLbl">View world</span></button>
 <button class="btn" id="btnGyro" type="button" aria-pressed="false" aria-label="Phone motion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M3 9a9 9 0 0 1 4-5M21 15a9 9 0 0 1-4 5"/></svg><span class="toolLbl">Phone motion</span><span class="gyroState" id="gyroState">tap to look</span></button>
-<button class="btn" id="btnRecenter" type="button" hidden aria-label="Recenter phone motion view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg><span class="toolLbl">Recenter</span></button>
+<button class="btn" id="btnRecenter" type="button" aria-label="Recenter phone motion view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg><span class="toolLbl">Recenter</span></button>
 <button class="btn lit" id="btnSound" type="button" aria-pressed="true" aria-label="Music and sound effects are on. Tap to turn sound off. Story narration is separate."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l6 5V4L8 9H4z" fill="currentColor" stroke="none"/><path d="M17 9a4.5 4.5 0 0 1 0 6"/></svg><span class="toolLbl" id="btnSoundTxt">Sound on</span></button>
 <button class="btn lit" id="btnStory" type="button" aria-pressed="true" aria-label="English story narration is on. Tap to turn it off or hear it again."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5"/><path d="M8.5 7.5h7M8.5 11h5"/></svg><span class="toolLbl" id="btnStoryTxt">Story on</span></button>
 <button class="btn" id="btnSpeed" type="button" aria-label="Walking speed medium. Tap to switch between slow, medium, and fast."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h14a3 3 0 1 1-3 3"/><path d="M4 16h6"/></svg><span class="toolLbl" id="btnSpeedTxt">Walk medium</span></button>
@@ -495,8 +495,8 @@ body.framing #sideTools{right:auto}
 <audio id="narrBraziers" src="assets/narration-braziers.mp3" preload="none"></audio>
 <audio id="narrOutro" src="assets/narration-outro.mp3" preload="metadata"></audio>
 <div id="fpHands" aria-hidden="true">
-<svg class="handL" viewBox="0 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M58 268 L182 268 L196 300 L34 300 Z" fill="rgba(122,44,32,.62)"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.52)"/></svg>
-<svg class="handR" viewBox="500 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M618 268 L742 268 L766 300 L604 300 Z" fill="rgba(122,44,32,.62)"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.52)"/></svg>
+<svg class="handL" viewBox="0 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M58 268 L182 268 L196 300 L34 300 Z" fill="#0f6f6a"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="#b5793f"/><path d="M150 118 L146 176 M182 112 L178 172 M214 128 L200 178" fill="none" stroke="rgba(90,48,20,.65)" stroke-width="5" stroke-linecap="round"/><ellipse cx="150" cy="76" rx="9" ry="13" fill="#e8c39a"/><ellipse cx="214" cy="108" rx="8" ry="11" fill="#e8c39a"/></svg>
+<svg class="handR" viewBox="500 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M618 268 L742 268 L766 300 L604 300 Z" fill="#0f6f6a"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="#b5793f"/><path d="M650 118 L654 176 M618 112 L622 172 M586 128 L600 178" fill="none" stroke="rgba(90,48,20,.65)" stroke-width="5" stroke-linecap="round"/><ellipse cx="650" cy="76" rx="9" ry="13" fill="#e8c39a"/><ellipse cx="586" cy="108" rx="8" ry="11" fill="#e8c39a"/></svg>
 </div>
 <div id="auroraVeil" aria-hidden="true"></div><div id="fade"></div><div id="flash" aria-hidden="true"></div>
 <div class="overlay" id="loader"><div class="batikBand" aria-hidden="true"></div><h2>PORTAL LANGIT</h2><p class="sky">Sky Portal · click only · phone first</p>
@@ -575,7 +575,7 @@ body.framing #sideTools{right:auto}
 <li>Drag to look around. On a phone, Phone motion lets you look by moving the phone.</li>
 <li>One big action button does the next move. You can also tap the glowing target itself. Tapping empty sky does nothing.</li>
 <li>Green signal means safe, amber means hurry, red means danger, each with a different sound. The timer starts when you click begin.</li>
-<li>Enter VR and Enter AR use real WebXR sessions when supported, with controller trigger, gaze dwell, and Exit VR. Without a headset the buttons say no headset or no AR honestly and the fallback is drag or phone motion, with one tap recenter. The small silhouette hands on a phone screen only show your click action. They are not hand tracking.</li>
+<li>Enter VR and Enter AR use real WebXR sessions when supported, with controller trigger, gaze dwell, and Exit VR. Without a headset the buttons say no headset or no AR honestly and the fallback is drag or phone motion, with one tap recenter. Human hands near your eyes show every action. In VR they sit on your controllers and move with your trigger. They are not camera hand tracking.</li>
 <li>Wind: the gust direction is announced. Push the shield up on that side during the amber and red window, then dash in the green calm. Every green window is at least 3 full seconds, with a countdown warning before danger.</li>
 <li>Bridge: knock the planks, then choose the safe plank side that glows gold. The red side falls.</li>
 <li>Stones: strike the gamelan gong sequence shown, low disc and high boss. Once the first correct note lands the stones hold level until the sequence is done, a wrong note keeps your progress, and Cross now stays open for 10 seconds.</li>
@@ -1940,7 +1940,7 @@ function updateSignalUI(){
         :(sig==='warn'?'WARNING, amber. Gust from the '+state.windFrom+'. Raise the '+state.windFrom+' shield now.'
         :'DANGER, red. Gust from the '+state.windFrom+'! Shield '+state.windFrom+' now. Do not dash.');
     else if(key==='wind'&&state.sub===1)
-      txt=sig==='safe'?'SAFE, green calm, 3 second window. Dash now.'
+      txt=sig==='safe'?'SAFE, green calm, 3.4 second window. Dash now.'
         :'Shield holding against the '+state.windFrom+' gust. Do not dash yet.';
     else if(key==='bridge'&&state.sub===1)
       txt=sig==='danger'?'DANGER, red. Planks fallen. Wait for the rebuild.'
@@ -1999,6 +1999,10 @@ function updateTargetMarker(t){
 }
 var toastEl=null,toastTimer=null;
 function showToast(msg,ms){
+  if(typeof xrSay==='function'){
+    if(/Wrong side|Wrong shard|Wrong note|red .* plank|not glowing/.test(msg))xrSay('WRONG WAY','bad');
+    else if(/Too early|Do not|Wait|already fallen|clashing|slamming/.test(msg))xrSay('WRONG TIMING','warn');
+    else if(/Choose|Strike the sequence|Push the glowing|Aim/.test(msg))xrSay('AIM AT TARGET','warn');}
   if(!toastEl)toastEl=document.getElementById('toast');
   toastEl.textContent=msg;toastEl.classList.add('show');
   clearTimeout(toastTimer);
@@ -2839,6 +2843,8 @@ function addScore(part,amount,onceKey){
   state.score=Math.max(0,state.score+amount);
   if(!state.scoreParts)state.scoreParts={shield:0,plank:0,gong:0,shard:0,brazier:0,crystal:0,mission:0,portal:0,penalty:0};
   state.scoreParts[part]=(state.scoreParts[part]||0)+(state.score-before);
+  if(amount>0&&typeof xrSay==='function'&&renderer.xr.isPresenting)
+    xrSay('ACCEPTED +'+(state.score-before),'ok');
   return state.score-before;
 }
 function scoreBreakdownHTML(){
@@ -2875,7 +2881,7 @@ function triggerFail(kind,title,msg){
   document.getElementById('failText').textContent=msg;
   document.getElementById('failCkpt').textContent=
     'Back to checkpoint: '+(CHECKPOINT_LABEL[state.checkpoint]||'Checkpoint')+'  ·  Lives left: '+state.lives+'  ·  Falls: '+state.fails+'  ·  Penalty +5 sec';
-  pauseTimer();actionCue('fail-'+kind);
+  pauseTimer();actionCue('fail-'+kind);if(typeof xrSay==='function')xrSay('FELL: '+title,'bad');
   if(typeof clearPhaseSubtitle==='function')clearPhaseSubtitle();
   failCard.classList.add('show');
   tone(98,1.5,0.16,'sine');tone(146.8,1.1,0.10,'triangle',0.08);tone(73.4,1.8,0.12,'sine',0.05);
@@ -2936,7 +2942,7 @@ function stageStep(){return [0,0,0,1,1,2,2,3,4,5][Math.min(state.stage,9)];}
 var OBS={
   /* angin: hijau tenang 1,6 detik hanya untuk dash, amber dan
      merah sesudahnya jendela mengangkat perisai ke arah hembusan */
-  wind:demoMode?{period:6.6,safeEnd:3.0,warnEnd:3.9}:{period:9.2,safeEnd:3.0,warnEnd:4.6},
+  wind:demoMode?{period:7.2,safeEnd:3.4,warnEnd:4.3}:{period:10.0,safeEnd:3.4,warnEnd:5.0},
   bridge:{period:12,safeEnd:7.0,warnEnd:9.0},
   stones:{period:13,safeEnd:8.5,warnEnd:10.0},
   /* gerbang: hijau aman 6,8 detik, amber waspada 1,8 detik,
@@ -3302,7 +3308,7 @@ function attemptObstacle(choice){
       updatePrompt();showMissionToast();return;
     }
     if(ph.danger||(ph.warn&&ph.frac-OBS.wind.safeEnd>=0.7)){triggerFail('wind','The gust blew you back!',
-      'You dashed before the green calm and the gust threw you back. Raise the shield in amber or red, dash in the 3 second green calm.');return;}
+      'You dashed before the green calm and the gust threw you back. Raise the shield in amber or red, dash in the 3.4 second green calm.');return;}
     state.warnMsg=false;actionCue('dash');showFpHands('both-up',700);
     state.fovKick=6;tone(880,0.5,0.08,'sine');tone(1318.5,0.45,0.05,'sine',0.07);
     if(state.stage===1){addScore('mission',150,'dash1');sparkle(2);goObstacle(2,'windB');}
@@ -3471,6 +3477,7 @@ function enterPortal(){
 /* finale: cahaya putih portal memenuhi layar, lalu aurora penuh
    sekitar 3 detik sebelum pulau menyala dan kartu muncul */
 function finaleFlash(){
+  if(typeof iwFlash!=='undefined'){iwFlash.visible=true;iwFlash.material.opacity=1;}
   var fl=document.getElementById('flash');
   fl.style.transition='opacity .1s ease-out';fl.style.opacity='1';
   setTimeout(function(){fl.style.transition='opacity 2.05s ease';fl.style.opacity='0';},950);
@@ -3785,7 +3792,7 @@ function gyroOff(msg){
   cam.gyro=false;removeEventListener('deviceorientation',onOrient);
   setGyroState('tap to look');
   btnGyro.classList.remove('lit');btnGyro.setAttribute('aria-pressed','false');
-  btnRecenter.hidden=true;
+  btnRecenter.hidden=false;
   player.yawOff=0;player.pitchOff=0;cam.gyroBase=null;cam.gyroYaw=0;cam.gyroPitch=0;
   if(gyroTimeout){clearTimeout(gyroTimeout);gyroTimeout=null;}
   if(msg)showToast(msg,5200);
@@ -3810,6 +3817,7 @@ function onOrient(e){
   if(Math.abs(tp-cam.gyroPitch)>0.012)cam.gyroPitch=tp;
 }
 btnRecenter.addEventListener('click',function(){
+  if(typeof resetPose==='function'&&!cam.gyro){resetPose();return;}
   ensureAudio();
   cam.gyroBase=null;cam.gyroYaw=0;cam.gyroPitch=0;
   player.yawOff=0;player.pitchOff=0;
@@ -3938,6 +3946,10 @@ function startXRSession(mode){
         :'The XR session started but could not present on this headset. Back on the flat screen.',6400);
       try{session.end();}catch(e){}
     });
+    xrRulesShown=true;
+    var _k=obsKey(state.stage);
+    if(_k&&state.phase==='wait')obsOffset[_k]=0.2-elapsed;
+    xrSay(state.stage===0?'READ FIRST, TRIGGER TO BEGIN':'SAFE WINDOW RESET','ok');
     updateXRUI();
     showToast(xrEmulated
       ?(mode==='immersive-ar'
@@ -3990,27 +4002,132 @@ function xrActivate(obj){
     if(seed&&!seed.collected){autoCollectSeed(seed);return true;}
     return false;
   }
-  if(u.windSide&&state.sub===0){attemptObstacle(u.windSide);return true;}
-  if(u.plankSide&&state.sub===1){attemptObstacle(u.plankSide);return true;}
-  if(u.gongTone&&state.sub===0){attemptObstacle(u.gongTone);return true;}
-  if(u.gateSide&&state.stage===7){attemptObstacle(u.gateSide);return true;}
+  if(u.windSide&&state.sub===0){xrTriggerVerified++;attemptObstacle(u.windSide);return true;}
+  if(u.plankSide&&state.sub===1){xrTriggerVerified++;attemptObstacle(u.plankSide);return true;}
+  if(u.gongTone&&state.sub===0){xrTriggerVerified++;attemptObstacle(u.gongTone);return true;}
+  if(u.gateSide&&state.stage===7){xrTriggerVerified++;attemptObstacle(u.gateSide);return true;}
   if(u.brazier!=null&&state.stage===8){
-    if(u.brazier===state.braziers)lightBrazier();
+    if(u.brazier===state.braziers){xrTriggerVerified++;xrSay('TRIGGER ACCEPTED','ok');lightBrazier();}
     else if(state.phase==='wait')triggerFail('brazier','The cold brazier burst!',
       'You touched a brazier that was not glowing yet and its flame burst out. Light only the glowing brazier, in order.');
     return true;
   }
-  if(u.targetProxy){doAction();return true;}
+  if(u.targetProxy){
+    if(state.stage===0||(state.stage===8&&state.braziers>=3)){xrTriggerVerified++;xrSay('TRIGGER ACCEPTED','ok');doAction();return true;}
+    xrSay('AIM AT THE TARGET ITSELF','warn');
+    showToast('Aim at the glowing target itself, not the ring. Trigger must hit the real target.',3600);
+    return true;}
   return false;
+}
+
+/* ---------- fondasi XR in-world 24 Des ----------
+   Panel besar di dunia VR: sinyal, prompt, skor, nyawa, bintang,
+   dialog kalah menang. Canvas DOM tidak terlihat di headset,
+   jadi semua info penting digambar ke panel ini. */
+var xrFeedback={text:'',kind:'',until:0},xrRulesShown=false,xrTriggerVerified=0,xrLastSqueeze=0;
+var iwCanvas=document.createElement('canvas');iwCanvas.width=1024;iwCanvas.height=512;
+var iwCtx=iwCanvas.getContext('2d');
+var iwTex=new THREE.CanvasTexture(iwCanvas);
+var iwPanel=new THREE.Mesh(new THREE.PlaneGeometry(1.55,0.78),
+  new THREE.MeshBasicMaterial({map:iwTex,transparent:true,depthTest:false}));
+iwPanel.position.set(0,-0.58,-2.5);iwPanel.renderOrder=98;iwPanel.visible=false;
+camera.add(iwPanel);
+var iwFlash=new THREE.Mesh(new THREE.PlaneGeometry(8,8),
+  new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthTest:false}));
+iwFlash.position.set(0,0,-0.6);iwFlash.renderOrder=100;iwFlash.visible=false;camera.add(iwFlash);
+var iwLastKey='';
+function iwStars(){return state.fails===0?3:(state.fails<=2?2:1);}
+function iwDraw(){
+  var sig=signalState();
+  var title,body,col=sig==='safe'?'#35e065':(sig==='warn'?'#ffb020':'#ff3b30');
+  if(state.phase==='gameover'){title='GAME OVER';col='#ff3b30';
+    body='Score '+state.score+'  Falls '+state.fails+'\nPull trigger on Play again, or squeeze twice to exit.';}
+  else if(state.phase==='fail'){title='YOU FELL';col='#ff3b30';
+    body=(document.getElementById('failText').textContent||'')+'\nLives left '+state.lives+' of 3. Back to checkpoint.';}
+  else if(state.beyond||state.entered){title='YOU WIN  '+'★'.repeat(iwStars());col='#ffd76b';
+    body='Guardian of the Sky Portal\nScore '+state.score+'  Falls '+state.fails+'  Time '+fmtTime(journeySeconds());}
+  else if(state.stage===0){title='PORTAL LANGIT XR';col='#7fe7d2';
+    body='Read first. Nothing moves until you pull the trigger.\nGreen SAFE, amber WARNING, red DANGER.\nAim at the glowing target itself, then pull trigger to begin.';}
+  else{title=sig==='safe'?'SAFE':(sig==='warn'?'WARNING':'DANGER');
+    body=(signalTextEl?signalTextEl.textContent:'')+'\nAim at the glowing target itself. Pull trigger.';}
+  var fb=(elapsed<xrFeedback.until)?xrFeedback.text:'';
+  var key=title+'|'+body+'|'+state.score+'|'+state.lives+'|'+state.passed+'|'+fb+'|'+sig;
+  if(key===iwLastKey)return;iwLastKey=key;
+  var x=iwCtx;x.clearRect(0,0,1024,512);
+  x.fillStyle='rgba(8,18,34,0.88)';x.strokeStyle=col;x.lineWidth=10;
+  x.beginPath();x.roundRect(8,8,1008,496,36);x.fill();x.stroke();
+  x.fillStyle=col;x.font='900 92px system-ui,sans-serif';x.textAlign='center';
+  x.fillText(title,512,118);
+  x.fillStyle='#ffffff';x.font='700 40px system-ui,sans-serif';
+  var allRows=[];
+  body.split('\n').forEach(function(line){
+    var words=line.split(' '),rows=[''];
+    words.forEach(function(w){var r=rows[rows.length-1];
+      if((r+' '+w).length>44)rows.push(w);else rows[rows.length-1]=r?r+' '+w:w;});
+    allRows=allRows.concat(rows);});
+  allRows.slice(0,4).forEach(function(r,i){x.fillText(r,512,192+i*50);});
+  if(fb){x.fillStyle=xrFeedback.kind==='ok'?'#35e065':(xrFeedback.kind==='warn'?'#ffb020':'#ff6b5e');
+    x.font='900 46px system-ui,sans-serif';x.fillText(fb,512,428);}
+  x.fillStyle='#ffe2ae';x.font='800 38px system-ui,sans-serif';
+  x.fillText('Score '+state.score+'   Lives '+'♥'.repeat(Math.max(0,state.lives))+'   Obstacles '+state.passed+' of 5   '+'★'.repeat(iwStars()),512,482);
+  iwTex.needsUpdate=true;
+}
+function xrSay(text,kind){
+  xrFeedback={text:text,kind:kind||'ok',until:elapsed+2.6};iwLastKey='';
+  var tgt=currentTarget();
+  if(tgt&&typeof sparkle==='function'&&kind==='ok')sparkle(1);
+}
+function updateInWorld(){
+  var show=renderer.xr.isPresenting||params.get('inworld')==='1'||document.body.classList.contains('demo-cover');
+  iwPanel.visible=!!show;
+  if(show)iwDraw();
+  if(iwFlash.visible&&iwFlash.material.opacity>0.01)
+    iwFlash.material.opacity*=0.965;else iwFlash.visible=false;
+  /* tangan 3D sinkron aksi: dorong ke depan saat showFpHands */
+  xrHands.forEach(function(h,i){
+    var up=fpHandsMode&&(fpHandsMode.indexOf(i===0?'left':'right')>=0||fpHandsMode==='both-up'||fpHandsMode==='reach');
+    h.position.z+=(((up)?-0.16:-0.02)-h.position.z)*0.25;
+    h.rotation.x+=(((up)?-0.5:-0.15)-h.rotation.x)*0.25;});
+}
+/* tangan manusia 3D di pengendali: telapak, empat jari, jempol,
+   kulit cokelat, manset lengan teal. Bukan gizmo controller. */
+function makeHumanHand(side){
+  var g=new THREE.Group();
+  var skin=new THREE.MeshStandardMaterial({color:0xb5793f,roughness:0.65});
+  var skinDark=new THREE.MeshStandardMaterial({color:0x96602e,roughness:0.7});
+  var sleeve=new THREE.MeshStandardMaterial({color:0x0f6f6a,roughness:0.8});
+  var palm=new THREE.Mesh(new THREE.SphereGeometry(0.052,20,16),skin);
+  palm.scale.set(0.92,0.42,1.25);g.add(palm);
+  var cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.055,0.09,16),sleeve);
+  cuff.rotation.x=Math.PI/2.4;cuff.position.set(0,-0.015,0.105);g.add(cuff);
+  var wrist=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.038,0.07,14),skinDark);
+  wrist.rotation.x=Math.PI/2.4;wrist.position.set(0,-0.005,0.075);g.add(wrist);
+  [-0.036,-0.012,0.012,0.036].forEach(function(fx,i){
+    var len=[0.062,0.074,0.07,0.052][i];
+    var f=new THREE.Mesh(new THREE.CapsuleGeometry(0.0105,len,4,10),skin);
+    f.rotation.x=Math.PI/2-0.35;f.position.set(fx,0.008,-0.075-len*0.32);g.add(f);
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.0105,10,8),skinDark);
+    tip.position.set(fx,0.008+Math.sin(0.35)*len*0.55,-0.075-len*0.82);g.add(tip);});
+  var thumb=new THREE.Mesh(new THREE.CapsuleGeometry(0.012,0.045,4,10),skin);
+  thumb.rotation.set(Math.PI/2-0.5,0,side*0.85);
+  thumb.position.set(side*0.055,0,-0.035);g.add(thumb);
+  g.position.set(0,-0.02,-0.02);g.rotation.x=-0.15;g.scale.setScalar(1.65);
+  return g;
+}
+var xrHands=[makeHumanHand(-1),makeHumanHand(1)];
+function resetPose(){
+  player.yawOff=0;player.pitchOff=0;cam.gyroYaw=0;cam.gyroPitch=0;
+  if(STOPS[player.stop])resetCameraTo(player.stop);
+  xrSay('POSE RESET','ok');showToast('Pose reset. You face the path again.',2600);
 }
 /* pengendali VR dan AR: sinar penunjuk, pelatuk klik, squeeze keluar */
 [0,1].forEach(function(ci){
   var ctrl=renderer.xr.getController(ci);
   var rayGeo=new THREE.BufferGeometry().setFromPoints(
-    [new THREE.Vector3(0,0,0),new THREE.Vector3(0,0,-8)]);
+    [new THREE.Vector3(0,0,-0.14),new THREE.Vector3(0,0,-8)]);
   var line=new THREE.Line(rayGeo,new THREE.LineBasicMaterial(
     {color:0x7fe7d2,transparent:true,opacity:0.8}));
-  line.visible=false;ctrl.add(line);xrRig.add(ctrl);
+  line.visible=false;ctrl.add(line);ctrl.add(xrHands[ci]);xrRig.add(ctrl);
   ctrl.addEventListener('connected',function(){
     line.visible=true;
     showToast('Controller connected. Aim the ray and pull the trigger to click. Squeeze exits XR.',5200);});
@@ -4028,7 +4145,9 @@ function xrActivate(obj){
     else doAction();
   });
   ctrl.addEventListener('squeezestart',function(){
-    if(xrSession)xrSession.end();});
+    var now=performance.now();
+    if(now-xrLastSqueeze<650){if(xrSession)xrSession.end();return;}
+    xrLastSqueeze=now;resetPose();});
 });
 /* gaze dwell: cincin di tengah pandangan headset, tahan tatapan
    sekitar 1,1 detik pada target untuk klik tanpa pengendali */
@@ -4054,7 +4173,8 @@ function updateGazeDwell(dt){
     gazeDwell+=dt;
     if(gazeDwell>=1.1){
       gazeDwell=0;gazeCooldown=1.6;gazeLastObj=null;
-      xrActivate(obj);
+      if(state.stage===0){xrSay('PULL TRIGGER TO BEGIN','warn');}
+      else xrActivate(obj);
     }
   }
   var k=1-Math.min(1,gazeDwell/1.1)*0.45;
@@ -4759,6 +4879,7 @@ function frame(){
     }
     updateNearFade();updatePlankMarkers();
     if(typeof updateGazeDwell==='function')updateGazeDwell(dt);
+    if(typeof updateInWorld==='function')updateInWorld();
     renderer.render(scene,camera);
   }catch(e){showErr(e.message||'rendering failed.');}
 }
@@ -4816,7 +4937,13 @@ window.__portal={state:function(){return{elapsed:Math.round(elapsed*10)/10,stage
   target:(function(){var tg=currentTarget();return tg?{label:tg.label,pos:tg.pos.toArray()}:null;})(),
   errors:window.__errors};},
   action:doAction,attempt:attemptObstacle,light:lightCrystal,enter:enterPortal,reset:resetGame,view:goView,walk:walkToStop,
-  hands:function(){return{mode:fpHandsMode,shown:fpHandsEl.classList.contains('show')};},
+  hands:function(){return{mode:fpHandsMode,shown:fpHandsEl.classList.contains('show'),
+    xrHands:xrHands.map(function(h){return h.children.length;}),skin:'human'};},
+  inWorld:function(){return{panel:iwPanel.visible,feedback:xrFeedback.text,
+    triggerVerified:xrTriggerVerified,rulesShown:xrRulesShown,
+    safeWindows:{wind:OBS.wind.safeEnd,bridge:OBS.bridge.safeEnd,
+      stones:OBS.stones.safeEnd,gate:OBS.gate.safeEnd}};},
+  xrActivate:xrActivate,resetPose:resetPose,
   audio:function(){return{ctx:AC?AC.state:'none',soundOn:soundOn,storyOn:narrationEnabled,
     lastCue:lastAudioCue,cues:audioCueLog.slice()};},
   setSpeed:setSpeedIndex,
