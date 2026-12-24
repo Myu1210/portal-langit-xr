@@ -449,6 +449,35 @@ font-size:14px;font-weight:850;color:#fff7ea}
 body.demo #panel,body.demo.playing #panel{max-height:25dvh}
 body.framing #sideTools{right:auto}
 @media (min-width:621px){body.framing #sideTools{right:5px;left:auto}}
+
+/* tangan manusia lima jari: tiap jari grup sendiri supaya pose
+   poke, pinch, dorong, dan shield terbaca dekat kamera */
+#fpHands svg{width:min(44vw,340px)}
+#fpHands path{stroke-width:2.2}
+#fpHands path[fill="none"]{stroke:rgba(96,52,22,.42);stroke-width:2.4}
+#fpHands .fg{transform-box:fill-box;transform-origin:50% 97%;transition:transform .3s ease}
+#fpHands .fg-thumb{transform-origin:16% 94%}
+#fpHands.push-left .handL .fg-pinky,#fpHands.left-up .handL .fg-pinky,#fpHands.both-up .fg-pinky{transform:rotate(-7deg)}
+#fpHands.push-left .handL .fg-index,#fpHands.left-up .handL .fg-index,#fpHands.both-up .fg-index{transform:rotate(6deg)}
+#fpHands.push-right .handR .fg-pinky,#fpHands.right-up .handR .fg-pinky{transform:rotate(-7deg)}
+#fpHands.push-right .handR .fg-index,#fpHands.right-up .handR .fg-index{transform:rotate(6deg)}
+#fpHands.push-left .handL .fg-thumb,#fpHands.push-right .handR .fg-thumb,#fpHands.both-up .fg-thumb{transform:rotate(-9deg)}
+/* poke gong dan ketuk papan: telunjuk lurus menunjuk, tiga jari lain menekuk */
+#fpHands.strike-low .handR .fg-index,#fpHands.strike-high .handL .fg-index{transform:translateY(-7px) scaleY(1.07)}
+#fpHands.strike-low .handR .fg-middle,#fpHands.strike-high .handL .fg-middle{transform:scaleY(.5) rotate(-3deg)}
+#fpHands.strike-low .handR .fg-ring,#fpHands.strike-high .handL .fg-ring{transform:scaleY(.46) rotate(-5deg)}
+#fpHands.strike-low .handR .fg-pinky,#fpHands.strike-high .handL .fg-pinky{transform:scaleY(.42) rotate(-8deg)}
+#fpHands.strike-low .handR .fg-thumb,#fpHands.strike-high .handL .fg-thumb{transform:rotate(13deg) scaleY(.82)}
+/* pinch tungku: telunjuk dan jempol bertemu, jari lain menekuk ringan */
+#fpHands.reach .handR .fg-index{transform:rotate(17deg) scaleY(.94)}
+#fpHands.reach .handR .fg-thumb{transform:rotate(-19deg)}
+#fpHands.reach .handR .fg-middle{transform:scaleY(.68) rotate(-3deg)}
+#fpHands.reach .handR .fg-ring{transform:scaleY(.62) rotate(-5deg)}
+#fpHands.reach .handR .fg-pinky{transform:scaleY(.56) rotate(-8deg)}
+body.cover #fpHands .fg-pinky,body.demo-cover #fpHands .fg-pinky{transform:rotate(-6deg)}
+body.cover #fpHands .fg-index,body.demo-cover #fpHands .fg-index{transform:rotate(5deg)}
+body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotate(-8deg)}
+@media (prefers-reduced-motion:reduce){#fpHands .fg{transition:none}}
 </style></head><body class="loading">
 <canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
@@ -487,16 +516,16 @@ body.framing #sideTools{right:auto}
 <p id="attrib">Meshy workflow: Portal Langit and Sky Pavilion modelled in Meshy by Wahyuni, exported as GLB, then lit and animated in this Three.js world. Gapura, batik and joglo built in code. CC BY 4.0.</p></div>
 <div id="subtitle" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<audio id="narrIntro" src="assets/narration-intro.mp3" preload="metadata"></audio>
-<audio id="narrWind" src="assets/narration-wind.mp3" preload="none"></audio>
-<audio id="narrBridge" src="assets/narration-bridge.mp3" preload="none"></audio>
-<audio id="narrStones" src="assets/narration-stones.mp3" preload="none"></audio>
-<audio id="narrGate" src="assets/narration-gate.mp3" preload="none"></audio>
-<audio id="narrBraziers" src="assets/narration-braziers.mp3" preload="none"></audio>
-<audio id="narrOutro" src="assets/narration-outro.mp3" preload="metadata"></audio>
+<audio id="narrIntro" src="narration-intro.mp3" preload="metadata"></audio>
+<audio id="narrWind" src="narration-wind.mp3" preload="none"></audio>
+<audio id="narrBridge" src="narration-bridge.mp3" preload="none"></audio>
+<audio id="narrStones" src="narration-stones.mp3" preload="none"></audio>
+<audio id="narrGate" src="narration-gate.mp3" preload="none"></audio>
+<audio id="narrBraziers" src="narration-braziers.mp3" preload="none"></audio>
+<audio id="narrOutro" src="narration-outro.mp3" preload="metadata"></audio>
 <div id="fpHands" aria-hidden="true">
-<svg class="handL" viewBox="0 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M58 268 L182 268 L196 300 L34 300 Z" fill="#0f6f6a"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="#b5793f"/><path d="M150 118 L146 176 M182 112 L178 172 M214 128 L200 178" fill="none" stroke="rgba(90,48,20,.65)" stroke-width="5" stroke-linecap="round"/><ellipse cx="150" cy="76" rx="9" ry="13" fill="#e8c39a"/><ellipse cx="214" cy="108" rx="8" ry="11" fill="#e8c39a"/></svg>
-<svg class="handR" viewBox="500 40 300 260" preserveAspectRatio="xMidYMax meet"><path d="M618 268 L742 268 L766 300 L604 300 Z" fill="#0f6f6a"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="#b5793f"/><path d="M650 118 L654 176 M618 112 L622 172 M586 128 L600 178" fill="none" stroke="rgba(90,48,20,.65)" stroke-width="5" stroke-linecap="round"/><ellipse cx="650" cy="76" rx="9" ry="13" fill="#e8c39a"/><ellipse cx="586" cy="108" rx="8" ry="11" fill="#e8c39a"/></svg>
+<svg class="handL" viewBox="0 30 320 332" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d29a5b"/><stop offset=".55" stop-color="#b5793f"/><stop offset="1" stop-color="#8f5a2a"/></linearGradient><linearGradient id="cuffGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#128077"/><stop offset=".55" stop-color="#0f6f6a"/><stop offset="1" stop-color="#0a4f4a"/></linearGradient></defs><g id="handArtL"><g class="fg fg-pinky"><g transform="rotate(-7 78 212)"><path d="M66 212 L66 124 Q66 104 78 104 Q90 104 90 124 L90 212 Q78 224 66 212 Z" fill="url(#skinGrad)"/><path d="M70 204 L72 130" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M70 143 Q78 148 86 143" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M70 175 Q78 180 86 175" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="78" cy="121" rx="8" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M70 128 Q78 133 86 128" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-ring"><g transform="rotate(-2.5 112 212)"><path d="M98 212 L98 84 Q98 64 112 64 Q126 64 126 84 L126 212 Q112 224 98 212 Z" fill="url(#skinGrad)"/><path d="M102 204 L104 90" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M102 117 Q112 122 122 117" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M102 162 Q112 167 122 162" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="112" cy="81" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M103 88 Q112 93 121 88" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-middle"><g transform="rotate(0.5 148 212)"><path d="M133 212 L134 66 Q133 46 148 46 Q163 46 162 66 L163 212 Q148 224 133 212 Z" fill="url(#skinGrad)"/><path d="M138 204 L139 72" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M137 106 Q148 111 159 106" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M137 156 Q148 161 159 156" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="148" cy="63" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M139 70 Q148 75 157 70" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-index"><g transform="rotate(4 184 212)"><path d="M170 212 L170 90 Q170 70 184 70 Q198 70 198 90 L198 212 Q184 224 170 212 Z" fill="url(#skinGrad)"/><path d="M174 204 L176 96" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M174 121 Q184 126 194 121" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M174 164 Q184 169 194 164" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="184" cy="87" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M175 94 Q184 99 193 94" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><path d="M92 362 L78 256 Q70 206 88 191 Q100 181 113 190 Q125 178 140 187 Q154 176 168 187 Q184 178 197 193 Q213 206 211 250 L199 362 Z" fill="url(#skinGrad)"/><ellipse cx="138" cy="238" rx="50" ry="60" fill="rgba(255,208,152,.20)"/><path d="M96 214 Q112 224 128 216 M132 208 Q148 218 164 210 M168 214 Q184 222 198 214" fill="none" stroke="rgba(96,52,22,.38)" stroke-width="2.6" stroke-linecap="round"/><path d="M104 252 Q128 236 152 246 M112 282 Q140 268 168 278" fill="none" stroke="rgba(120,70,35,.28)" stroke-width="2.4" stroke-linecap="round"/><g class="fg fg-thumb"><path d="M194 268 Q184 214 216 168 Q237 138 256 143 Q273 147 267 174 Q257 218 238 252 Q222 278 194 268 Z" fill="url(#skinGrad)"/><path d="M214 196 Q232 190 248 198 M204 232 Q224 224 242 234" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="253" cy="160" rx="10" ry="14" transform="rotate(24 253 160)" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/></g><ellipse cx="202" cy="242" rx="30" ry="44" transform="rotate(-16 202 242)" fill="rgba(255,208,152,.28)"/><path d="M76 362 L86 300 L205 300 L216 362 Z" fill="url(#cuffGrad)"/><path d="M84 313 L207 313 L209 328 L82 328 Z" fill="#d9a441"/><circle cx="112" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="146" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="180" cy="320" r="3.4" fill="#0b4f4a"/><path d="M104 334 L100 360 M146 334 L146 360 M188 334 L192 360" fill="none" stroke="rgba(4,40,38,.45)" stroke-width="3" stroke-linecap="round"/></g></svg>
+<svg class="handR" viewBox="0 30 320 332" preserveAspectRatio="xMidYMax meet"><g transform="translate(320 0) scale(-1 1)"><g class="fg fg-pinky"><g transform="rotate(-7 78 212)"><path d="M66 212 L66 124 Q66 104 78 104 Q90 104 90 124 L90 212 Q78 224 66 212 Z" fill="url(#skinGrad)"/><path d="M70 204 L72 130" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M70 143 Q78 148 86 143" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M70 175 Q78 180 86 175" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="78" cy="121" rx="8" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M70 128 Q78 133 86 128" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-ring"><g transform="rotate(-2.5 112 212)"><path d="M98 212 L98 84 Q98 64 112 64 Q126 64 126 84 L126 212 Q112 224 98 212 Z" fill="url(#skinGrad)"/><path d="M102 204 L104 90" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M102 117 Q112 122 122 117" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M102 162 Q112 167 122 162" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="112" cy="81" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M103 88 Q112 93 121 88" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-middle"><g transform="rotate(0.5 148 212)"><path d="M133 212 L134 66 Q133 46 148 46 Q163 46 162 66 L163 212 Q148 224 133 212 Z" fill="url(#skinGrad)"/><path d="M138 204 L139 72" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M137 106 Q148 111 159 106" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M137 156 Q148 161 159 156" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="148" cy="63" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M139 70 Q148 75 157 70" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><g class="fg fg-index"><g transform="rotate(4 184 212)"><path d="M170 212 L170 90 Q170 70 184 70 Q198 70 198 90 L198 212 Q184 224 170 212 Z" fill="url(#skinGrad)"/><path d="M174 204 L176 96" fill="none" stroke="rgba(255,214,165,.5)" stroke-width="4" stroke-linecap="round"/><path d="M174 121 Q184 126 194 121" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M174 164 Q184 169 194 164" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="184" cy="87" rx="9" ry="11" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/><path d="M175 94 Q184 99 193 94" fill="none" stroke="rgba(96,52,22,.35)" stroke-width="1.6"/></g></g><path d="M92 362 L78 256 Q70 206 88 191 Q100 181 113 190 Q125 178 140 187 Q154 176 168 187 Q184 178 197 193 Q213 206 211 250 L199 362 Z" fill="url(#skinGrad)"/><ellipse cx="138" cy="238" rx="50" ry="60" fill="rgba(255,208,152,.20)"/><path d="M96 214 Q112 224 128 216 M132 208 Q148 218 164 210 M168 214 Q184 222 198 214" fill="none" stroke="rgba(96,52,22,.38)" stroke-width="2.6" stroke-linecap="round"/><path d="M104 252 Q128 236 152 246 M112 282 Q140 268 168 278" fill="none" stroke="rgba(120,70,35,.28)" stroke-width="2.4" stroke-linecap="round"/><g class="fg fg-thumb"><path d="M194 268 Q184 214 216 168 Q237 138 256 143 Q273 147 267 174 Q257 218 238 252 Q222 278 194 268 Z" fill="url(#skinGrad)"/><path d="M214 196 Q232 190 248 198 M204 232 Q224 224 242 234" fill="none" stroke="rgba(96,52,22,.45)" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="253" cy="160" rx="10" ry="14" transform="rotate(24 253 160)" fill="#eecda6" stroke="rgba(96,52,22,.5)" stroke-width="1.6"/></g><ellipse cx="202" cy="242" rx="30" ry="44" transform="rotate(-16 202 242)" fill="rgba(255,208,152,.28)"/><path d="M76 362 L86 300 L205 300 L216 362 Z" fill="url(#cuffGrad)"/><path d="M84 313 L207 313 L209 328 L82 328 Z" fill="#d9a441"/><circle cx="112" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="146" cy="320" r="3.4" fill="#0b4f4a"/><circle cx="180" cy="320" r="3.4" fill="#0b4f4a"/><path d="M104 334 L100 360 M146 334 L146 360 M188 334 L192 360" fill="none" stroke="rgba(4,40,38,.45)" stroke-width="3" stroke-linecap="round"/></g></svg>
 </div>
 <div id="auroraVeil" aria-hidden="true"></div><div id="fade"></div><div id="flash" aria-hidden="true"></div>
 <div class="overlay" id="loader"><div class="batikBand" aria-hidden="true"></div><h2>PORTAL LANGIT</h2><p class="sky">Sky Portal · click only · phone first</p>
@@ -541,17 +570,11 @@ body.framing #sideTools{right:auto}
 <div class="endBtns"><button class="btn primary" id="btnGoAgain" type="button" style="flex:none;min-height:50px;padding:11px 24px;font-size:15px">Play again</button>
 <button class="btn" id="btnGoContinue" type="button" style="min-height:50px;padding:11px 20px;font-size:15px">Continue, 3 lives</button></div></div>
 <div id="demoCover" aria-hidden="true"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">CLICK TO PLAY</span>
-<svg id="handsSil" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet">
-<path d="M58 268 L182 268 L196 300 L34 300 Z" fill="rgba(122,44,32,.62)"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.52)"/>
-<path d="M618 268 L742 268 L766 300 L604 300 Z" fill="rgba(122,44,32,.62)"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.52)"/>
-</svg></div>
+<svg id="handsSil" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet"><use href="#handArtL" transform="translate(30 0)"/><use href="#handArtL" transform="translate(770 0) scale(-1 1)"/></svg></div>
 <div id="gazeReticle" aria-hidden="true"></div>
 <div id="demoCaption" role="status"></div>
 <div id="coverTitle"><h2>PORTAL<br>LANGIT</h2><p class="sub">Sky Portal</p><span class="play">CLICK TO PLAY</span>
-<svg id="coverChar" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-<path d="M58 268 L182 268 L196 300 L34 300 Z" fill="rgba(122,44,32,.62)"/><path d="M58 268 L182 268 L186 282 L48 282 Z" fill="rgba(255,196,107,.55)"/><path d="M40 300 L150 190 Q165 150 150 118 L138 84 Q134 66 150 62 Q164 60 170 78 L182 112 Q196 92 214 96 Q230 100 224 124 L214 156 Q236 146 246 158 Q254 170 238 186 L196 232 Q176 258 190 300 Z" fill="rgba(18,8,30,.52)"/>
-<path d="M618 268 L742 268 L766 300 L604 300 Z" fill="rgba(122,44,32,.62)"/><path d="M618 268 L742 268 L752 282 L614 282 Z" fill="rgba(255,196,107,.55)"/><path d="M760 300 L650 190 Q635 150 650 118 L662 84 Q666 66 650 62 Q636 60 630 78 L618 112 Q604 92 586 96 Q570 100 576 124 L586 156 Q564 146 554 158 Q546 170 562 186 L604 232 Q624 258 610 300 Z" fill="rgba(18,8,30,.52)"/>
-</svg></div>
+<svg id="coverChar" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#handArtL" transform="translate(30 0)"/><use href="#handArtL" transform="translate(770 0) scale(-1 1)"/></svg></div>
 <div id="tutorial" role="dialog" aria-label="How to play Portal Langit" hidden>
 <div class="batikBand" aria-hidden="true" style="margin-bottom:12px"></div>
 <h2>How to play, in 5 seconds</h2>
@@ -606,7 +629,7 @@ window.__loadEarly=setInterval(function(){
   if(u>=1)clearInterval(window.__loadEarly);
 },50);})();
 </script>
-<script src="assets/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 /* Game hanya didefinisikan di sini, belum dijalankan. Skrip boot
    di akhir halaman yang menjalankannya: langsung untuk mode normal,
@@ -1471,7 +1494,7 @@ var loadTimer=setInterval(function(){
   }
 },50);
 var gltfLoader=new THREE.GLTFLoader();
-gltfLoader.load('assets/portal-langit.glb',function(gltf){
+gltfLoader.load('portal-langit.glb',function(gltf){
   var model=gltf.scene;
   var box=new THREE.Box3().setFromObject(model);
   var size=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
@@ -1520,7 +1543,7 @@ function colorizePavilion(model){
     o.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.72,metalness:0.04});
   });
 }
-gltfLoader.load('assets/paviliun-langit.glb',function(gltf){
+gltfLoader.load('paviliun-langit.glb',function(gltf){
   var model=gltf.scene;
   colorizePavilion(model);
   var box=new THREE.Box3().setFromObject(model);
@@ -4083,38 +4106,116 @@ function updateInWorld(){
   if(show)iwDraw();
   if(iwFlash.visible&&iwFlash.material.opacity>0.01)
     iwFlash.material.opacity*=0.965;else iwFlash.visible=false;
-  /* tangan 3D sinkron aksi: dorong ke depan saat showFpHands */
+  /* tangan 3D sinkron aksi yang sama dengan tangan layar:
+     shield dan dorong shard telapak terbuka maju, gong telunjuk
+     poke jari lain menekuk, tungku pinch telunjuk jempol */
   xrHands.forEach(function(h,i){
-    var up=fpHandsMode&&(fpHandsMode.indexOf(i===0?'left':'right')>=0||fpHandsMode==='both-up'||fpHandsMode==='reach');
-    h.position.z+=(((up)?-0.16:-0.02)-h.position.z)*0.25;
-    h.rotation.x+=(((up)?-0.5:-0.15)-h.rotation.x)*0.25;});
+    var m=fpHandsMode||'';
+    var active=m==='both-up'||(i===0&&(m==='left-up'||m==='push-left'||m==='strike-high'))
+      ||(i===1&&(m==='right-up'||m==='push-right'||m==='strike-low'||m==='reach'));
+    var poke=(i===0&&m==='strike-high')||(i===1&&m==='strike-low');
+    var pinch=i===1&&m==='reach';
+    h.userData.squeeze*=0.90;
+    var sq=h.userData.squeeze;
+    var targets=poke?[0,1,1,1]:(pinch?[0.45,0.55,0.65,0.75]:[0.08,0.08,0.1,0.12]);
+    if(sq>0.03)targets=targets.map(function(t){return Math.max(t,sq);});
+    h.userData.curl=h.userData.curl.map(function(c,j){return c+(targets[j]-c)*0.30;});
+    var tTarget=pinch?0.75:(poke?0.55:Math.max(0.1,sq*0.8));
+    h.userData.thumbCurl+=(tTarget-h.userData.thumbCurl)*0.30;
+    h.userData.pinch=pinch?Math.min(1,h.userData.pinch+0.2):Math.max(0,h.userData.pinch-0.2);
+    applyHandPose(h);
+    h.position.z+=(((active)?-0.17:-0.03)-h.position.z)*0.25;
+    h.rotation.x+=(((active)?-0.42:-0.12)-h.rotation.x)*0.25;});
 }
-/* tangan manusia 3D di pengendali: telapak, empat jari, jempol,
-   kulit cokelat, manset lengan teal. Bukan gizmo controller. */
-function makeHumanHand(side){
+/* tangan manusia 3D di pengendali: lima jari terpisah, tiap jari
+   tiga ruas berengsel yang bisa menekuk, kuku di tiap ujung jari,
+   telapak dengan bantalan jempol, kulit cokelat, manset teal
+   berlis emas. thumbSide +1 tangan kiri (jempol sisi dalam +x),
+   -1 tangan kanan. Bukan gizmo controller, bukan hand tracking. */
+function makeHumanHand(thumbSide){
   var g=new THREE.Group();
-  var skin=new THREE.MeshStandardMaterial({color:0xb5793f,roughness:0.65});
+  var skin=new THREE.MeshStandardMaterial({color:0xb5793f,roughness:0.62});
   var skinDark=new THREE.MeshStandardMaterial({color:0x96602e,roughness:0.7});
-  var sleeve=new THREE.MeshStandardMaterial({color:0x0f6f6a,roughness:0.8});
-  var palm=new THREE.Mesh(new THREE.SphereGeometry(0.052,20,16),skin);
-  palm.scale.set(0.92,0.42,1.25);g.add(palm);
-  var cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.055,0.09,16),sleeve);
-  cuff.rotation.x=Math.PI/2.4;cuff.position.set(0,-0.015,0.105);g.add(cuff);
-  var wrist=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.038,0.07,14),skinDark);
-  wrist.rotation.x=Math.PI/2.4;wrist.position.set(0,-0.005,0.075);g.add(wrist);
-  [-0.036,-0.012,0.012,0.036].forEach(function(fx,i){
-    var len=[0.062,0.074,0.07,0.052][i];
-    var f=new THREE.Mesh(new THREE.CapsuleGeometry(0.0105,len,4,10),skin);
-    f.rotation.x=Math.PI/2-0.35;f.position.set(fx,0.008,-0.075-len*0.32);g.add(f);
-    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.0105,10,8),skinDark);
-    tip.position.set(fx,0.008+Math.sin(0.35)*len*0.55,-0.075-len*0.82);g.add(tip);});
-  var thumb=new THREE.Mesh(new THREE.CapsuleGeometry(0.012,0.045,4,10),skin);
-  thumb.rotation.set(Math.PI/2-0.5,0,side*0.85);
-  thumb.position.set(side*0.055,0,-0.035);g.add(thumb);
-  g.position.set(0,-0.02,-0.02);g.rotation.x=-0.15;g.scale.setScalar(1.65);
+  var nailMat=new THREE.MeshStandardMaterial({color:0xeecda6,roughness:0.35});
+  var sleeve=new THREE.MeshStandardMaterial({color:0x0f6f6a,roughness:0.82});
+  var gold=new THREE.MeshStandardMaterial({color:0xd9a441,roughness:0.45,metalness:0.35});
+  var palm=new THREE.Mesh(new THREE.SphereGeometry(0.054,22,16),skin);
+  palm.scale.set(0.95,0.40,1.28);g.add(palm);
+  var thenar=new THREE.Mesh(new THREE.SphereGeometry(0.033,16,12),skin);
+  thenar.scale.set(0.78,0.46,1.35);thenar.position.set(thumbSide*0.033,-0.003,-0.008);
+  thenar.rotation.y=thumbSide*0.42;g.add(thenar);
+  var hypo=new THREE.Mesh(new THREE.SphereGeometry(0.026,14,10),skinDark);
+  hypo.scale.set(0.8,0.45,1.3);hypo.position.set(-thumbSide*0.035,-0.002,0.012);g.add(hypo);
+  var wrist=new THREE.Mesh(new THREE.CylinderGeometry(0.030,0.037,0.075,16),skinDark);
+  wrist.rotation.x=Math.PI/2.3;wrist.position.set(0,-0.004,0.082);g.add(wrist);
+  var cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.043,0.057,0.095,18),sleeve);
+  cuff.rotation.x=Math.PI/2.3;cuff.position.set(0,-0.013,0.128);g.add(cuff);
+  var trim=new THREE.Mesh(new THREE.TorusGeometry(0.046,0.006,8,24),gold);
+  trim.rotation.x=-0.20;trim.position.set(0,-0.006,0.100);g.add(trim);
+  function buildFinger(len,radius,segs){
+    var joints=[],parent=new THREE.Group(),props=segs===3?[0.42,0.33,0.25]:[0.55,0.45];
+    var root=parent;
+    for(var i=0;i<segs;i++){
+      var segLen=len*props[i],r=radius*(1-0.13*i);
+      var seg=new THREE.Mesh(new THREE.CapsuleGeometry(r,segLen*0.74,4,12),skin);
+      seg.rotation.x=Math.PI/2;seg.position.z=-segLen/2;parent.add(seg);
+      var knuckle=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,12,10),skin);
+      knuckle.position.z=0;parent.add(knuckle);
+      if(i===segs-1){
+        var nail=new THREE.Mesh(new THREE.SphereGeometry(r*0.82,12,8),nailMat);
+        nail.scale.set(0.88,0.34,1.3);nail.position.set(0,r*0.80,-segLen*0.60);
+        parent.add(nail);
+      }else{
+        var next=new THREE.Group();next.position.z=-segLen;parent.add(next);
+        parent=next;
+      }
+      joints.push(parent===root?root:parent);
+    }
+    /* joints[0] pangkal, sisanya engsel ruas berikutnya */
+    var chain=[root],node=root;
+    for(var j=0;j<segs-1;j++){
+      node=node.children[node.children.length-1];chain.push(node);
+    }
+    return{root:root,joints:chain};
+  }
+  var fingerData=[
+    {x:0.037,len:0.078,r:0.0115,spread:-0.07},
+    {x:0.013,len:0.088,r:0.0115,spread:-0.02},
+    {x:-0.012,len:0.082,r:0.0110,spread:0.03},
+    {x:-0.036,len:0.062,r:0.0098,spread:0.10}];
+  var fingers=fingerData.map(function(fd){
+    var f=buildFinger(fd.len,fd.r,3);
+    f.root.position.set(thumbSide*fd.x,0.007,-0.056);
+    f.root.rotation.y=thumbSide*fd.spread;
+    g.add(f.root);return f;
+  });
+  var thumb=buildFinger(0.078,0.0132,2);
+  thumb.root.position.set(thumbSide*0.047,-0.004,-0.016);
+  thumb.root.rotation.y=-thumbSide*0.78;
+  thumb.root.rotation.z=thumbSide*0.18;
+  g.add(thumb.root);
+  g.position.set(0,-0.02,-0.03);g.rotation.x=-0.12;g.scale.setScalar(1.5);
+  g.userData={fingers:fingers,thumb:thumb,thumbSide:thumbSide,
+    curl:[0.08,0.08,0.1,0.12],thumbCurl:0.1,pinch:0,squeeze:0};
+  applyHandPose(g);
   return g;
 }
-var xrHands=[makeHumanHand(-1),makeHumanHand(1)];
+function applyHandPose(h){
+  var u=h.userData;
+  u.fingers.forEach(function(f,i){
+    var c=u.curl[i];
+    f.joints[0].rotation.x=-(0.05+0.80*c);
+    if(f.joints[1])f.joints[1].rotation.x=-(0.09+1.05*c);
+    if(f.joints[2])f.joints[2].rotation.x=-(0.07+0.70*c);
+  });
+  var tc=u.thumbCurl;
+  u.thumb.joints[0].rotation.x=-(0.04+0.55*tc);
+  if(u.thumb.joints[1])u.thumb.joints[1].rotation.x=-(0.07+0.80*tc);
+  u.thumb.root.rotation.y=-u.thumbSide*(0.78-0.38*u.pinch);
+  /* telunjuk ikut mendekat ke jempol saat pinch */
+  u.fingers[0].root.rotation.y=u.thumbSide*(-0.07-0.30*u.pinch);
+}
+var xrHands=[makeHumanHand(1),makeHumanHand(-1)];
 function resetPose(){
   player.yawOff=0;player.pitchOff=0;cam.gyroYaw=0;cam.gyroPitch=0;
   if(STOPS[player.stop])resetCameraTo(player.stop);
@@ -4133,6 +4234,7 @@ function resetPose(){
     showToast('Controller connected. Aim the ray and pull the trigger to click. Squeeze exits XR.',5200);});
   ctrl.addEventListener('disconnected',function(){line.visible=false;});
   ctrl.addEventListener('selectstart',function(){
+    xrHands[ci].userData.squeeze=1;
     ensureAudio();
     if(state.entered||state.beyond)return;
     var m=new THREE.Matrix4().identity().extractRotation(ctrl.matrixWorld);
@@ -4145,6 +4247,7 @@ function resetPose(){
     else doAction();
   });
   ctrl.addEventListener('squeezestart',function(){
+    xrHands[ci].userData.squeeze=1;
     var now=performance.now();
     if(now-xrLastSqueeze<650){if(xrSession)xrSession.end();return;}
     xrLastSqueeze=now;resetPose();});
