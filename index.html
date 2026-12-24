@@ -479,7 +479,7 @@ body.cover #fpHands .fg-index,body.demo-cover #fpHands .fg-index{transform:rotat
 body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotate(-8deg)}
 @media (prefers-reduced-motion:reduce){#fpHands .fg{transition:none}}
 
-/* ===== sarung tangan 24 Des: kiri kristal fajar, kanan obor cahaya.
+/* ===== sarung tangan 24 Des arah dibetulkan: punggung tangan ke kamera, jempol di depan melintasi benda ujung sisi dalam, ujung jari mengintip sisi dalam. Kiri kristal fajar, kanan obor cahaya.
    Muncul sekali waktu tekan memegang, lalu turun lagi. Tidak ada
    telapak kulit terbuka, tidak selalu kelihatan di gameplay. ===== */
 #fpHands{z-index:14;height:min(40vh,350px);bottom:calc(6vh + var(--bottom))}
@@ -554,7 +554,7 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 <audio id="narrBraziers" src="assets/narration-braziers.mp3" preload="none"></audio>
 <audio id="narrOutro" src="assets/narration-outro.mp3" preload="metadata"></audio>
 <div id="fpHands" aria-hidden="true">
-<svg class="handL" viewBox="0 0 320 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Left leather glove holding the dawn crystal"><defs>
+<svg class="handL" viewBox="0 0 320 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Left leather glove gripping the dawn crystal from below, thumb in front"><defs>
 <linearGradient id="gloveGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9743f"/><stop offset=".48" stop-color="#7c4c24"/><stop offset="1" stop-color="#4c2b12"/></linearGradient>
 <linearGradient id="gloveDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f421f"/><stop offset="1" stop-color="#3c2110"/></linearGradient>
 <linearGradient id="sleeveGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#177a70"/><stop offset=".55" stop-color="#0d5752"/><stop offset="1" stop-color="#073936"/></linearGradient>
@@ -563,74 +563,88 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 <radialGradient id="torchHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c2" stop-opacity=".9"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".36"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
 <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a2a"/><stop offset=".55" stop-color="#ffa63c"/><stop offset="1" stop-color="#ffe89a"/></linearGradient>
 </defs><g id="handArtL">
-<circle class="crystalGlow" cx="188" cy="122" r="112" fill="url(#crystalHalo)"/>
-<path d="M74 92 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z" fill="#ffe2a0"/><path d="M282 64 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" fill="#7fe7d2"/><circle cx="96" cy="168" r="4" fill="#ffc46b"/><circle cx="276" cy="150" r="3.4" fill="#fff3d6"/>
-<path d="M-18 360 L52 274 Q70 244 112 248 L178 262 L160 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
-<path d="M40 300 L182 282 L188 314 L34 336 Z" fill="#0d5752" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="76" cy="306" r="4" fill="#0b4f4a"/><circle cx="114" cy="301" r="4" fill="#0b4f4a"/><circle cx="150" cy="297" r="4" fill="#0b4f4a"/>
-<path d="M100 254 Q94 198 138 176 L238 176 Q274 200 264 254 Q254 296 182 298 Q112 296 100 254 Z" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
-<ellipse cx="182" cy="252" rx="58" ry="34" fill="rgba(40,18,6,.28)"/>
+<circle class="crystalGlow" cx="190" cy="118" r="112" fill="url(#crystalHalo)"/>
+<path d="M74 92 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z" fill="#ffe2a0"/><path d="M284 62 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" fill="#7fe7d2"/><circle cx="92" cy="166" r="4" fill="#ffc46b"/>
+<!-- lengan dari sudut bawah kiri -->
+<path d="M-24 360 L44 268 Q58 240 96 242 L150 254 L128 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
+<path d="M26 306 L150 288 L154 320 L20 342 Z" fill="#0a4a45" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- punggung sarung tangan kiri, menghadap kamera -->
+<path d="M84 268 Q78 206 122 184 Q168 164 208 182 Q240 198 238 240 Q236 288 188 302 Q112 312 84 268 Z" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 250 Q140 228 196 238" fill="none" stroke="rgba(42,20,7,.4)" stroke-width="3" stroke-linecap="round"/>
+<!-- buku jari di sisi luar (kiri/atas), jari menggenggam dari belakang kristal -->
+<g fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3">
+<circle cx="112" cy="196" r="21"/><circle cx="146" cy="182" r="22"/><circle cx="182" cy="178" r="22"/><circle cx="214" cy="186" r="20"/>
+</g>
+<g fill="rgba(42,20,7,.35)"><ellipse cx="112" cy="190" rx="10" ry="7"/><ellipse cx="146" cy="176" rx="10" ry="7"/><ellipse cx="182" cy="172" rx="10" ry="7"/><ellipse cx="214" cy="180" rx="9" ry="7"/></g>
+<!-- kristal fajar muncul dari genggaman -->
 <g stroke="#8a5a18" stroke-width="2.6" stroke-linejoin="round">
-<polygon points="188,20 138,108 162,216 188,236" fill="#63dcc8"/>
-<polygon points="188,20 188,236 214,216 238,108" fill="#ffd98a"/>
-<polygon points="188,20 238,108 188,132 138,108" fill="#eafff8" opacity=".82"/>
-<polygon points="138,108 188,132 162,216" fill="#2fbfae" opacity=".78"/>
-<polygon points="238,108 214,216 188,132" fill="#ffab4a" opacity=".8"/>
-<polygon points="162,216 188,132 214,216 188,236" fill="#fff3d6" opacity=".9"/>
+<polygon points="190,14 140,104 164,214 190,234" fill="#63dcc8"/>
+<polygon points="190,14 190,234 216,214 240,104" fill="#ffd98a"/>
+<polygon points="190,14 240,104 190,128 140,104" fill="#eafff8" opacity=".82"/>
+<polygon points="140,104 190,128 164,214" fill="#2fbfae" opacity=".78"/>
+<polygon points="240,104 216,214 190,128" fill="#ffab4a" opacity=".8"/>
 </g>
-<path d="M166 52 L150 104 M210 52 L226 104" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M168 46 L152 100 M212 46 L228 100" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<!-- ujung jari mengintip di sisi dalam (kanan) kristal, melengkung ke telapak -->
 <g fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3">
-<rect x="106" y="206" width="40" height="72" rx="20" transform="rotate(-14 126 242)"/>
-<rect x="145" y="196" width="41" height="82" rx="20" transform="rotate(-6 165 237)"/>
-<rect x="185" y="193" width="41" height="85" rx="20" transform="rotate(3 205 235)"/>
-<rect x="222" y="202" width="39" height="76" rx="19" transform="rotate(13 241 240)"/>
-<rect x="242" y="164" width="36" height="84" rx="18" transform="rotate(38 260 206)"/>
+<rect x="222" y="168" width="42" height="27" rx="13" transform="rotate(24 243 181)"/>
+<rect x="228" y="200" width="42" height="27" rx="13" transform="rotate(16 249 213)"/>
+<rect x="228" y="232" width="40" height="26" rx="13" transform="rotate(8 248 245)"/>
 </g>
-<g fill="rgba(42,20,7,.38)"><ellipse cx="121" cy="222" rx="11" ry="8" transform="rotate(-13 121 222)"/><ellipse cx="161" cy="212" rx="11" ry="8"/><ellipse cx="202" cy="208" rx="11" ry="8"/><ellipse cx="241" cy="216" rx="10" ry="8" transform="rotate(12 241 216)"/><ellipse cx="269" cy="176" rx="10" ry="8" transform="rotate(29 269 176)"/></g>
 <g fill="none" stroke="rgba(255,226,170,.82)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round">
-<path d="M116 206 Q126 214 138 208"/><path d="M154 194 Q165 202 177 196"/><path d="M193 190 Q204 198 216 192"/><path d="M230 200 Q240 208 252 202"/><path d="M258 158 Q270 164 280 156"/>
-<path d="M112 238 Q122 246 134 240"/><path d="M150 228 Q161 236 173 230"/><path d="M189 224 Q200 232 212 226"/>
+<path d="M238 176 Q246 184 256 180"/><path d="M244 208 Q252 216 262 212"/><path d="M244 240 Q252 247 260 243"/>
 </g>
-<path d="M118 258 Q150 244 182 254 M196 254 Q226 244 250 258" fill="none" stroke="rgba(42,20,7,.45)" stroke-width="3" stroke-linecap="round"/>
-<path d="M104 282 L258 282 L262 308 L100 308 Z" fill="url(#gloveDark)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/>
-<rect x="166" y="284" width="34" height="22" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="5"/>
-<path d="M112 294 L154 294 M212 294 L250 294" stroke="rgba(255,226,170,.75)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<!-- jempol di DEPAN melintasi pangkal kristal, ujung ke sisi dalam kanan-atas -->
+<rect x="118" y="232" width="128" height="42" rx="21" transform="rotate(-32 182 253)" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3"/>
+<ellipse cx="228" cy="216" rx="15" ry="10" transform="rotate(-32 228 216)" fill="rgba(42,20,7,.35)"/>
+<path d="M150 268 Q196 240 232 214" fill="none" stroke="rgba(255,226,170,.82)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<!-- tali pergelangan -->
+<path d="M88 292 L226 282 L230 310 L84 320 Z" fill="url(#gloveDark)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="142" y="288" width="34" height="22" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="5" transform="rotate(-3 159 299)"/>
 </g></svg>
-<svg class="handR" viewBox="0 0 320 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Right leather glove holding a light torch"><g id="gloveTorch">
-<circle class="crystalGlow" cx="142" cy="92" r="112" fill="url(#torchHalo)"/>
-<path d="M48 70 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 Z" fill="#ffe2a0"/><circle cx="226" cy="62" r="4" fill="#ffc46b"/><circle cx="66" cy="156" r="3.4" fill="#fff3d6"/>
-<path d="M338 360 L270 274 Q252 244 212 248 L146 262 L164 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
-<path d="M282 300 L140 282 L134 314 L288 336 Z" fill="#0d5752" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="246" cy="306" r="4" fill="#0b4f4a"/><circle cx="208" cy="301" r="4" fill="#0b4f4a"/><circle cx="172" cy="297" r="4" fill="#0b4f4a"/>
-<path d="M216 330 L142 126" stroke="#5a3418" stroke-width="31" stroke-linecap="round"/>
-<path d="M207 318 L138 132" stroke="#96602e" stroke-width="9" stroke-linecap="round"/>
-<path d="M222 306 L196 292 M208 268 L182 254 M194 230 L168 216" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
-<g transform="translate(0 12)"><g class="flame">
-<path d="M142 4 Q180 54 170 96 Q164 128 142 130 Q118 128 112 94 Q104 50 142 4 Z" fill="url(#flameGrad)" stroke="#c65316" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M142 42 Q164 72 158 100 Q154 120 142 121 Q128 119 125 98 Q122 70 142 42 Z" fill="#ffd166"/>
-<path d="M142 76 Q154 94 150 110 Q147 121 142 121 Q135 120 134 108 Q133 92 142 76 Z" fill="#fff7ea"/>
-</g></g>
-<polygon points="102,164 182,164 166,116 118,116" fill="url(#goldGrad)" stroke="#6e4a12" stroke-width="3" stroke-linejoin="round"/>
-<ellipse cx="142" cy="116" rx="43" ry="13" fill="#8a5a18" stroke="#5e3c0d" stroke-width="2.6"/>
-<ellipse cx="142" cy="114" rx="31" ry="8" fill="#3a1c02"/>
-<path d="M118 140 L166 140" stroke="rgba(255,243,214,.8)" stroke-width="4" stroke-linecap="round"/>
-<path d="M178 212 L148 138" stroke="#3c2110" stroke-width="34" stroke-linecap="round"/><path d="M178 212 L148 138" stroke="#a9743f" stroke-width="26" stroke-linecap="round"/><path d="M168 202 L146 146" stroke="#e0aa68" stroke-width="8" stroke-linecap="round"/><path d="M186 196 L160 182" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round"/>
-<ellipse cx="190" cy="222" rx="74" ry="64" transform="rotate(-13 190 242)" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3"/>
+<svg class="handR" viewBox="0 0 320 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Right leather glove gripping the light torch from below, thumb in front"><g id="gloveTorch">
+<circle class="crystalGlow" cx="140" cy="90" r="112" fill="url(#torchHalo)"/>
+<path d="M46 68 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 Z" fill="#ffe2a0"/><circle cx="228" cy="60" r="4" fill="#ffc46b"/>
+<!-- lengan dari sudut bawah kanan -->
+<path d="M344 360 L276 268 Q262 240 224 242 L170 254 L192 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
+<path d="M294 306 L170 288 L166 320 L300 342 Z" fill="#0a4a45" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- gagang obor, digenggam dari bawah -->
+<path d="M172 336 L146 128" stroke="#5a3418" stroke-width="30" stroke-linecap="round"/>
+<path d="M164 324 L142 136" stroke="#96602e" stroke-width="9" stroke-linecap="round"/>
+<!-- punggung sarung tangan kanan, menghadap kamera -->
+<path d="M236 268 Q242 206 198 184 Q152 164 112 182 Q80 198 82 240 Q84 288 132 302 Q208 312 236 268 Z" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
+<path d="M220 250 Q180 228 124 238" fill="none" stroke="rgba(42,20,7,.4)" stroke-width="3" stroke-linecap="round"/>
+<path d="M156 210 L146 158" stroke="#5a3418" stroke-width="24" stroke-linecap="round"/><path d="M152 196 L144 162" stroke="#96602e" stroke-width="7" stroke-linecap="round"/><path d="M160 182 L138 174" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
+<!-- buku jari di sisi luar (kanan/atas), jari menggenggam dari belakang gagang -->
 <g fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3">
-<rect x="128" y="160" width="108" height="31" rx="15" transform="rotate(-10 182 175)"/>
-<rect x="124" y="192" width="114" height="32" rx="16" transform="rotate(-9 181 208)"/>
-<rect x="128" y="225" width="108" height="31" rx="15" transform="rotate(-8 182 240)"/>
-<rect x="140" y="256" width="92" height="29" rx="14" transform="rotate(-7 186 270)"/>
-<rect x="104" y="172" width="36" height="92" rx="18" transform="rotate(25 122 218)"/>
+<circle cx="208" cy="196" r="21"/><circle cx="174" cy="182" r="22"/><circle cx="138" cy="178" r="22"/><circle cx="106" cy="186" r="20"/>
 </g>
-<g fill="rgba(42,20,7,.38)"><ellipse cx="158" cy="192" rx="12" ry="8" transform="rotate(-10 158 192)"/><ellipse cx="154" cy="225" rx="12" ry="8"/><ellipse cx="158" cy="257" rx="12" ry="8"/><ellipse cx="166" cy="287" rx="11" ry="7"/><ellipse cx="116" cy="222" rx="10" ry="8" transform="rotate(25 116 222)"/></g>
+<g fill="rgba(42,20,7,.35)"><ellipse cx="208" cy="190" rx="10" ry="7"/><ellipse cx="174" cy="176" rx="10" ry="7"/><ellipse cx="138" cy="172" rx="10" ry="7"/><ellipse cx="106" cy="180" rx="9" ry="7"/></g>
+<!-- mangkuk dan api obor di atas genggaman -->
+<g transform="translate(-4 6)"><g class="flame">
+<path d="M146 2 Q184 52 174 94 Q168 126 146 128 Q122 126 116 92 Q108 48 146 2 Z" fill="url(#flameGrad)" stroke="#c65316" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M146 40 Q168 70 162 98 Q158 118 146 119 Q132 117 129 96 Q126 68 146 40 Z" fill="#ffd166"/>
+<path d="M146 74 Q158 92 154 108 Q151 119 146 119 Q139 118 138 106 Q137 90 146 74 Z" fill="#fff7ea"/>
+</g></g>
+<polygon points="104,162 184,162 168,114 120,114" fill="url(#goldGrad)" stroke="#6e4a12" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="144" cy="114" rx="43" ry="13" fill="#8a5a18" stroke="#5e3c0d" stroke-width="2.6"/>
+<ellipse cx="144" cy="112" rx="31" ry="8" fill="#3a1c02"/>
+<!-- ujung jari mengintip di sisi dalam (kiri) gagang, melengkung ke telapak -->
+<g fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3">
+<rect x="56" y="168" width="42" height="27" rx="13" transform="rotate(-24 77 181)"/>
+<rect x="50" y="200" width="42" height="27" rx="13" transform="rotate(-16 71 213)"/>
+<rect x="52" y="232" width="40" height="26" rx="13" transform="rotate(-8 72 245)"/>
+</g>
 <g fill="none" stroke="rgba(255,226,170,.82)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round">
-<path d="M188 180 L184 210 M188 212 L184 244 M188 245 L184 276"/>
-<path d="M140 190 Q182 180 224 188 M136 222 Q181 212 228 220 M140 255 Q182 246 224 253"/>
-<path d="M112 206 Q124 212 134 204"/>
+<path d="M82 176 Q74 184 64 180"/><path d="M76 208 Q68 216 58 212"/><path d="M76 240 Q68 247 60 243"/>
 </g>
-<path d="M62 282 L218 282 L222 308 L58 308 Z" fill="url(#gloveDark)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round" transform="translate(44 0)"/>
-<rect x="166" y="284" width="34" height="22" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="5" transform="translate(44 0)"/>
+<!-- jempol di DEPAN melintasi gagang, ujung ke sisi dalam kiri-atas, seperti foto pegang botol -->
+<rect x="74" y="232" width="128" height="42" rx="21" transform="rotate(32 138 253)" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3"/>
+<ellipse cx="92" cy="216" rx="15" ry="10" transform="rotate(32 92 216)" fill="rgba(42,20,7,.35)"/>
+<path d="M170 268 Q124 240 88 214" fill="none" stroke="rgba(255,226,170,.82)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<!-- tali pergelangan -->
+<path d="M232 292 L94 282 L90 310 L236 320 Z" fill="url(#gloveDark)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="144" y="288" width="34" height="22" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="5" transform="rotate(3 161 299)"/>
 </g></svg>
 </div>
 <div id="auroraVeil" aria-hidden="true"></div><div id="fade"></div><div id="flash" aria-hidden="true"></div>
