@@ -523,6 +523,28 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 #fpHands .bigFlame i:nth-child(3){width:32%;height:54%;margin-left:-16%;background:radial-gradient(ellipse at 50% 92%,#fff 0,rgba(255,240,194,0) 72%);animation-duration:.34s;animation-delay:.2s}
 @keyframes flameDance{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(1.14,1.24) rotate(5deg)}}
 body.cover #fpHands .meshHand,body.demo-cover #fpHands .meshHand{opacity:1}
+
+/* 25Des tangan Meshy besar dekat kamera seperti screenshot Yuni, lengan natural bukan kotak */
+#fpHands{height:min(84vh,760px)!important;bottom:0!important;overflow:visible}
+#fpHands .meshHand{bottom:-4%;width:min(600px,60vw);height:min(80vh,720px)}
+#fpHands .meshHand img{bottom:0;height:100%}
+#fpHands .handL.meshHand{left:-3vw}
+#fpHands .handR.meshHand{right:-3vw;width:min(660px,64vw)}
+#fpHands .handR.meshHand img{transform:scale(1.38);transform-origin:50% 100%}
+#fpHands .sleeve{bottom:-14%;width:44%;height:58%;border:none;border-radius:50% 50% 46% 54%/62% 62% 38% 38%;background:radial-gradient(ellipse at 38% 30%,#2a9d8f 0,#14665e 45%,#083f3b 78%,#052b29 100%);box-shadow:inset -18px -10px 34px rgba(0,0,0,.45),inset 10px 8px 22px rgba(255,226,170,.18)}
+#fpHands .sleeveL{left:6%;transform:rotate(24deg)}
+#fpHands .sleeveR{right:6%;transform:rotate(-24deg)}
+#fpHands .bigFlame{left:34%;top:-6%;width:34%;height:32%}
+
+#fpHands svg{display:none!important}
+#fpHands .meshHand{width:min(520px,54vw);height:min(74vh,660px);opacity:0}
+body.cover #fpHands .meshHand,body.demo-cover #fpHands .meshHand,#fpHands.show .meshHand{opacity:1}
+#fpHands .handR.meshHand{width:min(560px,57vw)}
+#fpHands .handR.meshHand img{transform:scale(1.22)}
+#fpHands .sleeve{bottom:-22%;width:30%;height:52%;background:radial-gradient(ellipse at 40% 28%,#1d7a6e 0,#0e524c 48%,#06302d 82%,#04211f 100%)}
+#fpHands .sleeveL{left:13%}
+#fpHands .sleeveR{right:13%}
+#fpHands .bigFlame{left:39%;top:1%;width:23%;height:21%;opacity:.9}
 </style></head><body class="loading">
 <canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Leather gloves appear once per press, left holding the dawn crystal, right holding a light torch. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
