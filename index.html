@@ -482,10 +482,10 @@ body.cover #fpHands .fg-thumb,body.demo-cover #fpHands .fg-thumb{transform:rotat
 /* ===== sarung tangan 24 Des arah dibetulkan: punggung tangan ke kamera, jempol di depan melintasi benda ujung sisi dalam, ujung jari mengintip sisi dalam. Kiri kristal fajar, kanan obor cahaya.
    Muncul sekali waktu tekan memegang, lalu turun lagi. Tidak ada
    telapak kulit terbuka, tidak selalu kelihatan di gameplay. ===== */
-#fpHands{z-index:14;height:min(40vh,350px);bottom:calc(6vh + var(--bottom))}
-#fpHands svg{width:min(38vw,335px);height:100%;bottom:0;opacity:0;transition:transform .4s ease,opacity .32s ease}
-#fpHands .handL{left:-16px;transform:translateY(62%) rotate(7deg)}
-#fpHands .handR{right:-16px;transform:translateY(62%) rotate(-7deg)}
+#fpHands{z-index:14;height:min(46vh,400px);bottom:calc(4vh + var(--bottom))}
+#fpHands svg{width:min(42vw,375px);height:100%;bottom:0;opacity:0;transition:transform .4s ease,opacity .32s ease}
+#fpHands .handL{left:2px;transform:translateY(62%) rotate(7deg)}
+#fpHands .handR{right:2px;transform:translateY(62%) rotate(-7deg)}
 #fpHands.show.left-up .handL,#fpHands.show.push-left .handL,#fpHands.show.strike-high .handL,#fpHands.show.both-up .handL{opacity:1;transform:translateY(1%) rotate(-2deg)}
 #fpHands.show.right-up .handR,#fpHands.show.push-right .handR,#fpHands.show.strike-low .handR,#fpHands.show.reach .handR,#fpHands.show.both-up .handR{opacity:1;transform:translateY(1%) rotate(2deg)}
 #fpHands.show.push-left .handL,#fpHands.show.strike-high .handL{animation:gloveThrustL .88s ease}
@@ -543,7 +543,7 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 </div>
 <p id="hint">Camera at your eyes, click only, never hold. Shield and dash, knock then cross, strike the gong, push the gate, light the braziers. Fall and you restart from the checkpoint.</p>
 <p id="collectLine" title="Optional: tap light crystals as you pass. Chain them within 8 seconds to raise the combo. Score: crystal 100 x combo, mission crystal 250 x combo, fall minus 150. Shield, knock, gong, shard and brazier points count once each, no farming.">Tap crystals 0 of 9 · Combo x1 · Score 0</p>
-<p id="attrib">Meshy workflow: Portal Langit and Sky Pavilion modelled in Meshy by Wahyuni, exported as GLB, then lit and animated in this Three.js world. Gapura, batik and joglo built in code. CC BY 4.0.</p></div>
+<p id="attrib">Meshy workflow: Portal Langit, Sky Pavilion and the leather glove hands (meshy.ai/s/64TELp) modelled in Meshy by Wahyuni, exported as GLB, then lit and animated in this Three.js world. Gapura, batik and joglo built in code. CC BY 4.0.</p></div>
 <div id="subtitle" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <audio id="narrIntro" src="assets/narration-intro.mp3" preload="metadata"></audio>
@@ -566,8 +566,8 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 <circle class="crystalGlow" cx="190" cy="118" r="112" fill="url(#crystalHalo)"/>
 <path d="M74 92 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z" fill="#ffe2a0"/><path d="M284 62 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" fill="#7fe7d2"/><circle cx="92" cy="166" r="4" fill="#ffc46b"/>
 <!-- lengan dari sudut bawah kiri -->
-<path d="M-24 360 L44 268 Q58 240 96 242 L150 254 L128 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
-<path d="M26 306 L150 288 L154 320 L20 342 Z" fill="#0a4a45" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M-40 360 L30 250 Q44 214 92 216 L168 232 L146 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/><path d="M-6 330 L70 244" stroke="rgba(255,226,170,.35)" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M8 300 L158 278 L164 316 L2 342 Z" fill="#0a4a45" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/>
 <!-- punggung sarung tangan kiri, menghadap kamera -->
 <path d="M84 268 Q78 206 122 184 Q168 164 208 182 Q240 198 238 240 Q236 288 188 302 Q112 312 84 268 Z" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
 <path d="M100 250 Q140 228 196 238" fill="none" stroke="rgba(42,20,7,.4)" stroke-width="3" stroke-linecap="round"/>
@@ -578,10 +578,10 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 <g fill="rgba(42,20,7,.35)"><ellipse cx="112" cy="190" rx="10" ry="7"/><ellipse cx="146" cy="176" rx="10" ry="7"/><ellipse cx="182" cy="172" rx="10" ry="7"/><ellipse cx="214" cy="180" rx="9" ry="7"/></g>
 <!-- kristal fajar muncul dari genggaman -->
 <g stroke="#8a5a18" stroke-width="2.6" stroke-linejoin="round">
-<polygon points="190,14 140,104 164,214 190,234" fill="#63dcc8"/>
+<polygon points="190,14 140,104 164,214 190,234" fill="#ff9e7a"/>
 <polygon points="190,14 190,234 216,214 240,104" fill="#ffd98a"/>
 <polygon points="190,14 240,104 190,128 140,104" fill="#eafff8" opacity=".82"/>
-<polygon points="140,104 190,128 164,214" fill="#2fbfae" opacity=".78"/>
+<polygon points="140,104 190,128 164,214" fill="#ff7d9c" opacity=".85"/>
 <polygon points="240,104 216,214 190,128" fill="#ffab4a" opacity=".8"/>
 </g>
 <path d="M168 46 L152 100 M212 46 L228 100" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linecap="round" fill="none"/>
@@ -603,13 +603,13 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 <rect x="142" y="288" width="34" height="22" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="5" transform="rotate(-3 159 299)"/>
 </g></svg>
 <svg class="handR" viewBox="0 0 320 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Right leather glove gripping the light torch from below, thumb in front"><g id="gloveTorch">
-<circle class="crystalGlow" cx="140" cy="90" r="112" fill="url(#torchHalo)"/>
+<circle class="crystalGlow" cx="140" cy="74" r="148" fill="url(#torchHalo)"/>
 <path d="M46 68 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 Z" fill="#ffe2a0"/><circle cx="228" cy="60" r="4" fill="#ffc46b"/>
 <!-- lengan dari sudut bawah kanan -->
-<path d="M344 360 L276 268 Q262 240 224 242 L170 254 L192 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/>
-<path d="M294 306 L170 288 L166 320 L300 342 Z" fill="#0a4a45" stroke="#6e4a12" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M360 360 L290 250 Q276 214 228 216 L152 232 L174 360 Z" fill="url(#sleeveGrad)" stroke="#042625" stroke-width="3" stroke-linejoin="round"/><path d="M326 330 L250 244" stroke="rgba(255,226,170,.35)" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M312 300 L162 278 L156 316 L318 342 Z" fill="#0a4a45" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/>
 <!-- gagang obor, digenggam dari bawah -->
-<path d="M172 336 L146 128" stroke="#5a3418" stroke-width="30" stroke-linecap="round"/>
+<path d="M176 340 L144 118" stroke="#5a3418" stroke-width="40" stroke-linecap="round"/>
 <path d="M164 324 L142 136" stroke="#96602e" stroke-width="9" stroke-linecap="round"/>
 <!-- punggung sarung tangan kanan, menghadap kamera -->
 <path d="M236 268 Q242 206 198 184 Q152 164 112 182 Q80 198 82 240 Q84 288 132 302 Q208 312 236 268 Z" fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
@@ -621,14 +621,14 @@ body.cover #fpHands svg,body.demo-cover #fpHands svg{width:50vw}}
 </g>
 <g fill="rgba(42,20,7,.35)"><ellipse cx="208" cy="190" rx="10" ry="7"/><ellipse cx="174" cy="176" rx="10" ry="7"/><ellipse cx="138" cy="172" rx="10" ry="7"/><ellipse cx="106" cy="180" rx="9" ry="7"/></g>
 <!-- mangkuk dan api obor di atas genggaman -->
-<g transform="translate(-4 6)"><g class="flame">
+<g transform="translate(-52 -58) scale(1.42)"><g class="flame">
 <path d="M146 2 Q184 52 174 94 Q168 126 146 128 Q122 126 116 92 Q108 48 146 2 Z" fill="url(#flameGrad)" stroke="#c65316" stroke-width="2.6" stroke-linejoin="round"/>
 <path d="M146 40 Q168 70 162 98 Q158 118 146 119 Q132 117 129 96 Q126 68 146 40 Z" fill="#ffd166"/>
 <path d="M146 74 Q158 92 154 108 Q151 119 146 119 Q139 118 138 106 Q137 90 146 74 Z" fill="#fff7ea"/>
 </g></g>
-<polygon points="104,162 184,162 168,114 120,114" fill="url(#goldGrad)" stroke="#6e4a12" stroke-width="3" stroke-linejoin="round"/>
-<ellipse cx="144" cy="114" rx="43" ry="13" fill="#8a5a18" stroke="#5e3c0d" stroke-width="2.6"/>
-<ellipse cx="144" cy="112" rx="31" ry="8" fill="#3a1c02"/>
+<polygon points="88,172 200,172 176,106 112,106" fill="url(#goldGrad)" stroke="#6e4a12" stroke-width="3.5" stroke-linejoin="round"/>
+<ellipse cx="144" cy="106" rx="58" ry="16" fill="#8a5a18" stroke="#5e3c0d" stroke-width="2.6"/>
+<ellipse cx="144" cy="104" rx="42" ry="10" fill="#3a1c02"/>
 <!-- ujung jari mengintip di sisi dalam (kiri) gagang, melengkung ke telapak -->
 <g fill="url(#gloveGrad)" stroke="#2a1608" stroke-width="3">
 <rect x="56" y="168" width="42" height="27" rx="13" transform="rotate(-24 77 181)"/>
@@ -4272,6 +4272,12 @@ function makeHumanHand(thumbSide){
   cuff.rotation.x=Math.PI/2.3;cuff.position.set(0,-0.013,0.128);g.add(cuff);
   var trim=new THREE.Mesh(new THREE.TorusGeometry(0.046,0.006,8,24),gold);
   trim.rotation.x=-0.20;trim.position.set(0,-0.006,0.100);g.add(trim);
+  /* lengan menyambung sarung tangan Meshy, memanjang ke arah
+     pemain, jarak tangan tetap segitu tidak jauh dari kamera */
+  var forearm=new THREE.Mesh(new THREE.CylinderGeometry(0.040,0.058,0.30,18),sleeve);
+  forearm.rotation.x=Math.PI/2.15;forearm.position.set(0,-0.045,0.27);g.add(forearm);
+  var armBand=new THREE.Mesh(new THREE.TorusGeometry(0.052,0.007,8,24),gold);
+  armBand.rotation.x=-0.24;armBand.position.set(0,-0.028,0.20);g.add(armBand);
   function buildFinger(len,radius,segs){
     var joints=[],parent=new THREE.Group(),props=segs===3?[0.42,0.33,0.25]:[0.55,0.45];
     var root=parent;
@@ -4343,7 +4349,7 @@ var xrHands=[makeHumanHand(1),makeHumanHand(-1)];
   var goldM=new THREE.MeshStandardMaterial({color:0xd9a441,roughness:0.4,metalness:0.45});
   var woodM=new THREE.MeshStandardMaterial({color:0x5a3418,roughness:0.85});
   var crystal=new THREE.Mesh(new THREE.OctahedronGeometry(0.052,0),
-    new THREE.MeshStandardMaterial({color:0x7fe7d2,emissive:0x2fbfae,emissiveIntensity:1.15,roughness:0.2,transparent:true,opacity:0.94}));
+    new THREE.MeshStandardMaterial({color:0xffb08a,emissive:0xff7d5c,emissiveIntensity:1.15,roughness:0.2,transparent:true,opacity:0.94}));
   crystal.scale.set(0.72,1.65,0.72);crystal.position.set(0,0.045,-0.105);
   var crystalCore=new THREE.Mesh(new THREE.OctahedronGeometry(0.026,0),
     new THREE.MeshBasicMaterial({color:0xfff3d6}));
@@ -4353,19 +4359,19 @@ var xrHands=[makeHumanHand(1),makeHumanHand(-1)];
   cHalo.position.copy(crystal.position);xrHands[0].add(cHalo);xrHands[0].add(crystal);
   xrHands[0].userData.crystal=crystal;
   var torch=new THREE.Group();
-  var handle=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.019,0.24,14),woodM);
+  var handle=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.026,0.30,14),woodM);
   handle.rotation.x=Math.PI/2.35;handle.position.set(0,0.01,-0.07);torch.add(handle);
-  var cup=new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.024,0.055,16),goldM);
-  cup.rotation.x=Math.PI/2.35;cup.position.set(0,0.055,-0.165);torch.add(cup);
+  var cup=new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.034,0.075,16),goldM);
+  cup.rotation.x=Math.PI/2.35;cup.position.set(0,0.068,-0.185);torch.add(cup);
   var flame=new THREE.Group();
-  var flameOuter=new THREE.Mesh(new THREE.ConeGeometry(0.034,0.115,16),
+  var flameOuter=new THREE.Mesh(new THREE.ConeGeometry(0.052,0.17,16),
     new THREE.MeshBasicMaterial({color:0xff8a3c,transparent:true,opacity:0.92}));
   flameOuter.position.y=0.045;flame.add(flameOuter);
-  var flameCore=new THREE.Mesh(new THREE.ConeGeometry(0.018,0.075,14),
+  var flameCore=new THREE.Mesh(new THREE.ConeGeometry(0.028,0.11,14),
     new THREE.MeshBasicMaterial({color:0xfff3d6}));
   flameCore.position.y=0.035;flame.add(flameCore);
-  flame.position.set(0,0.075,-0.185);flame.rotation.x=-0.35;torch.add(flame);
-  var tHalo=new THREE.Mesh(new THREE.SphereGeometry(0.085,16,12),
+  flame.position.set(0,0.09,-0.21);flame.rotation.x=-0.35;torch.add(flame);
+  var tHalo=new THREE.Mesh(new THREE.SphereGeometry(0.125,16,12),
     new THREE.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:0.15,depthWrite:false}));
   tHalo.position.copy(flame.position);torch.add(tHalo);
   xrHands[1].add(torch);xrHands[1].userData.flame=flame;
