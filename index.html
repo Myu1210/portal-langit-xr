@@ -622,6 +622,11 @@ body.playing #fpHands .meshHand,body.demo #fpHands .meshHand,body.beyond #fpHand
 @media(max-width:640px){body.playing #fpHands .meshHand,body.demo #fpHands .meshHand{width:38vw!important;height:min(44vh,380px)!important}}
 #fade{background:radial-gradient(circle at 50% 45%,rgba(255,240,214,.85),rgba(255,196,107,.55) 55%,rgba(255,138,92,.25))!important}
 #flash{background:radial-gradient(circle at 50% 48%,rgba(255,243,214,.8) 0%,rgba(255,196,107,.42) 55%,rgba(255,138,92,0) 100%)!important}
+
+/* 25Des finale pekat: kanvas jenuh kontras, tangan tetap naik sesudah portal */
+body.beyond #scene{filter:saturate(1.55) contrast(1.14) brightness(.9)}
+body.beyond #fpHands{height:min(54vh,470px)!important;bottom:0!important;opacity:1!important;visibility:visible!important;z-index:20!important}
+body.beyond #fpHands .meshHand{opacity:1!important;visibility:visible!important;transform:translateY(-16%)!important}
 </style></head><body class="loading">
 <canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Leather gloves appear once per press, left holding the dawn crystal, right holding a light torch. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
