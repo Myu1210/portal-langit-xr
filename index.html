@@ -607,8 +607,8 @@ body.finale-card #auroraVeil.on{opacity:.82!important}
 #fpHands.show .meshHand{opacity:1!important;visibility:visible!important}
 
 /* 25Des perbaikan video Mantri: aurora pekat hijau ungu jelas bukan putih pucat, pulau tetap terlihat, dua tangan selalu semua aksi sampai portal, teks petunjuk tidak tumpang tindih */
-#auroraVeil{inset:0 0 34% 0!important;z-index:11!important;mix-blend-mode:screen!important;background:linear-gradient(112deg,transparent 0%,rgba(0,190,85,.62) 14%,rgba(0,200,165,.58) 32%,rgba(90,40,220,.66) 54%,rgba(170,40,200,.58) 72%,rgba(230,50,140,.45) 86%,transparent 100%)!important;filter:blur(10px) saturate(2.1) contrast(1.18)!important}
-#auroraVeil.on{opacity:.78!important}
+#auroraVeil{inset:0 0 34% 0!important;z-index:11!important;mix-blend-mode:screen!important;background:linear-gradient(112deg,transparent 0%,rgba(0,190,85,.62) 14%,rgba(0,200,165,.58) 32%,rgba(90,40,220,.66) 54%,rgba(170,40,200,.58) 72%,rgba(230,50,140,.45) 86%,transparent 100%)!important;filter:blur(8px) saturate(2.5) contrast(1.25)!important}
+#auroraVeil.on{opacity:.86!important}
 body.finale-card #auroraVeil.on{opacity:.7!important}
 body.playing #fpHands .meshHand,body.demo #fpHands .meshHand,body.walking #fpHands .meshHand{opacity:1!important;visibility:visible!important}
 body.demo #toast,body.demo #missionToast,body.demo #subtitle{display:none!important}
@@ -617,8 +617,8 @@ body.demo #toast,body.demo #missionToast,body.demo #subtitle{display:none!import
 body:not(.demo) #demoCaption{display:none!important}
 
 /* 25Des Mantri lanjutan: tangan dua naik terlihat penuh bukan cuma ujung kristal api, finale tidak putih pucat */
-body.playing #fpHands,body.demo #fpHands{height:min(54vh,470px)!important;bottom:0!important;z-index:20!important;opacity:1!important;visibility:visible!important}
-body.playing #fpHands .meshHand,body.demo #fpHands .meshHand{width:min(300px,30vw)!important;height:min(50vh,440px)!important;bottom:0!important}
+body.playing #fpHands,body.demo #fpHands,body.beyond #fpHands{height:min(54vh,470px)!important;bottom:0!important;z-index:20!important;opacity:1!important;visibility:visible!important}
+body.playing #fpHands .meshHand,body.demo #fpHands .meshHand,body.beyond #fpHands .meshHand{width:min(300px,30vw)!important;height:min(50vh,440px)!important;bottom:0!important}
 @media(max-width:640px){body.playing #fpHands .meshHand,body.demo #fpHands .meshHand{width:38vw!important;height:min(44vh,380px)!important}}
 #fade{background:radial-gradient(circle at 50% 45%,rgba(255,240,214,.85),rgba(255,196,107,.55) 55%,rgba(255,138,92,.25))!important}
 #flash{background:radial-gradient(circle at 50% 48%,rgba(255,243,214,.8) 0%,rgba(255,196,107,.42) 55%,rgba(255,138,92,0) 100%)!important}
@@ -846,7 +846,7 @@ fragmentShader:['varying vec3 vP; uniform float uTime; uniform float uDawn;',
 ' float dawn=smoothstep(0.45,1.0,uDawn);',
 ' vec3 top=mix(vec3(0.05,0.04,0.20),vec3(0.16,0.10,0.38),uDawn);',
 ' vec3 mid=mix(vec3(0.23,0.11,0.36),vec3(0.48,0.24,0.48),uDawn);',
-' vec3 hor=mix(vec3(0.55,0.24,0.34),vec3(1.0,0.58,0.36),dawn);',
+' vec3 hor=mix(vec3(0.55,0.24,0.34),vec3(0.82,0.40,0.36),dawn);',
 ' vec3 low=mix(vec3(0.16,0.08,0.24),vec3(0.36,0.20,0.36),uDawn);',
 ' vec3 c=h>0.18?mix(mid,top,smoothstep(0.18,0.78,h)):mix(hor,mid,smoothstep(-0.02,0.18,h));',
 ' c=h<-0.02?mix(hor,low,smoothstep(-0.02,-0.55,h)):c;',
@@ -856,7 +856,7 @@ fragmentShader:['varying vec3 vP; uniform float uTime; uniform float uDawn;',
 ' c+=vec3(0.95,0.55,0.30)*glow*(0.01+0.10*dawn);',
 ' float aur=sin(d.x*5.0+uTime*0.14+sin(d.z*3.0)*1.4)*0.5+0.5;',
 ' float band=smoothstep(0.18,0.42,h)*smoothstep(0.85,0.5,h);',
-' c+=mix(vec3(0.0,0.72,0.38),vec3(0.42,0.12,0.85),aur)*band*aur*dawn*0.55;',
+' c+=mix(vec3(0.0,0.72,0.38),vec3(0.42,0.12,0.85),aur)*band*aur*dawn*0.85;',
 ' c=mix(c,vec3(0.90,0.60,0.52),dawn*smoothstep(0.55,-0.08,h)*0.10);',
 /* di bawah cakrawala tetap ungu fajar, bukan salmon terang */
 ' c=mix(c,vec3(0.34,0.22,0.42),dawn*smoothstep(0.02,-0.35,h)*0.45);',
