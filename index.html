@@ -588,6 +588,22 @@ body.cover #coverTitle h2{font-size:clamp(38px,6vw,72px)}
 #fpHands .meshHand img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom center!important;transform:none!important;opacity:1!important;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
 body.cover #fpHands .meshHand,body.demo-cover #fpHands .meshHand,#fpHands.show .meshHand{opacity:1!important}
 @media(max-width:640px){#fpHands .meshHand{width:42vw!important;height:min(52vh,440px)!important}#fpHands .handR.meshHand{width:42vw!important}}
+
+/* 25Des tambahan Yuni: dua tangan semua aksi sampai portal, portal putih aurora penuh, skor tidak menutupi layar */
+#auroraVeil{inset:0!important;z-index:11!important}
+#auroraVeil.on{opacity:.95!important}
+body.finale-card #auroraVeil.on{opacity:.82!important}
+#endCard{align-items:flex-end!important;justify-content:center!important;padding:12px 10px calc(12px + var(--bottom))!important;background:linear-gradient(180deg,rgba(29,16,48,0) 0%,rgba(29,16,48,.18) 55%,rgba(29,16,48,.42) 100%)!important;pointer-events:none}
+#endCard .achCard{width:min(340px,calc(100vw - 24px))!important;max-height:46dvh!important;overflow-y:auto!important;padding:10px 14px 12px!important;border-radius:18px!important;background:rgba(35,18,46,.62)!important;pointer-events:auto}
+#endCard .achBadge{width:44px!important;height:44px!important;margin:-24px auto 0!important}
+#endCard h2{font-size:26px!important;margin:2px 0 4px!important}
+#endCard .achSub{font-size:13px!important;line-height:1.35!important;margin:0 auto 8px!important}
+#endCard .achStats{gap:6px!important;margin:0 0 8px!important}
+#endCard .achStats li{padding:6px 9px!important}
+#endCard .achStats b{font-size:16px!important}
+#endCard .scoreBreak{font-size:12px!important}
+#endCard .achTime{font-size:13px!important;margin:0 0 10px!important}
+#fpHands.show .meshHand{opacity:1!important;visibility:visible!important}
 </style></head><body class="loading">
 <canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Leather gloves appear once per press, left holding the dawn crystal, right holding a light torch. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
@@ -1694,7 +1710,7 @@ crystalDefs.forEach(function(def,i){
 
 /* ---------- portal utama ---------- */
 var portal=new THREE.Group();portal.position.set(32,3.55,-40.6);portal.scale.setScalar(1.85);world.add(portal);
-var portalMat=std(0xfff3df,0.25,0.4,{emissive:0xff9a5c,emissiveIntensity:0.85});
+var portalMat=std(0xfff3df,0.25,0.4,{emissive:0xffffff,emissiveIntensity:1.15});
 var ringOuter=mesh(new THREE.TorusGeometry(1.68,0.115,14,90),portalMat,0,0,0,portal);
 var ringInner=mesh(new THREE.TorusGeometry(1.44,0.07,10,84),
   std(0xffe9c9,0.2,0.3,{emissive:0xffb37a,emissiveIntensity:1.1}),0,0,0,portal);
@@ -1711,10 +1727,10 @@ var portalSurfMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,si
     'void main(){ vec2 p=vUv-0.5; float r=length(p)*2.0; float ang=atan(p.y,p.x);',
     ' float swirl=sin(ang*3.0-uTime*1.6+r*7.0)*0.5+0.5;',
     ' float rings=sin(r*16.0-uTime*2.6)*0.5+0.5;',
-    ' vec3 deep=vec3(0.55,0.20,0.38); vec3 mid=vec3(1.0,0.55,0.38);',
+    ' vec3 deep=vec3(0.92,0.62,0.62); vec3 mid=vec3(1.0,0.78,0.62);',
     ' vec3 hot=vec3(1.0,0.82,0.58); vec3 core=vec3(1.0,1.0,1.0);',
     ' vec3 c=mix(deep,mid,swirl); c=mix(c,hot,rings*0.55*(1.0-r));',
-    ' c=mix(c,core,pow(max(1.0-r,0.0),1.15));',
+    ' c=mix(c,core,pow(max(1.0-r,0.0),0.55));',
     ' float alpha=smoothstep(1.0,0.84,r)*(0.58+0.42*uOn);',
     ' gl_FragColor=vec4(c*(0.95+0.85*uOn),alpha);}'].join('\n')});
 var portalSurf=new THREE.Mesh(new THREE.CircleGeometry(1.63,60),portalSurfMat);
@@ -3402,7 +3418,7 @@ var fpHandsEl=document.getElementById('fpHands'),fpHandsTimer=null,fpHandsMode='
 function showFpHands(mode,ms){
   if(!fpHandsEl)return;
   fpHandsMode=mode||'';
-  fpHandsEl.className='show '+(mode||'');
+  fpHandsEl.className='show both-up '+(mode||'');
   clearTimeout(fpHandsTimer);
   fpHandsHoldUntil=ms?performance.now()+ms:0;
   if(ms)fpHandsTimer=setTimeout(function(){fpHandsHoldUntil=0;syncFpHands();},ms);
@@ -3572,7 +3588,7 @@ function lightBrazier(){
 }
 function enterPortal(){
   if(!state.portalOn||state.entered||state.stage!==8||state.braziers<3)return;
-  actionCue('portal-enter');addScore('portal',1000,'portal');showFpHands('both-up',1050);
+  actionCue('portal-enter');addScore('portal',1000,'portal');showFpHands('both-up',3200);
   state.entered=true;state.stage=9;state.entering=0.0001;state.finishedAt=elapsed;setStage();btnMain.disabled=true;
   state.fovKick=11;state.shake=Math.max(state.shake,0.55);
   /* musik meledak nanti saat aurora menyapu, bukan di sini,
@@ -3614,7 +3630,7 @@ function finaleFlash(){
   fl.style.transition='opacity .1s ease-out';fl.style.opacity='1';
   setTimeout(function(){fl.style.transition='opacity 2.05s ease';fl.style.opacity='0';},950);
   var veil=document.getElementById('auroraVeil');
-  veil.classList.add('on');veil.style.opacity='0.82';
+  veil.classList.add('on');veil.style.opacity='0.95';
   setTimeout(function(){if(state.beyond&&!state.cardShown)veil.style.opacity='';},3000);
 }
 var btnAchieve=document.getElementById('btnAchieve');
@@ -3684,7 +3700,7 @@ function showAchievement(force){
   /* caption demo dan subtitle minggir, Play again bebas terlihat */
   document.body.classList.add('demo-card');
   /* aurora tetap jelas jenuh di belakang kartu, tidak pucat */
-  document.getElementById('auroraVeil').style.opacity='0.40';
+  document.getElementById('auroraVeil').style.opacity='0.82';
   document.body.classList.add('finale-card');
   document.getElementById('flash').style.opacity='0';
   /* subtitle minggir supaya tidak menutup tombol kartu. Di demo
@@ -4220,7 +4236,7 @@ function updateInWorld(){
    waktu tekan atau trigger, lalu hilang lagi. */
   xrHands.forEach(function(h,i){
     var m=fpHandsMode||'';
-    var active=m==='both-up'||(i===0&&(m==='left-up'||m==='push-left'||m==='strike-high'))
+    var active=!!m||m==='both-up'||(i===0&&(m==='left-up'||m==='push-left'||m==='strike-high'))
       ||(i===1&&(m==='right-up'||m==='push-right'||m==='strike-low'||m==='reach'));
     h.userData.squeeze*=0.90;
     var sq=h.userData.squeeze;
