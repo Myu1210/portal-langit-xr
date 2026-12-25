@@ -615,6 +615,13 @@ body.demo #toast,body.demo #missionToast,body.demo #subtitle{display:none!import
 #demoCaption{z-index:29!important;max-height:22dvh;overflow:hidden}
 #toast{z-index:30}
 body:not(.demo) #demoCaption{display:none!important}
+
+/* 25Des Mantri lanjutan: tangan dua naik terlihat penuh bukan cuma ujung kristal api, finale tidak putih pucat */
+body.playing #fpHands,body.demo #fpHands{height:min(54vh,470px)!important;bottom:0!important;z-index:20!important;opacity:1!important;visibility:visible!important}
+body.playing #fpHands .meshHand,body.demo #fpHands .meshHand{width:min(300px,30vw)!important;height:min(50vh,440px)!important;bottom:0!important}
+@media(max-width:640px){body.playing #fpHands .meshHand,body.demo #fpHands .meshHand{width:38vw!important;height:min(44vh,380px)!important}}
+#fade{background:radial-gradient(circle at 50% 45%,rgba(255,240,214,.85),rgba(255,196,107,.55) 55%,rgba(255,138,92,.25))!important}
+#flash{background:radial-gradient(circle at 50% 48%,rgba(255,243,214,.8) 0%,rgba(255,196,107,.42) 55%,rgba(255,138,92,0) 100%)!important}
 </style></head><body class="loading">
 <canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Leather gloves appear once per press, left holding the dawn crystal, right holding a light torch. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
@@ -849,7 +856,7 @@ fragmentShader:['varying vec3 vP; uniform float uTime; uniform float uDawn;',
 ' c+=vec3(0.95,0.55,0.30)*glow*(0.01+0.10*dawn);',
 ' float aur=sin(d.x*5.0+uTime*0.14+sin(d.z*3.0)*1.4)*0.5+0.5;',
 ' float band=smoothstep(0.18,0.42,h)*smoothstep(0.85,0.5,h);',
-' c+=mix(vec3(0.1,0.85,0.62),vec3(0.60,0.32,0.95),aur)*band*aur*dawn*0.34;',
+' c+=mix(vec3(0.0,0.72,0.38),vec3(0.42,0.12,0.85),aur)*band*aur*dawn*0.55;',
 ' c=mix(c,vec3(0.90,0.60,0.52),dawn*smoothstep(0.55,-0.08,h)*0.10);',
 /* di bawah cakrawala tetap ungu fajar, bukan salmon terang */
 ' c=mix(c,vec3(0.34,0.22,0.42),dawn*smoothstep(0.02,-0.35,h)*0.45);',
@@ -3641,7 +3648,7 @@ function finaleFlash(){
   fl.style.transition='opacity .1s ease-out';fl.style.opacity='1';
   setTimeout(function(){fl.style.transition='opacity 2.05s ease';fl.style.opacity='0';},950);
   var veil=document.getElementById('auroraVeil');
-  veil.classList.add('on');veil.style.opacity='0.95';
+  veil.classList.add('on');veil.style.opacity='0.78';
   setTimeout(function(){if(state.beyond&&!state.cardShown)veil.style.opacity='';},3000);
 }
 var btnAchieve=document.getElementById('btnAchieve');
@@ -3679,7 +3686,7 @@ function arriveBeyond(){
   /* aliran cahaya mulai dari portal, menyebar balik ke gerbang */
   islandStreams.forEach(function(r){r.mat.opacity=0;r.tip.material.opacity=0;
     r.halo.material.opacity=0;r.lit=false;});
-  scene.fog.color.setHex(0x4a3560);
+  scene.fog.color.setHex(0x35204d);
   document.getElementById('fade').style.opacity='0';
   /* kilat putih terbakar habis, aurora penuh layar menyapu masuk,
      musik naik meledak, pulau menyala satu satu berurutan dari
