@@ -545,6 +545,15 @@ body.cover #fpHands .meshHand,body.demo-cover #fpHands .meshHand,#fpHands.show .
 #fpHands .sleeveL{left:13%}
 #fpHands .sleeveR{right:13%}
 #fpHands .bigFlame{left:39%;top:1%;width:23%;height:21%;opacity:.9}
+/* 25Des fix10 Yuni */
+#fpHands.show .meshHand{opacity:1!important;transform:translateY(1%) rotate(0deg)!important}
+#fpHands.show .handL.meshHand{transform:translateY(1%) rotate(-2deg)!important}
+#fpHands.show .handR.meshHand{transform:translateY(1%) rotate(2deg)!important}
+body.walking #collectLine{display:block!important}
+#collectLine{display:block!important;white-space:normal;overflow:visible}
+body.playing #stepText,#stepText{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;white-space:normal}
+#panel{max-height:34dvh!important;overflow-y:auto}
+#signalText{white-space:normal;overflow:visible}
 </style></head><body class="loading">
 <canvas id="scene" aria-label="Portal Langit, an Indonesian sky world. Camera at the player eyes, no character, click only. Leather gloves appear once per press, left holding the dawn crystal, right holding a light torch. Aim the shield into the gust then dash in the calm, knock and choose the safe plank, strike the gong sequence, push the glowing gate shard, and click the dawn braziers. Tap light crystals for combo score."></canvas>
 <div class="hud" id="topbar"><div class="brand"><h1>Portal Langit</h1>
@@ -826,16 +835,16 @@ function applyLightLevel(d){
   /* dorongan terang besar hanya di balik portal */
   var boost=Math.max(0,(d-0.55)/0.45);
   boost=boost*boost*(3-2*boost);
-  hemi.intensity=0.34+0.42*d+1.05*boost;
+  hemi.intensity=0.62+0.42*d+1.05*boost;
   hemi.color.lerpColors(LC.hemiSkyD,LC.hemiSkyA,Math.min(1,d*0.55+boost*0.45));
   hemi.groundColor.lerpColors(LC.hemiGndD,LC.hemiGndA,Math.min(1,d*0.55+boost*0.45));
-  sun.intensity=0.45+1.25*d+2.15*boost;
+  sun.intensity=0.95+1.25*d+2.15*boost;
   sun.color.lerpColors(LC.sunD,LC.sunA,Math.min(1,d*0.6+boost*0.4));
   /* cahaya pengisi dari arah kamera hanya naik di balik portal,
      supaya sisi pulau yang menghadap pemain tidak hitam pekat */
   rim.intensity=0.85-0.20*d+1.15*boost;
   /* finale terang tapi tidak pucat tercuci putih */
-  renderer.toneMappingExposure=0.88+0.12*d+0.15*boost;
+  renderer.toneMappingExposure=1.02+0.12*d+0.15*boost;
   stars.material.opacity=0.62-0.34*d;
   motes.material.opacity=0.26+0.34*d;
   if(typeof state==='undefined'||!state.beyond)
@@ -1650,7 +1659,7 @@ crystalDefs.forEach(function(def,i){
 });
 
 /* ---------- portal utama ---------- */
-var portal=new THREE.Group();portal.position.set(32,3.55,-40.6);portal.scale.setScalar(1.08);world.add(portal);
+var portal=new THREE.Group();portal.position.set(32,3.55,-40.6);portal.scale.setScalar(1.62);world.add(portal);
 var portalMat=std(0xcbb59a,0.3,0.9,{emissive:0xffa04d,emissiveIntensity:0.07});
 var ringOuter=mesh(new THREE.TorusGeometry(1.68,0.062,14,80),portalMat,0,0,0,portal);
 var ringInner=mesh(new THREE.TorusGeometry(1.46,0.04,10,72),
@@ -1668,10 +1677,10 @@ var portalSurfMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,si
     'void main(){ vec2 p=vUv-0.5; float r=length(p)*2.0; float ang=atan(p.y,p.x);',
     ' float swirl=sin(ang*3.0-uTime*1.6+r*7.0)*0.5+0.5;',
     ' float rings=sin(r*16.0-uTime*2.6)*0.5+0.5;',
-    ' vec3 deep=vec3(0.10,0.05,0.34); vec3 mid=vec3(0.48,0.20,0.78);',
+    ' vec3 deep=vec3(0.55,0.48,0.78); vec3 mid=vec3(0.92,0.82,1.0);',
     ' vec3 hot=vec3(1.0,0.72,0.38); vec3 core=vec3(1.0,0.94,0.80);',
     ' vec3 c=mix(deep,mid,swirl); c=mix(c,hot,rings*0.55*(1.0-r));',
-    ' c=mix(c,core,pow(max(1.0-r,0.0),2.6));',
+    ' c=mix(c,core,pow(max(1.0-r,0.0),1.15));',
     ' float alpha=smoothstep(1.0,0.86,r)*(0.16+0.84*uOn);',
     ' gl_FragColor=vec4(c*(0.30+1.55*uOn),alpha);}'].join('\n')});
 var portalSurf=new THREE.Mesh(new THREE.CircleGeometry(1.63,60),portalSurfMat);
@@ -1715,7 +1724,7 @@ bridges.forEach(function(bridge,bi){
     gem.scale.set(0.92,1.8,0.92);gem.castShadow=false;gem.userData.seed=seeds.length;g.add(gem);registerFade(gem);
     var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:sprite,color:seedColors[bi],transparent:true,opacity:0.10,depthWrite:false,blending:THREE.AdditiveBlending}));
     halo.scale.setScalar(2.05);g.add(halo);
-    var proxy=new THREE.Mesh(new THREE.SphereGeometry(2.15,10,8),
+    var proxy=new THREE.Mesh(new THREE.SphereGeometry(0.95,10,8),
       new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
     proxy.userData.seedIndex=seeds.length;g.add(proxy);
     seeds.push({group:g,gem:gem,mat:mat,halo:halo,proxy:proxy,bridge:bi,index:si,collected:false,phase:seeds.length*0.83,baseY:pos.y,home:pos.clone()});
@@ -1966,7 +1975,8 @@ function updatePlankMarkers(){
     hit.position.set(bp.x-tan.z/hl*off,bp.y+0.25,bp.z+tan.x/hl*off);
     hit.rotation.y=m.rotation.y;
     var safe=state.plankSafe===side;
-    m.material.color.setHex(safe?0x35e065:0xff3b30);
+    var phB=typeof obsPhase==='function'?obsPhase('bridge'):null;
+    m.material.color.setHex(phB&&phB.danger?0x8b7f8f:(safe?0x35e065:0xff3b30));
     m.material.opacity=safe?0.98:0.85;
   });
 }
@@ -2026,7 +2036,7 @@ function updateSignalUI(){
       txt='DANGER, red. Do not click. Safe again in '+Math.max(0,remain).toFixed(1)+' seconds.';}
     fracLeft=span>0?Math.max(0,Math.min(1,remain/span)):0;
     if(key==='wind'&&state.sub===0)
-      txt=sig==='safe'?'CALM, green. Gust from the '+state.windFrom+' next. Ready your '+state.windFrom+' shield.'
+      txt=sig==='safe'?'SAFE, green. Click now: raise the '+state.windFrom+' shield, it will hold through the gust.'
         :(sig==='warn'?'WARNING, amber. Gust from the '+state.windFrom+'. Raise the '+state.windFrom+' shield now.'
         :'DANGER, red. Gust from the '+state.windFrom+'! Shield '+state.windFrom+' now. Do not dash.');
     else if(key==='wind'&&state.sub===1)
@@ -2187,7 +2197,7 @@ var islandStreams=[];
    dan detik paling awal kartu Guardian boleh tampil */
 var FINALE_ISLANDS_DONE=Math.max.apply(null,
   islandStreams.map(function(r){return r.delay;}))+1.55;
-var FINALE_CARD_AT=FINALE_ISLANDS_DONE+0.65;
+var FINALE_CARD_AT=FINALE_ISLANDS_DONE+3.8;
 
 /* ---------- langit memukau di balik portal ----------
    Dunia setelah portal harus jauh lebih indah dari perjalanan:
@@ -2449,7 +2459,7 @@ var STOPS={
   brazier0:{feet:V3(32,0.58,-28.4),look:V3(30.35,2.2,-32.6)},
   brazier1:{feet:V3(32,0.80,-31.4),look:V3(33.65,2.5,-34.9)},
   brazier2:{feet:V3(32,1.08,-33.4),look:V3(30.35,2.9,-37.2)},
-  portalReady:{feet:V3(32,1.02,-33.8),look:V3(32,3.35,-40.6)},
+  portalReady:{feet:V3(32,1.02,-35.6),look:V3(32,3.55,-40.6)},
   /* titik berhenti rintangan: berlindung dari angin, menunggu
      jembatan utuh, menunggu batu sejajar, menunggu gerbang membuka */
   windA:{feet:V3(-30,0.48,47.3),look:V3(-30,3.0,27.2)},
@@ -3110,14 +3120,14 @@ function stageCopy(){
   }
   var key=obsKey(s),ph=key?obsPhase(key):null;
   if(s===1||s===2){
-    if(state.sub===0)return['Obstacle 1, the sky wind','The gust comes from the '+state.windFrom+'. Raise the batik shield on the '+state.windFrom+' side during amber or red, or tap that shelter crystal.','Shield '+state.windFrom];
+    if(state.sub===0)return['Obstacle 1, the sky wind','The gust comes from the '+state.windFrom+'. Green, amber or red all allow the click. Raise the batik shield on the '+state.windFrom+' side, or tap that shelter crystal.','Shield '+state.windFrom];
     if(ph.danger||ph.warn)return['The gust is howling','Your '+state.shieldDir+' shield is holding. Dashing now will blow you back. Wait for the green calm.','Wait behind the shield'];
     return['Obstacle 1, the sky wind','Green calm, 3 full seconds. Dash now to '+(s===1?'the next shelter crystals.':'the Sky Gate and the falling bridge.'),'Dash now, the wind is calm'];
   }
   if(s===3||s===4){
     var safeSpot=s===3?'You stand on solid ground before the bridge. ':'You stand on the solid golden platform in the middle. ';
     if(state.sub===0)return['Obstacle 2, the falling bridge',safeSpot+'Click to knock the planks ahead and test them. Whole planks answer with a firm knock. Fallen planks stay silent.','Knock the planks'];
-    if(ph.danger)return['The planks ahead have fallen',safeSpot+'You knocked and heard nothing. Wait for the stretch to rebuild, then choose the gold plank side.','Wait for the rebuild'];
+    if(ph.danger)return['The planks ahead have fallen',safeSpot+'Planks are fallen now, markers are grey. Wait for the rebuild, then the gold '+state.plankSafe+' plank is safe.','Wait for the rebuild'];
     return['Obstacle 2, the falling bridge',safeSpot+'Your knock found the safe side: the gold '+state.plankSafe+' plank. The red side falls. Click that plank itself, or its button.',(state.plankSafe==='left'?'Left':'Right')+' plank, safe side'];
   }
   if(s===5||s===6){
@@ -3144,7 +3154,7 @@ function updatePrompt(){
   var key=obsKey(state.stage);
   if(key&&state.phase==='wait'){
     var ph=obsPhase(key);
-    state.promptState=(ph.danger?'danger':(ph.warn?'warn':'safe'))+'-'+state.sub+'-'+state.push;
+    state.promptState=state.stage+'-'+(ph.danger?'danger':(ph.warn?'warn':'safe'))+'-'+state.sub+'-'+state.push+'-'+state.plankSafe;
     if(!ph.danger)state.warnMsg=false;
   }else state.promptState='';
   renderChoiceRow();syncFpHands();updateHudStats();
@@ -3239,10 +3249,10 @@ function refreshTargets(){
   if(state.stage===8&&state.braziers<3&&braziers[state.braziers]){
     brazierLight.position.copy(braziers[state.braziers].flamePos);
     brazierLight.color.setHex(braziers[state.braziers].color);
-    brazierLight.intensity=13;
+    brazierLight.intensity=34;
   }else if(state.braziers>=3&&!state.entered){
     brazierLight.position.set(32,3.4,-39.2);
-    brazierLight.color.setHex(0xffc46b);brazierLight.intensity=10;
+    brazierLight.color.setHex(0xffc46b);brazierLight.intensity=30;
   }else brazierLight.intensity=0;
   bellHalo.material.opacity=state.stage===5?0.38:0.14;
 }
@@ -3385,8 +3395,6 @@ function attemptObstacle(choice){
   if(state.stage===1||state.stage===2){
     if(state.sub===0){
       if(!choice){showToast('Choose the shield side: gust from the '+state.windFrom+'. Tap that shelter crystal or its button.',3800);return;}
-      if(ph.safe&&!ph.warn){showToast('Too early. The shield would drop before the gust. Wait for amber, then raise the '+state.windFrom+' shield.',3800);
-        tone(330,0.4,0.08,'triangle');return;}
       if(choice!==state.windFrom){
         state.combo=0;addScore('penalty',-50);state.shake=Math.max(state.shake,0.7);
         tone(164.8,0.7,0.12,'sawtooth');
@@ -3436,7 +3444,7 @@ function attemptObstacle(choice){
         actionCue('gong-wrong');
         showToast('Wrong note, progress kept ('+state.gongStep+' of 3 done). Next: '+state.gongSeq[state.gongStep]+'. Minus 25 score.',4200);
         updatePrompt();updateHudStats();return;}
-      addScore('gong',50,'gong'+state.stage+'-'+state.gongStep);
+      if(!state.awarded['gong'+state.stage+'-'+state.gongStep])addScore('gong',50,'gong'+state.stage+'-'+state.gongStep);
       state.gongStep++;actionCue('gong-'+choice);showFpHands(choice==='low'?'strike-low':'strike-high',900);
       tone(choice==='low'?196:392,1.8,0.15,'sine');
       tone(choice==='low'?392:783.99,1.2,0.06,'triangle',0.03);
@@ -3447,7 +3455,7 @@ function attemptObstacle(choice){
       state.fovKick=4;tone(587.33,1.4,0.05,'sine',0.06);
       updatePrompt();showMissionToast();return;
     }
-    state.warnMsg=false;actionCue('stones-cross');
+    state.warnMsg=false;actionCue('stones-cross');showFpHands('both-up',950);
     if(state.stage===5){addScore('mission',150,'stonesCross5');chime(1);goObstacle(6,'stonesMid');}
     else{addScore('mission',650,'stonesCross6');chime(2);goObstacle(7,'crystalGate',3);}
     return;
@@ -3635,7 +3643,7 @@ function showAchievement(force){
      selesai menyala satu satu, termasuk lewat tombol.
      beyondT berjalan tiga kali lipat di mode gerak dikurangi,
      jadi gerbangnya tetap sama dalam satuan beyondT. */
-  var gate=force?FINALE_ISLANDS_DONE:FINALE_CARD_AT;
+  var gate=FINALE_CARD_AT;
   if(state.beyondT<gate){
     setTimeout(function(){showAchievement(force);},350);return;}
   state.cardShown=true;btnAchieve.hidden=true;
@@ -3836,7 +3844,11 @@ function tapAt(x,y){
         'You touched a brazier that was not glowing yet and its flame burst out. Light only the glowing brazier, in order.');
       return;}
   }
-  /* kristal cahaya manual: ketuk kristalnya sendiri saat dekat */
+  /* hitbox pisah: kristal shield dicek dulu, kristal skor kecil sesudahnya */
+  if((state.stage===1||state.stage===2)&&state.sub===0&&state.phase==='wait'){
+    var wHits=ray.intersectObjects(shelterShards,false);
+    if(wHits.length){attemptObstacle(wHits[0].object.userData.windSide);return;}
+  }
   var seedHits=ray.intersectObjects(seeds.filter(function(sd){return !sd.collected;})
     .map(function(sd){return sd.proxy;}),false);
   if(seedHits.length){
@@ -3844,10 +3856,6 @@ function tapAt(x,y){
     if(seed&&player.feet.distanceTo(seed.group.position)<16){
       autoCollectSeed(seed);return;}
     showToast('That light crystal is too far. Tap it as you pass it for combo score.',3400);return;
-  }
-  if((state.stage===1||state.stage===2)&&state.sub===0&&state.phase==='wait'){
-    var wHits=ray.intersectObjects(shelterShards,false);
-    if(wHits.length){attemptObstacle(wHits[0].object.userData.windSide);return;}
   }
   if((state.stage===3||state.stage===4)&&state.sub===1&&state.phase==='wait'){
     var pHits=ray.intersectObjects([plankHit.left,plankHit.right],false);
@@ -4852,10 +4860,16 @@ function updateObstacles(dt,t){
           'You pushed too slowly and the crystal shards slammed shut, knocking you back. Push three times, fast, while the gap is opening.');
     }else state.gateGraceT=0;
   }
+  /* tekanan skor angin: menunggu di wind mengurangi skor tiap detik */
+  if(!demoMode&&state.phase==='wait'&&(state.stage===1||state.stage===2)&&state.startedAt){
+    state.windWait=(state.windWait||0)+dt;
+    if(state.windWait>=1){state.windWait-=1;addScore('penalty',-10);updateHudStats();
+      showToast('Wind pressure: minus 10 score each second you wait. Shield, then dash in green.',1800);}
+  }else state.windWait=0;
   /* petunjuk tombol mengikuti jadwal rintangan yang sedang ditunggu */
   if(state.phase==='wait'&&state.stage>=1&&state.stage<=7&&!state.entered){
     var key=obsKey(state.stage),ph=obsPhase(key);
-    var nowState=(ph.danger?'danger':(ph.warn?'warn':'safe'))+'-'+state.sub+'-'+state.push;
+    var nowState=state.stage+'-'+(ph.danger?'danger':(ph.warn?'warn':'safe'))+'-'+state.sub+'-'+state.push+'-'+state.plankSafe;
     if(nowState!==state.promptState){updatePrompt();}
   }
 }
@@ -5017,7 +5031,7 @@ function frame(){
       l.halo.material.opacity=(0.40+Math.sin(t*2.4+l.phase)*0.12)*haloNearFactor(l.halo);});
     bridges.forEach(function(b){
       b.reveal+=(b.target-b.reveal)*Math.min(1,dt*1.35);
-      var base=0.30+b.reveal*0.70;
+      var base=0.72+b.reveal*0.28;
       b.mats.forEach(function(m,i){m.opacity=i===b.mats.length-1?0.16+b.reveal*0.40:base;});});
     crystals.forEach(function(c){
       if(!reduced){
